@@ -1,0 +1,14 @@
+# Sources
+
+| Claim in the film | Source | The sentence |
+| --- | --- | --- |
+| The two sentences, and that a model attends from "it" to "animal" or to "street" | [Google Research, Transformer: A Novel Neural Network Architecture for Language Understanding](https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/), 2017 | "In one of its steps, the Transformer clearly identified the two nouns “it” could refer to and the respective amount of attention reflects its choice in the different contexts." |
+| "In 2016, the best program in a contest faced sixty words like that one. It got fifty-eight percent. Guessing gets forty-four." | [IEEE Spectrum, Winograd Schema Challenge Results](https://spectrum.ieee.org/winograd-schema-challenge-results-ai-common-sense-still-a-problem-for-now), 2016 | "There were 60 questions." "The highest score was 58 percent." "completely random answering of the test would have yielded a result of 44 percent." |
+| 55, 10 and 29 of a hundred lights with "tired". 85 to the street with "wide" | Our run of [bert-base-uncased](https://huggingface.co/bert-base-uncased), revision 86b5e093, layer 7, head 11: [data/attention.py](data/attention.py) | The weights are in data/attention.json, and lib/model.ts asserts them |
+| "Words listen in rounds. By this one, every stone has heard the new word" | The same model. With the question of "wide" on the labels of "tired", the street gets 52. With the question of "tired" on the labels of "wide", the street gets 35. So both the question and the labels changed. When "it" cannot see the last word in layers 1 to 6, the street still gets 67 | A test of 2026-11-28: the critic's `swap.py`, run again by the director |
+| "A hundred and forty-four" circles | [Devlin et al., BERT](https://arxiv.org/abs/1810.04805), and [Clark et al., What Does BERT Look At?](https://arxiv.org/abs/1906.04341) | "BERT BASE (L=12, H=768, A=12, ...)", "the 144 attention heads in BERT" |
+| "The machine read three billion words" | [Devlin et al., BERT](https://arxiv.org/abs/1810.04805) | "the BooksCorpus (800M words) and English Wikipedia (2,500M words)": 3.3 billion words, and the model passes over them more than one time |
+| "The spare ones wait on a blank stone at the end" | Our run: [SEP] has 26.4 of the 28.9, and the length of its value is 0.40, a tenth of the length of the value of a word. [Clark et al., What Does BERT Look At?](https://arxiv.org/abs/1906.04341) | "we speculate that attention over these special tokens might be used as a sort of "no-op" when the attention head's function is not applicable" |
+| "GPT-3 has nine thousand two hundred and sixteen" | [Brown et al., Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165), table 2.1 | GPT-3 175B: 96 layers, 96 heads. 96 x 96 = 9,216 |
+
+The question "which of you gets tired?" is our reading of the question vector. The voice says "something like".

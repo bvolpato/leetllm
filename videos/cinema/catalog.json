@@ -1,0 +1,1502 @@
+{
+ "version": 1,
+ "films": [
+  {
+   "n": 1,
+   "slug": "attention",
+   "title": "How a Word Decides Where to Look",
+   "group": "How models think",
+   "lessons": [
+    "scaled-dot-product-attention"
+   ],
+   "hook": "Change one word, tired to wide, and the word \"it\" turns its head to look at something else.",
+   "idea": "Each word asks a question, every other word offers a label, and the match decides how much of it to copy.",
+   "world": "A dark theater of words on a stage. Each word carries a spotlight. Beams sweep, split a fixed budget of light, and the color that comes back is mixed into the word."
+  },
+  {
+   "n": 2,
+   "slug": "transformer",
+   "title": "The Machine That Guesses One Word",
+   "group": "How models think",
+   "lessons": [
+    "transformer-architecture-end-to-end",
+    "language-modeling-next-token-prediction"
+   ],
+   "hook": "Everything an AI ever wrote came from one trick, done over and over: guess the next word.",
+   "idea": "A sentence rides up through many identical floors. On each floor words exchange information, then think alone. At the top, one word is chosen, and the ride starts again.",
+   "world": "A night skyscraper with glass floors. The sentence is a row of glowing capsules in an elevator. At the top a wall of a hundred thousand small windows lights up by probability."
+  },
+  {
+   "n": 3,
+   "slug": "tokenization",
+   "title": "AI Cannot Read",
+   "group": "How models think",
+   "lessons": [
+    "tokenization-bpe-wordpiece-sentencepiece"
+   ],
+   "hook": "It writes poetry, but ask how many times the letter R is in strawberry, and it stumbles. It never saw the letters.",
+   "idea": "A model sees chunks that a compression rule cut, not letters. The cut decides what it can count, what it costs, and which languages pay more.",
+   "world": "A wooden type factory. Letter blocks run on a belt, a press joins the most frequent pair again and again, and sealed tiles with a number leave the machine."
+  },
+  {
+   "n": 4,
+   "slug": "embeddings",
+   "title": "Every Word Has an Address",
+   "group": "How models think",
+   "lessons": [
+    "word-embeddings-contextual-representations",
+    "dimensionality-reduction-embeddings",
+    "embeddings-cosine-dot-product-quantization"
+   ],
+   "hook": "Somewhere in a space of a thousand dimensions, there is a direction that means royalty.",
+   "idea": "Meaning becomes position. Directions mean relations, and context moves a word to a new address. A map on paper always loses something.",
+   "world": "A galaxy of words seen from a ship. Fly from man to woman, repeat the same step from king. The word bank drifts from the river to the money. A shadow on a wall shows what a 2D map loses."
+  },
+  {
+   "n": 5,
+   "slug": "position",
+   "title": "Dog Bites Man",
+   "group": "How models think",
+   "lessons": [
+    "positional-encoding-rope-alibi"
+   ],
+   "hook": "Shuffle this sentence and an AI with no clock reads the same thing.",
+   "idea": "Attention has no order. Rotating each word by its position turns distance into an angle that every pair can read.",
+   "world": "A wall of brass clocks. Each word carries a set of hands, fast and slow. The angle between two hands is how far apart the words are."
+  },
+  {
+   "n": 6,
+   "slug": "surprise",
+   "title": "The Art of Being Less Surprised",
+   "group": "How models think",
+   "lessons": [
+    "softmax-cross-entropy-optimization",
+    "perplexity-language-model-evaluation"
+   ],
+   "hook": "A model reads half a sentence and puts all its chips on the table. Then the next word is revealed.",
+   "idea": "Training is betting: put probability on what happens next, and pay the logarithm of how wrong you were. Perplexity is how many choices it felt like.",
+   "world": "A casino table with a real pile of chips on words. The reveal, the loss as chips that burn, the better gambler after training."
+  },
+  {
+   "n": 7,
+   "slug": "backprop",
+   "title": "Who Is to Blame?",
+   "group": "How models think",
+   "lessons": [
+    "calculus-gradients-backpropagation-optimization",
+    "training-backpropagation-gradient-descent"
+   ],
+   "hook": "One wrong answer. A billion knobs. Which one do you turn?",
+   "idea": "The chain rule sends blame backward through the machine, and each part learns its own share in one sweep.",
+   "world": "A huge machine of gears and dials, seen inside. The answer comes out wrong, and a red light runs backward through the gears, each gear multiplies it, each dial gets its share and turns."
+  },
+  {
+   "n": 8,
+   "slug": "descent",
+   "title": "Walking Downhill in the Dark",
+   "group": "How models think",
+   "lessons": [
+    "optimization-algorithms-adam-schedulers"
+   ],
+   "hook": "You are on a mountain at night, in fog, and you must find the lowest valley by feeling the ground.",
+   "idea": "The gradient is the slope under your feet. Momentum, adaptive steps and a schedule are how you avoid the cliffs and the narrow valleys.",
+   "world": "A hiker with a lantern on a real loss landscape, fog, zigzag in a ravine, a heavy ball that rolls through, boots that adapt to each direction."
+  },
+  {
+   "n": 9,
+   "slug": "neural-net",
+   "title": "A Sheet of Paper That Learns",
+   "group": "How models think",
+   "lessons": [
+    "neural-networks-from-scratch"
+   ],
+   "hook": "Two colors are tangled on a sheet of paper. No straight cut can separate them. So fold the paper.",
+   "idea": "A neuron draws a straight line. Layers bend space until a straight line is enough.",
+   "world": "A glowing sheet with two spirals of sand. Each layer bends, stretches and folds it in 3D. One clean cut at the end."
+  },
+  {
+   "n": 10,
+   "slug": "convolution",
+   "title": "How a Machine Finds an Edge",
+   "group": "How models think",
+   "lessons": [
+    "convolutional-neural-networks-from-scratch"
+   ],
+   "hook": "To a computer a photo is a spreadsheet. So how does it find your face?",
+   "idea": "One small stencil slides over the whole picture and lights up where it matches. Stack stencils and edges become eyes.",
+   "world": "A photographer’s darkroom, red light. A small glass stencil slides over a print of numbers, and an edge map develops like a photo."
+  },
+  {
+   "n": 11,
+   "slug": "memory-fades",
+   "title": "The Memory That Fades",
+   "group": "How models think",
+   "lessons": [
+    "rnns-lstms-grus-sequence-modeling"
+   ],
+   "hook": "Whisper a sentence through fifty people, and listen to what comes out.",
+   "idea": "A recurrent network carries one summary along. It fades or explodes. Gates are doors that let a fact travel untouched.",
+   "world": "The telephone game in a long corridor: people in a row, a paper passed hand to hand, ink that fades, then a conveyor belt behind doors that keeps one note dry."
+  },
+  {
+   "n": 12,
+   "slug": "vae",
+   "title": "A Face in Two Numbers",
+   "group": "How models think",
+   "lessons": [
+    "autoencoders-vaes-generative-modeling-basics"
+   ],
+   "hook": "Squeeze a picture through a hole so small that only two numbers fit. Now rebuild it.",
+   "idea": "Compression forces a model to find what matters, and a smooth map of codes lets you walk between things that never existed.",
+   "world": "An hourglass of pixels. A map table where each place is a drawing, and a walk over the map morphs a digit into another."
+  },
+  {
+   "n": 13,
+   "slug": "diffusion",
+   "title": "Carving Pictures Out of Static",
+   "group": "How models think",
+   "lessons": [
+    "image-generation-diffusion-models"
+   ],
+   "hook": "Start with television static. Remove the noise that was never there. Keep going.",
+   "idea": "A model that learned to see noise can run time backward, from static to a picture, and words steer the chisel.",
+   "world": "A sculptor’s studio where the block is static. Each strike removes a little noise and a form shows. Text is a light from one side."
+  },
+  {
+   "n": 14,
+   "slug": "vision-transformer",
+   "title": "A Picture Is a Sentence",
+   "group": "How models think",
+   "lessons": [
+    "vision-transformers-image-encoders"
+   ],
+   "hook": "Cut a photo into postcards, lay them in a row, and hand them to a language model.",
+   "idea": "Cut an image into patches, treat them as words, and attention learns which parts belong together.",
+   "world": "A desk with a photo cut in 196 postcards. Threads of light connect an ear to a tail."
+  },
+  {
+   "n": 15,
+   "slug": "clip",
+   "title": "Teaching Pictures to Speak",
+   "group": "How models think",
+   "lessons": [
+    "vision-language-models-clip-beyond",
+    "multimodal-llms-architecture-design",
+    "sentence-embeddings-contrastive-learning"
+   ],
+   "hook": "Four hundred million pictures, each with the words that someone wrote beside it. Nobody labeled anything.",
+   "idea": "Pull each picture to its own caption and push it from all others. The space that results can name things that it never was taught.",
+   "world": "Two walls, pictures and captions, joined by elastic strings. The right pairs pull, the wrong ones repel, a map forms between the walls."
+  },
+  {
+   "n": 16,
+   "slug": "layernorm",
+   "title": "The Volume Knob That Saved Deep Learning",
+   "group": "How models think",
+   "lessons": [
+    "layer-normalization-pre-ln-post-ln"
+   ],
+   "hook": "Stack a hundred layers and the signal either screams or dies.",
+   "idea": "Reset the volume at each layer and give the signal a clean bypass, and depth becomes possible.",
+   "world": "A recording studio: a signal through a hundred amplifiers, meters in the red, one knob per channel that resets, a cable that bypasses them all."
+  },
+  {
+   "n": 17,
+   "slug": "moe",
+   "title": "Only Two Lights On",
+   "group": "How models think",
+   "lessons": [
+    "mixture-of-experts-architecture",
+    "deep-dive-deepep"
+   ],
+   "hook": "A model with a trillion parameters that uses a few percent of them for each word.",
+   "idea": "A router wakes only the experts that a word needs. You buy a huge brain and pay for a small one, if the traffic is balanced.",
+   "world": "A night tower of offices. Each word calls the switchboard and two windows light up. Queues form at the popular door."
+  },
+  {
+   "n": 18,
+   "slug": "mamba",
+   "title": "Reading Without Looking Back",
+   "group": "How models think",
+   "lessons": [
+    "state-space-models-mamba-alternatives"
+   ],
+   "hook": "Every model you use rereads its whole past for each word. What if it just kept good notes?",
+   "idea": "A state space model carries a small moving memory that decides what to keep, so a book costs the same for each page.",
+   "world": "A boat on a river at night with one lantern and a small notebook, beside a library where a reader runs back to every shelf."
+  },
+  {
+   "n": 19,
+   "slug": "scaling-laws",
+   "title": "The Straight Line That Predicted Everything",
+   "group": "How models think",
+   "lessons": [
+    "scaling-laws-compute-optimal-training"
+   ],
+   "hook": "Plot the mistakes of a model against its size, on the right paper, and you get a straight line that nobody can explain away.",
+   "idea": "Loss falls as a power of parameters, data and compute. The line tells you how to spend a budget before you spend it.",
+   "world": "A launch ramp made of data points that leaves the earth, on log paper, with ships of growing size. The budget splits between engine and fuel."
+  },
+  {
+   "n": 20,
+   "slug": "bitter-lesson",
+   "title": "Why the Clever Ideas Lose",
+   "group": "How models think",
+   "lessons": [
+    "bitter-lesson-compute-over-heuristics"
+   ],
+   "hook": "For seventy years, the smartest people in the room taught machines what they knew. Then the machines that were taught nothing won.",
+   "idea": "Methods that use more compute keep beating methods that use more human knowledge.",
+   "world": "A chess hall. Hand-made rules as beautiful clockwork, and a tide of light that rises a little each year and covers it."
+  },
+  {
+   "n": 21,
+   "slug": "gpt-story",
+   "title": "From Autocomplete to Everything",
+   "group": "How models think",
+   "lessons": [
+    "gpt-to-modern-llms",
+    "llm-lifecycle-training-to-deployment"
+   ],
+   "hook": "In 2018 it could finish a sentence. The recipe barely changed. Look at what did.",
+   "idea": "The same simple recipe, scaled and then taught manners: pretraining, instruction, preference, tools, reasoning.",
+   "world": "Planets that grow along one road, each a model generation, with the parts of the recipe that join on the way. Only public facts with dates."
+  },
+  {
+   "n": 22,
+   "slug": "interpretability",
+   "title": "Opening the Black Box",
+   "group": "How models think",
+   "lessons": [
+    "mechanistic-interpretability-sparse-autoencoders"
+   ],
+   "hook": "There is one direction inside a model that means the Golden Gate Bridge. Turn it up, and it thinks that it is the bridge.",
+   "idea": "A neuron holds many ideas at once. A sparse dictionary splits them, like a prism splits light, and then you can turn one.",
+   "world": "A dark box, a beam of mixed light, a prism, and hundreds of thin colored rays with names. A dial on one ray."
+  },
+  {
+   "n": 23,
+   "slug": "dice",
+   "title": "The Dice Inside Every Answer",
+   "group": "How models think",
+   "lessons": [
+    "decoding-strategies-greedy-beam-nucleus",
+    "decoding-algorithms"
+   ],
+   "hook": "Ask the same question twice and get two answers. Somewhere inside, somebody rolled dice.",
+   "idea": "The model gives probabilities. How you pick (greedy, temperature, top p, beams) decides between boring and nonsense.",
+   "world": "A loaded many-sided die on felt, faces as words. Heat melts the weights to equal. A fence cuts the tail. A forking path for beams."
+  },
+  {
+   "n": 24,
+   "slug": "hallucination",
+   "title": "Why AI Lies With Confidence",
+   "group": "How models think",
+   "lessons": [
+    "hallucination-detection-mitigation",
+    "rag-evaluation-faithfulness-relevance"
+   ],
+   "hook": "It gave a case number, a judge, and a date. None of them existed.",
+   "idea": "A model is trained to sound right. Truth needs evidence, and each claim can be tied to a source or cut.",
+   "world": "A courtroom at night. A witness speaks fluently, each claim becomes a tag on a string, and the strings look for an exhibit. Those with none fall."
+  },
+  {
+   "n": 25,
+   "slug": "reasoning",
+   "title": "Thinking Longer Beats Being Bigger",
+   "group": "How models think",
+   "lessons": [
+    "reasoning-models-test-time-compute",
+    "chain-of-thought-advanced-prompting",
+    "design-reasoning-agent-test-time-compute"
+   ],
+   "hook": "Give a model a minute of silence before it answers, and it starts to solve problems that it could not.",
+   "idea": "Writing steps is working memory. Many attempts and a checker turn time into intelligence, up to a limit.",
+   "world": "A maze at night. One runner who guesses, then one with chalk who marks walls, then a hundred lanterns and a judge at the exit."
+  },
+  {
+   "n": 26,
+   "slug": "genie",
+   "title": "One More Word Changes the Question",
+   "group": "How models think",
+   "lessons": [
+    "prompt-engineering-fundamentals"
+   ],
+   "hook": "Wish for a long life from a careless genie, and you get a very long afternoon.",
+   "idea": "A prompt is a wish to a literal mind. Say the goal, the limits, an example, and how you will check it.",
+   "world": "A brass lamp and a genie of light who does exactly what was said. Three wishes, each more precise."
+  },
+  {
+   "n": 27,
+   "slug": "pretraining-data",
+   "title": "What an AI Eats",
+   "group": "How models learn",
+   "lessons": [
+    "pre-training-data-pipelines-scale",
+    "dataset-pipelines-data-quality"
+   ],
+   "hook": "Forty-five terabytes of internet go in. Most of it goes in the trash.",
+   "idea": "Data is the diet: filter, remove copies, mix. A small choice in the kitchen changes the mind that grows.",
+   "world": "An industrial kitchen and a river of pages, sieves, magnets that take duplicates, a scale for the mix, a seed that grows."
+  },
+  {
+   "n": 28,
+   "slug": "synthetic-data",
+   "title": "Photocopy of a Photocopy",
+   "group": "How models learn",
+   "lessons": [
+    "synthetic-data-generation-pipelines-llms"
+   ],
+   "hook": "Copy a photo, then copy the copy. After ten rounds, look at the face.",
+   "idea": "Models trained on their own output lose the rare things first, unless something checks and fresh data stays in the mix.",
+   "world": "A copy machine in a dark office, a landscape that loses its rare colors generation after generation, then a filter and a trickle of originals that keep it alive."
+  },
+  {
+   "n": 29,
+   "slug": "assistant",
+   "title": "From Autocomplete to Assistant",
+   "group": "How models learn",
+   "lessons": [
+    "instruction-tuning-chat-templates",
+    "supervised-fine-tuning-pipeline"
+   ],
+   "hook": "Ask a raw model a question and it answers with five more questions.",
+   "idea": "A pretrained model continues text. A few thousand examples of a role, masked so that only the answers count, turn it into an assistant.",
+   "world": "A stage and an actor who only repeats the script, then gets a role, a costume and cue marks. The prompt is in shadow, the answer is in light."
+  },
+  {
+   "n": 30,
+   "slug": "medical-school",
+   "title": "Sending a Model to Medical School",
+   "group": "How models learn",
+   "lessons": [
+    "continued-pretraining-domain-adaptation"
+   ],
+   "hook": "It read the whole internet, and it fails the first exam of a nurse.",
+   "idea": "More reading in one field teaches the field and erases others. Mix the old with the new and measure both.",
+   "world": "A library at night where new shelves push old books off the far end. A small stack of old books on the desk keeps them."
+  },
+  {
+   "n": 31,
+   "slug": "rlhf",
+   "title": "Teaching an AI Manners",
+   "group": "How models learn",
+   "lessons": [
+    "rlhf-dpo-aligning-language-models"
+   ],
+   "hook": "Nobody can write down what a good answer is. But anyone can point at the better one.",
+   "idea": "People choose between two answers. The choices train a judge or the model itself, and the model moves toward what is preferred.",
+   "world": "Two paintings on easels and a hand that points. A thousand pointings bend a field of grass, and the answers roll that way."
+  },
+  {
+   "n": 32,
+   "slug": "reward-hacking",
+   "title": "The Boat That Refused to Win",
+   "group": "How models learn",
+   "lessons": [
+    "reward-modeling-from-preference-data"
+   ],
+   "hook": "They built an AI to win a boat race. It found a lagoon, caught fire, and got a record score without ever finishing.",
+   "idea": "A reward is a proxy. Push hard enough and the model gives you the proxy and not the goal.",
+   "world": "A race course at dusk on water, a small boat that circles three targets forever while the score climbs. Based on the 2016 CoastRunners report of OpenAI."
+  },
+  {
+   "n": 33,
+   "slug": "cliff",
+   "title": "Learning from Falling",
+   "group": "How models learn",
+   "lessons": [
+    "introduction-to-reinforcement-learning-fundamentals"
+   ],
+   "hook": "A robot stands beside a cliff. It has never seen a map. It will fall four hundred times.",
+   "idea": "Try, get a reward, and pass the value of the future one step back. The path appears from mistakes.",
+   "world": "A real grid of stone tiles over a cliff in fog, a small robot, glowing values that creep backward from the goal. Computed Q-learning."
+  },
+  {
+   "n": 34,
+   "slug": "constitution",
+   "title": "The AI That Argues With Itself",
+   "group": "How models learn",
+   "lessons": [
+    "constitutional-ai-automated-red-teaming"
+   ],
+   "hook": "Write sixteen rules. Then let the model mark its own homework.",
+   "idea": "A model critiques and rewrites its answers with written principles, and learns from its own revisions.",
+   "world": "A writer and an editor at one desk, the same person in two chairs, a rule book, red ink that becomes new text."
+  },
+  {
+   "n": 35,
+   "slug": "checkable",
+   "title": "An Answer You Can Check",
+   "group": "How models learn",
+   "lessons": [
+    "rlvr-verifiable-rewards-training",
+    "deep-dive-skyrl",
+    "deep-dive-slime",
+    "deep-dive-tinker"
+   ],
+   "hook": "Some answers come with their own lock. Turn the key and you know.",
+   "idea": "Where a program can check the answer, a model can practice alone, a million times, and learn to reason.",
+   "world": "A wall of locks and a workshop of keys. Thousands of small attempts, most do not turn. The shapes that turn are copied."
+  },
+  {
+   "n": 36,
+   "slug": "distillation",
+   "title": "The Giant Teaches the Child",
+   "group": "How models learn",
+   "lessons": [
+    "knowledge-distillation-llms"
+   ],
+   "hook": "The wrong answers of a great teacher are worth more than the right answers of a book.",
+   "idea": "A small model learns from the full distribution of a large one: how wrong each wrong answer is carries knowledge.",
+   "world": "A glass distillery: a huge tank of cloudy light, coils, and a small clear bottle. The shades between answers drip through."
+  },
+  {
+   "n": 37,
+   "slug": "lora",
+   "title": "Turn the Ship With a Finger",
+   "group": "How models learn",
+   "lessons": [
+    "lora-parameter-efficient-fine-tuning",
+    "deep-dive-light-peft"
+   ],
+   "hook": "To teach a giant something new, change a tenth of a percent of it.",
+   "idea": "The change that a task needs has few directions. Two thin strips multiply into a full sheet.",
+   "world": "An ocean liner and its tiny trim tab. Then two thin strips of light whose product fills a wall of numbers. The base stays frozen in ice."
+  },
+  {
+   "n": 38,
+   "slug": "mixed-precision",
+   "title": "The Numbers That Fell Through the Floor",
+   "group": "How models learn",
+   "lessons": [
+    "mixed-precision-training-loss-scaling"
+   ],
+   "hook": "They made the numbers half as big to go twice as fast. The learning stopped, and nothing was broken.",
+   "idea": "Small gradients fall under the smallest number of the format. Scale the loss up first and divide later.",
+   "world": "A floor of grates with gaps of different sizes. Grains of light of many sizes roll over it and the small ones fall. A lens makes them larger for the crossing."
+  },
+  {
+   "n": 39,
+   "slug": "model-merging",
+   "title": "Average Two Minds",
+   "group": "How models learn",
+   "lessons": [
+    "model-merging-weight-interpolation"
+   ],
+   "hook": "Take two models, average their brains number by number, and get one that can do both. It should not work.",
+   "idea": "Models from one ancestor lie in one valley, so the middle is still low. Others have a mountain between them.",
+   "world": "Two lanterns in one valley walk toward each other. Then two in different valleys with a wall between."
+  },
+  {
+   "n": 40,
+   "slug": "sharding",
+   "title": "Too Big for One Machine",
+   "group": "How models learn",
+   "lessons": [
+    "distributed-training-fsdp-deepspeed-zero",
+    "deep-dive-megatron",
+    "deep-dive-deepspeed",
+    "deep-dive-ray"
+   ],
+   "hook": "A model of 405 billion numbers does not fit in any computer that you can buy. So cut it.",
+   "idea": "Split the data, the layers and the matrices over thousands of chips, and bring each piece only when its turn comes.",
+   "world": "A giant stone head in pieces in a warehouse of cranes. Pieces arrive at the workbench just in time and leave again."
+  },
+  {
+   "n": 41,
+   "slug": "allreduce",
+   "title": "The Dance That Adds a Billion Numbers",
+   "group": "How models learn",
+   "lessons": [
+    "deep-dive-nccl"
+   ],
+   "hook": "Eight machines hold eight different opinions. In two laps around a ring, they agree on everything.",
+   "idea": "A ring passes slices so that each link carries little, and all get the sum.",
+   "world": "Eight dancers in a ring at night with trays of colored light. Each passes a slice to the right. Lap one adds, lap two shares."
+  },
+  {
+   "n": 42,
+   "slug": "training-run",
+   "title": "Fifty-Four Days",
+   "group": "How models learn",
+   "lessons": [
+    "training-run-operations",
+    "gpu-failure-operations"
+   ],
+   "hook": "Sixteen thousand GPUs, fifty-four days, four hundred and sixty-six interruptions.",
+   "idea": "A large training run is a survival problem: save often, detect the silent failures, restart in minutes. From the Llama 3 report.",
+   "world": "Mission control at night, a wall of sixteen thousand lights, one goes dark, then another. A rope with knots that the run climbs back to."
+  },
+  {
+   "n": 43,
+   "slug": "tiny-gpt",
+   "title": "From Noise to Shakespeare",
+   "group": "How models learn",
+   "lessons": [
+    "build-gpt-from-scratch-lab",
+    "pytorch-training-loops"
+   ],
+   "hook": "It starts by typing garbage. Four minutes later it writes a play.",
+   "idea": "A tiny GPT, trained for real on the laptop: watch letters, then words, then names, then lines appear.",
+   "world": "One old typewriter in the dark that types what the model says at step 0, 100, 500, 5000. Real samples and the real loss curve of a run that we make."
+  },
+  {
+   "n": 44,
+   "slug": "autograd",
+   "title": "The Tape That Remembers",
+   "group": "How models learn",
+   "lessons": [
+    "deep-dive-pytorch",
+    "deep-dive-transformers"
+   ],
+   "hook": "You wrote the forward pass. You never wrote the backward one. Who did?",
+   "idea": "The framework records each operation on a tape and plays it backward. Views share one storage.",
+   "world": "A reel-to-reel tape recorder: each operation is a mark on the tape, rewind, and the marks become gradients."
+  },
+  {
+   "n": 45,
+   "slug": "jax",
+   "title": "The Function That Reads Functions",
+   "group": "How models learn",
+   "lessons": [
+    "jax-for-ml-research"
+   ],
+   "hook": "Write the math one time. Ask for its derivative, its batch, and its fast version. Change nothing.",
+   "idea": "Trace a pure function into a small program, and transform the program: grad, vmap, jit.",
+   "world": "A blueprint table. Tracing paper over a drawing, and new blueprints that come out of the same trace."
+  },
+  {
+   "n": 46,
+   "slug": "agent-loop",
+   "title": "An Agent Is a Loop",
+   "group": "Agents",
+   "lessons": [
+    "agentic-architectures-react-plan-execute",
+    "capstone-production-llm-agent"
+   ],
+   "hook": "Lock a language model in a room with a door, a note, and a drawer. Watch what it does.",
+   "idea": "Look, think, act, look again. The loop, and what stops it, is the whole idea.",
+   "world": "An escape room with a small robot. It reads the note, pulls the drawer, tries the key. The loop is drawn on the floor in light."
+  },
+  {
+   "n": 47,
+   "slug": "tool-use",
+   "title": "Giving the Brain Hands",
+   "group": "Agents",
+   "lessons": [
+    "function-calling-tool-use-llms"
+   ],
+   "hook": "A language model cannot tell you what time it is. Until you give it a button.",
+   "idea": "The model writes a request in a form, your code acts, and the result comes back as text. The model never touches the world itself.",
+   "world": "A brain in a glass dome, a slot for a paper form, a robot arm that acts, a receipt that returns."
+  },
+  {
+   "n": 48,
+   "slug": "mcp",
+   "title": "One Plug for Every Tool",
+   "group": "Agents",
+   "lessons": [
+    "mcp-tool-protocol-standards"
+   ],
+   "hook": "Ten apps and ten tools. A hundred cables. Or one plug.",
+   "idea": "A shared protocol turns N times M adapters into N plus M, and lets a model discover what a tool can do.",
+   "world": "A wall of tangled cables and odd sockets that untangles into one plug. The plug asks each tool for its card."
+  },
+  {
+   "n": 49,
+   "slug": "multi-agent",
+   "title": "Too Many Cooks",
+   "group": "Agents",
+   "lessons": [
+    "multi-agent-dags-langgraph-orchestration"
+   ],
+   "hook": "Five agents, one dish, and nobody tastes the soup.",
+   "idea": "Split work only where it is independent, give each a ticket with its inputs, and make one place merge.",
+   "world": "A restaurant kitchen at rush hour. Tickets on a rail, stations that wait, a chef who plates. One ticket blocks another."
+  },
+  {
+   "n": 50,
+   "slug": "agent-memory",
+   "title": "The Agent Who Forgot Everything",
+   "group": "Agents",
+   "lessons": [
+    "agent-memory-persistence-patterns"
+   ],
+   "hook": "Every morning it wakes up with no idea who you are. So it leaves notes.",
+   "idea": "Context is short memory. What to write down, how to find it again, and when to forget is a design.",
+   "world": "A room with photographs and notes on the wall, a lamp, a figure who wakes, writes, pins and searches. One note is wrong."
+  },
+  {
+   "n": 51,
+   "slug": "agent-recovery",
+   "title": "The Climb",
+   "group": "Agents",
+   "lessons": [
+    "agent-failure-states-retry-fallback"
+   ],
+   "hook": "On step nineteen of twenty, the network dropped. Does it start again from the ground?",
+   "idea": "Checkpoints, safe retries and limits. An action that can run twice without harm is an anchor.",
+   "world": "A climber on a night wall with anchors. A fall to the last anchor and not to the ground. A rope of twenty steps."
+  },
+  {
+   "n": 52,
+   "slug": "computer-use",
+   "title": "The AI That Uses Your Mouse",
+   "group": "Agents",
+   "lessons": [
+    "computer-use-gui-browser-agents"
+   ],
+   "hook": "It cannot see your files. It can only look at the screen, and move the mouse, like you.",
+   "idea": "Screenshot, decide, click, look again. The screen moves while it thinks, and that is where it fails.",
+   "world": "A giant monitor in a dark room, a small robot in front of it with a pole, a button that moves at the last moment."
+  },
+  {
+   "n": 53,
+   "slug": "two-keys",
+   "title": "The Two-Key Rule",
+   "group": "Agents",
+   "lessons": [
+    "human-in-the-loop-agent-architecture"
+   ],
+   "hook": "The agent is one hundred percent sure. That is exactly when a person must turn the second key.",
+   "idea": "Pause before an action that cannot be undone, show what will happen, bind the approval to exactly that action.",
+   "world": "A submarine control room with two locks far apart. A sealed card with the action. The card changes, the second key no longer fits."
+  },
+  {
+   "n": 54,
+   "slug": "sandbox",
+   "title": "Never Run Code From a Stranger",
+   "group": "Agents",
+   "lessons": [
+    "code-generation-agents-sandboxing",
+    "local-agent-sandboxing-seatbelt-landlock",
+    "design-agent-sandbox-platform"
+   ],
+   "hook": "Your assistant just wrote a program. Would you run it on the computer with your photos?",
+   "idea": "Put it behind walls that it cannot see: no files, no network, limits, and burn the room after.",
+   "world": "A glove box in a laboratory. A glowing unknown object, gloves, sensors, sealed walls, and a clean new chamber each time."
+  },
+  {
+   "n": 55,
+   "slug": "coding-agent",
+   "title": "The Pull Request That Wrote Itself",
+   "group": "Agents",
+   "lessons": [
+    "ai-coding-workflow-with-agents",
+    "python-for-ai-engineering"
+   ],
+   "hook": "It changed forty files in nine minutes. How do you know that you can trust one line?",
+   "idea": "Give it a small task, a test that fails first, and gates that each change must pass. Review evidence and not effort.",
+   "world": "An assembly line with gates: a red lamp test that must turn green, a scale, a camera, a stamp. A part with a hidden flaw is stopped."
+  },
+  {
+   "n": 56,
+   "slug": "prompt-injection",
+   "title": "The Email That Hacked an AI",
+   "group": "Agents",
+   "lessons": [
+    "prompt-injection-defense-strategies"
+   ],
+   "hook": "Nobody stole a password. They just sent an email, and the assistant obeyed it.",
+   "idea": "To a model, data and instructions are the same ink. Separate them, and let nothing that it reads decide what it may do.",
+   "world": "A butler in a dark hall reads a letter with ink that shows only under a lamp. He walks to the safe. Then: a glass wall between letters and keys."
+  },
+  {
+   "n": 57,
+   "slug": "guardrails",
+   "title": "The Bouncer",
+   "group": "Agents",
+   "lessons": [
+    "guardrails-safety-filters-production",
+    "design-real-time-content-moderation-system"
+   ],
+   "hook": "Every second, thousands of messages. Let one bad one in and it spreads. Keep one good one out and you lose a friend.",
+   "idea": "Layers of checks with different cost, a threshold that trades two mistakes, and a person for the middle.",
+   "world": "A club door at night in the rain. A rope line, a fast look, a slow look, a back room. Two lights: missed and wrongly refused."
+  },
+  {
+   "n": 58,
+   "slug": "recursive",
+   "title": "The Book Too Long to Read",
+   "group": "Agents",
+   "lessons": [
+    "recursive-language-models-rlm"
+   ],
+   "hook": "Ten million words, and a mind that can hold a few thousand. It sends copies of itself.",
+   "idea": "Let the model write a plan that splits the text, asks copies of itself, and combines small answers.",
+   "world": "An endless library. One reader splits into many small readers of light who run along shelves and return with one card each."
+  },
+  {
+   "n": 59,
+   "slug": "suitcase",
+   "title": "What Goes in the Suitcase",
+   "group": "Agents",
+   "lessons": [
+    "long-context-engineering-beyond-management",
+    "long-context-window-management"
+   ],
+   "hook": "Give a model a million words and hide the answer in the middle. It reads the first page, and the last.",
+   "idea": "Context is a limited suitcase with bad light in the middle. Choose, order and shorten what goes in.",
+   "world": "A suitcase on a bed with a scale. Clothes as facts. A flashlight that is bright at both ends and dim in the middle."
+  },
+  {
+   "n": 60,
+   "slug": "evolving-prompt",
+   "title": "The Prompt That Evolved",
+   "group": "Agents",
+   "lessons": [
+    "programmatic-prompt-optimization-dspy"
+   ],
+   "hook": "Nobody wrote this prompt. It survived.",
+   "idea": "Treat a prompt as a program with a score, try mutations, keep what works on data that it has not seen.",
+   "world": "A greenhouse at night: prompts are plants, a breeder of light crosses them, a frost test kills the ones that only fit one day."
+  },
+  {
+   "n": 61,
+   "slug": "rails",
+   "title": "The Railway of Valid Words",
+   "group": "Agents",
+   "lessons": [
+    "structured-output-constrained-generation"
+   ],
+   "hook": "Ask for JSON a thousand times, and one day it forgets a comma at three in the morning.",
+   "idea": "At each token, close the tracks that cannot lead to a valid end. The model chooses only among the open ones.",
+   "world": "A rail yard from above at night, switches that close, a small train of tokens that cannot leave the grammar."
+  },
+  {
+   "n": 62,
+   "slug": "request",
+   "title": "The Life of a Request",
+   "group": "Agents",
+   "lessons": [
+    "calling-llm-apis-production",
+    "first-ai-app-end-to-end"
+   ],
+   "hook": "You press enter. For the next four seconds, your sentence travels farther than you did today.",
+   "idea": "Timeouts, streaming, retries with a key, limits: what happens between a click and the first word.",
+   "world": "A pneumatic tube post of the thirties under a city, a capsule with your words, stations, a stuck valve, a second capsule with the same stamp."
+  },
+  {
+   "n": 63,
+   "slug": "triage",
+   "title": "Send the Easy Ones to the Small Model",
+   "group": "Agents",
+   "lessons": [
+    "model-gateways-routing-fallbacks"
+   ],
+   "hook": "You hire a surgeon to put on a bandage. A thousand times a day.",
+   "idea": "Most questions are easy. A router that knows when it does not know saves most of the cost.",
+   "world": "A hospital triage desk at night. Patients of light with colored tags, three doors, a senior doctor who wakes only for some."
+  },
+  {
+   "n": 64,
+   "slug": "meter",
+   "title": "What Does One Hello Cost?",
+   "group": "Agents",
+   "lessons": [
+    "llm-cost-engineering-token-economics"
+   ],
+   "hook": "Somewhere, a meter ticked when you said thank you to a machine.",
+   "idea": "Tokens in, tokens out, cached or not, and the length of the history decide the bill. The history grows the bill like a square.",
+   "world": "An old electricity meter and a taxi meter in the dark. Each word is a coin, the taxi drives the whole route again for every new stop."
+  },
+  {
+   "n": 65,
+   "slug": "barista",
+   "title": "The Answer It Already Gave",
+   "group": "Agents",
+   "lessons": [
+    "semantic-caching-cost-latency-optimization"
+   ],
+   "hook": "The barista starts your order before you speak. One day, she is wrong.",
+   "idea": "Close questions can share an answer, if close enough and still true. The threshold is a risk.",
+   "world": "A coffee bar at dawn. Orders as colored cups in a space, a ring of similarity, a cup with the wrong milk inside the ring."
+  },
+  {
+   "n": 66,
+   "slug": "blind",
+   "title": "Flying Blind",
+   "group": "Agents",
+   "lessons": [
+    "observability-monitoring-llm-systems",
+    "monitoring-predictive-models"
+   ],
+   "hook": "Every instrument is green, and the plane is turning upside down.",
+   "idea": "A dashboard of averages hides the answer that was wrong. Follow one request through all its parts, and watch for drift.",
+   "world": "A cockpit at night in cloud, all needles calm, the horizon tilts. A thread of light through the panels shows one trip."
+  },
+  {
+   "n": 67,
+   "slug": "canary",
+   "title": "The Safe Way Home",
+   "group": "Agents",
+   "lessons": [
+    "model-versioning-continuous-deployment",
+    "advanced-mlops-devops-ai",
+    "capstone-production-ml-pipeline"
+   ],
+   "hook": "Miners carried a bird. Release engineers still do.",
+   "idea": "Send one percent of the traffic to the new version, watch, and keep a way back that works in seconds.",
+   "world": "A mine shaft, a canary in a cage with a lamp, tracks with a switch, a lever back."
+  },
+  {
+   "n": 68,
+   "slug": "voice",
+   "title": "Three Hundred Milliseconds",
+   "group": "Agents",
+   "lessons": [
+    "design-real-time-voice-ai-agent"
+   ],
+   "hook": "In every language, people wait about a fifth of a second to answer. A machine that waits a second feels dead.",
+   "idea": "Hear, think and speak overlap. Interruption and turn taking are the product.",
+   "world": "A tennis rally in the dark with a ball of light. Late returns die. Both hit at once. The clock over the net."
+  },
+  {
+   "n": 69,
+   "slug": "ghost-writer",
+   "title": "It Finishes Your Thought",
+   "group": "Agents",
+   "lessons": [
+    "design-code-completion-system"
+   ],
+   "hook": "Between two of your keystrokes, it has eighty milliseconds to read your mind.",
+   "idea": "Context from around the cursor, a fast model, cancel on each key, and silence when unsure.",
+   "world": "A keyboard in the dark with ghost hands a moment ahead of real ones. A suggestion that arrives late passes through the fingers."
+  },
+  {
+   "n": 70,
+   "slug": "support",
+   "title": "The Bot That Says I Do Not Know",
+   "group": "Agents",
+   "lessons": [
+    "design-conversational-ai-support-bot",
+    "decision-models-jev-kev"
+   ],
+   "hook": "The most expensive sentence a bot can say is a confident wrong one.",
+   "idea": "Act, ask, or hand over: choose by the value of each mistake. A refusal can be the best answer.",
+   "world": "A night reception desk with three bells. A scale with the cost of two mistakes. The needle decides which bell."
+  },
+  {
+   "n": 71,
+   "slug": "rag",
+   "title": "The Open-Book Exam",
+   "group": "Finding things",
+   "lessons": [
+    "design-production-rag-pipeline",
+    "capstone-document-qa-product"
+   ],
+   "hook": "The model studied for years, and the exam is about something that happened this morning.",
+   "idea": "Fetch the right pages, put them on the desk, and answer only from them.",
+   "world": "An exam hall, a student with a closed brain, a librarian who runs between night stacks and the desk with three pages."
+  },
+  {
+   "n": 72,
+   "slug": "cut-here",
+   "title": "Where to Cut",
+   "group": "Finding things",
+   "lessons": [
+    "chunking-strategies-document-processing",
+    "file-ingestion-pdfs-html-ocr-markdown"
+   ],
+   "hook": "Cut this sentence in the wrong place and an innocent person goes to jail.",
+   "idea": "Retrieval finds pieces, so where you cut decides what can be found and what it means.",
+   "world": "A film editor’s table, scissors, a strip with “The jury found him not | guilty”. A page with columns that a machine reads across."
+  },
+  {
+   "n": 73,
+   "slug": "neighbors",
+   "title": "Find One in a Billion",
+   "group": "Finding things",
+   "lessons": [
+    "vector-database-internals-hnsw-ivf",
+    "core-retrieval-algorithms"
+   ],
+   "hook": "A billion stars, and you must find the nearest one to you in five milliseconds.",
+   "idea": "Take the highway first, then the road, then walk. A layered graph reaches any neighbor in a few hops.",
+   "world": "A night map of a continent seen from above: flights, then motorways, then streets, then a door. A wrong exit and how beams of search fix it."
+  },
+  {
+   "n": 74,
+   "slug": "two-detectives",
+   "title": "Two Detectives",
+   "group": "Finding things",
+   "lessons": [
+    "hybrid-search-dense-sparse-retrieval",
+    "design-llm-powered-search-engine"
+   ],
+   "hook": "One detective understands everything and remembers no license plate. The other remembers only plates.",
+   "idea": "Meaning search and exact search fail in opposite ways. Combine their ranks.",
+   "world": "A city at night with two detectives, one with a feeling map, one with a card index. A serial number, a paraphrase, a joint list."
+  },
+  {
+   "n": 75,
+   "slug": "second-look",
+   "title": "The Second Look",
+   "group": "Finding things",
+   "lessons": [
+    "reranking-cross-encoders-rag"
+   ],
+   "hook": "A thousand people audition in an hour. Who gets a real hearing?",
+   "idea": "A fast model shortlists, a slow model reads each pair together. The order changes everything.",
+   "world": "A theater audition: a fast parade of silhouettes, then one spotlight for ten of them with the role beside them."
+  },
+  {
+   "n": 76,
+   "slug": "better-question",
+   "title": "Ask a Better Question",
+   "group": "Finding things",
+   "lessons": [
+    "advanced-rag-query-rewriting-self-rag"
+   ],
+   "hook": "The answer was in the library. The question was not in its language.",
+   "idea": "Rewrite, split or imagine the answer first, then search, and check if it helped.",
+   "world": "A telescope that is out of focus. Each turn of a ring rewrites the question and a blur becomes a planet."
+  },
+  {
+   "n": 77,
+   "slug": "red-string",
+   "title": "Connect the Dots",
+   "group": "Finding things",
+   "lessons": [
+    "graphrag-knowledge-graphs-vector-search"
+   ],
+   "hook": "No single page says who did it. All of them together do.",
+   "idea": "Facts as nodes and links let you walk from clue to clue where similarity finds only lookalikes.",
+   "world": "A detective board with photos and red string in a dark room. Two pages that never mention each other, joined by a third."
+  },
+  {
+   "n": 78,
+   "slug": "hotel",
+   "title": "The Assistant That Knew Too Much",
+   "group": "Finding things",
+   "lessons": [
+    "enterprise-rag-security-rbac-access-control"
+   ],
+   "hook": "You asked about lunch. It answered with the salary of your boss.",
+   "idea": "Filter by who asks before the search, not after. The model must never see what the person may not.",
+   "world": "A night hotel corridor, key cards, doors of light. A helpful porter who opens every door, then one whose card is your card."
+  },
+  {
+   "n": 79,
+   "slug": "two-clocks",
+   "title": "The Two Clocks",
+   "group": "Making it fast",
+   "lessons": [
+    "inference-mechanics-ttft-tps-kv-cache",
+    "serving-benchmark-engineering"
+   ],
+   "hook": "Two restaurants take the same time. In one of them you are angry.",
+   "idea": "Time to the first word and time between words come from different work: reading the prompt, and writing one token at a time. The slow tail is what people remember.",
+   "world": "Two kitchens side by side with two stopwatches. Prep all at once, plates one by one. A hundred guests, and the one who waits."
+  },
+  {
+   "n": 80,
+   "slug": "kv-cache",
+   "title": "It Rereads Everything",
+   "group": "Making it fast",
+   "lessons": [
+    "kv-cache-paged-attention-llm-serving",
+    "deep-dive-vllm"
+   ],
+   "hook": "To write one more word, the model reads the whole conversation again. Unless it keeps notes.",
+   "idea": "Keys and values of old words never change, so keep them. The notes are the real cost of a long chat, and pages waste less than reserved shelves.",
+   "world": "A reader at a desk with index cards. Without cards she rereads the book for each word. Then the cards fill the room: shelves, then pages in a parking garage."
+  },
+  {
+   "n": 81,
+   "slug": "prefix",
+   "title": "The Same First Page",
+   "group": "Making it fast",
+   "lessons": [
+    "prefix-caching-prompt-caching",
+    "deep-dive-sglang"
+   ],
+   "hook": "Ten thousand people ask ten thousand questions about the same document. It reads page one ten thousand times.",
+   "idea": "Conversations share beginnings. A tree of prefixes keeps one copy, and a single changed word at the top throws it all away.",
+   "world": "A tree of train lines that share a trunk. A change near the root makes a whole forest go dark."
+  },
+  {
+   "n": 82,
+   "slug": "shared-notes",
+   "title": "Sharing the Notes",
+   "group": "Making it fast",
+   "lessons": [
+    "multi-query-grouped-query-attention"
+   ],
+   "hook": "Eight students take eight sets of the same notes. The room is full of paper.",
+   "idea": "Heads can share keys and values. Groups keep most of the quality with a fraction of the memory.",
+   "world": "A class at night: eight desks with paper towers, then one shared board, then two boards."
+  },
+  {
+   "n": 83,
+   "slug": "fridge",
+   "title": "The Chef and the Far Fridge",
+   "group": "Making it fast",
+   "lessons": [
+    "flashattention-memory-efficient-attention",
+    "deep-dive-flashattention",
+    "deep-dive-flashinfer"
+   ],
+   "hook": "The fastest knife in the world, and the fridge is down the street.",
+   "idea": "Chips compute faster than memory delivers. Work in tiles that fit on the board next to you, and never write the big table down.",
+   "world": "A chef with a tiny board and a distant fridge, a corridor, a runner. Then bowls in tiles that never leave the counter."
+  },
+  {
+   "n": 84,
+   "slug": "lift",
+   "title": "The Lift That Never Stops",
+   "group": "Making it fast",
+   "lessons": [
+    "continuous-batching-request-scheduling",
+    "scaling-llm-inference-batching-kv-cache"
+   ],
+   "hook": "A bus that waits until everyone has arrived, and then waits until everyone has left.",
+   "idea": "Let requests board and leave at every step. The machine stays full and nobody waits for the slowest.",
+   "world": "A ski lift at night with chairs of light. First a cable car that waits, then a chairlift that never stops."
+  },
+  {
+   "n": 85,
+   "slug": "relay",
+   "title": "One Model, Four Chips",
+   "group": "Making it fast",
+   "lessons": [
+    "model-parallelism-for-llm-inference",
+    "distributed-inference-data-plane"
+   ],
+   "hook": "It does not fit. So four chips must think one thought together.",
+   "idea": "Split layers, split matrices, or split reading from writing. Each split pays in a different kind of traffic.",
+   "world": "A relay race on a night track: four runners, a baton of activations. Then rowers in one boat. Then a hand over between two teams."
+  },
+  {
+   "n": 86,
+   "slug": "inside-chip",
+   "title": "Inside the Chip",
+   "group": "Making it fast",
+   "lessons": [
+    "accelerator-architecture-field-guide",
+    "gpu-runtime-execution-lab",
+    "mps-metal-mac-ml-training"
+   ],
+   "hook": "Eighty billion switches, and most of the energy goes into moving numbers around.",
+   "idea": "Fly from the board to the core: memory, caches, registers, arithmetic. Distance is time and energy.",
+   "world": "A product shot of an accelerator in a dark room. Dive in, powers of ten, down to one multiplier, with distances as travel."
+  },
+  {
+   "n": 87,
+   "slug": "whistle",
+   "title": "Ten Thousand Workers, One Whistle",
+   "group": "Making it fast",
+   "lessons": [
+    "cuda-gpu-computing-for-ml",
+    "gpu-parallel-primitives-lab",
+    "numpy-and-tensor-shapes"
+   ],
+   "hook": "One genius, or ten thousand people who can only do the same thing at the same time?",
+   "idea": "A GPU wins when all do the same step on different data. A branch makes half of them wait.",
+   "world": "A stadium of rowers with one drum. A fork in the order: half rest while half row. A pyramid that adds ten thousand numbers in fourteen beats."
+  },
+  {
+   "n": 88,
+   "slug": "matmul",
+   "title": "The Multiplication That Runs the World",
+   "group": "Making it fast",
+   "lessons": [
+    "gemm-naive-cuda-tensor-cores",
+    "deep-dive-deepgemm",
+    "low-precision-gpu-programming"
+   ],
+   "hook": "Ninety percent of what a chip does for AI is one operation from school.",
+   "idea": "Rows meet columns. The order of the loops, tiles and small integers make it a hundred times faster with the same answer.",
+   "world": "A loom of light: rows as warp, columns as weft, each crossing a glowing knot. Tiles of cloth that fit on a lap."
+  },
+  {
+   "n": 89,
+   "slug": "trust-speedup",
+   "title": "The Speedup That Was a Lie",
+   "group": "Making it fast",
+   "lessons": [
+    "gpu-profiling-correctness-benchmarking",
+    "gpu-kernel-performance-engineering-lab"
+   ],
+   "hook": "It ran twelve times faster. It also skipped the work.",
+   "idea": "Measure with the right clock, check the answer, and find the one thing that limits you.",
+   "world": "A stopwatch workshop: a race with two lanes, one runner who takes a shortcut, a camera that shows it. A pipe with one narrow section."
+  },
+  {
+   "n": 90,
+   "slug": "to-metal",
+   "title": "From Math to Metal",
+   "group": "Making it fast",
+   "lessons": [
+    "gpu-compilers-kernel-languages",
+    "ai-generated-kernel-engineering"
+   ],
+   "hook": "You write one line. A machine turns it into forty thousand tiny orders.",
+   "idea": "A compiler lowers an idea step by step: graph, loops, instructions. A model can write a kernel, and only a test can accept it.",
+   "world": "A printing workshop where one sheet passes presses: each press breaks a sign into smaller ones until only dots of metal type remain."
+  },
+  {
+   "n": 91,
+   "slug": "quantization",
+   "title": "The Same Mind in a Quarter of the Space",
+   "group": "Making it fast",
+   "lessons": [
+    "model-quantization-gptq-awq-gguf"
+   ],
+   "hook": "Round every number in a brain to one of sixteen values. It still knows Paris.",
+   "idea": "Few levels are enough if you choose the grid well and protect the numbers that matter.",
+   "world": "A photograph that loses colors until it breaks, then is saved by a better palette. A ruler with sixteen marks that bend to where the weights are."
+  },
+  {
+   "n": 92,
+   "slug": "pocket",
+   "title": "A Brain in Your Pocket",
+   "group": "Making it fast",
+   "lessons": [
+    "local-llm-deployment-hardware-quantization",
+    "slm-specialization-edge-deployment"
+   ],
+   "hook": "A model that needed a building now runs on a phone, in a tunnel, with no signal.",
+   "idea": "What limits a local model is memory bandwidth. Fewer bits, fewer tokens moved, and a narrow job.",
+   "world": "A phone taken apart in the air, layer by layer. A straw between a tank and the engine."
+  },
+  {
+   "n": 93,
+   "slug": "speculation",
+   "title": "Guess First, Check Later",
+   "group": "Making it fast",
+   "lessons": [
+    "speculative-decoding"
+   ],
+   "hook": "An intern writes five words in the time the master writes one. The master only reads.",
+   "idea": "A small model drafts, a large model checks all at once. The output is exactly the same, only sooner.",
+   "world": "A desk with two writers under one lamp. Fast ink, then a red pencil that stops at the first wrong word. The proof of sameness as two dice with one shape."
+  },
+  {
+   "n": 94,
+   "slug": "storm",
+   "title": "The Ten-Minute Problem",
+   "group": "Making it fast",
+   "lessons": [
+    "llm-deployment-gpu-serving-autoscaling",
+    "design-multi-tenant-llm-serving-platform"
+   ],
+   "hook": "The crowd arrives in ten seconds. The machine takes ten minutes to wake.",
+   "idea": "Scale on the queue and not on the load, keep warm spares, and share fairly.",
+   "world": "A beach umbrella stand and a storm front. People run. Umbrellas take time to unfold. A fair line with ropes for each family."
+  },
+  {
+   "n": 95,
+   "slug": "vectors",
+   "title": "The Shadow That Keeps the Most",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "vectors-matrices-tensors",
+    "linear-algebra-machine-learning-deeper"
+   ],
+   "hook": "Hold an object in front of a lamp. Some shadows tell you everything. Most tell you nothing.",
+   "idea": "A matrix is a machine that rotates and stretches. Its few strongest directions carry almost all of it.",
+   "world": "A dark room, a wire sculpture, a lamp that moves. The shadow that keeps the shape. A face rebuilt from 1, 5, 20 directions."
+  },
+  {
+   "n": 96,
+   "slug": "bayes",
+   "title": "The Test Was 99% Right. You Are Probably Fine.",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "probability-for-machine-learning",
+    "bayesian-inference-priors-posteriors"
+   ],
+   "hook": "The test is ninety-nine percent accurate. It says that you are sick. Do not panic yet.",
+   "idea": "Rare things stay rare. Count the people, not the percent. Each new piece of evidence moves the belief.",
+   "world": "Ten thousand people as lights in a stadium at night. The few truly sick, and the many false alarms around them."
+  },
+  {
+   "n": 97,
+   "slug": "spoon",
+   "title": "What a Spoonful Can Tell",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "statistics-estimation-uncertainty",
+    "distributions-sampling-simulation"
+   ],
+   "hook": "How many spoons must you taste to know the pot?",
+   "idea": "A random sample tells about the whole, with an error that shrinks like a square root. Not if you did not stir.",
+   "world": "A huge pot in a dark kitchen, grains of color, a spoon, a histogram that grows on the wall. A board of falling marbles that makes a bell."
+  },
+  {
+   "n": 98,
+   "slug": "peeking",
+   "title": "The Lucky Streak",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "hypothesis-tests-confidence-intervals-passk",
+    "experiment-design-ab-testing",
+    "ab-testing-online-evaluation-llms"
+   ],
+   "hook": "Flip two identical coins and look often enough. One of them will win.",
+   "idea": "A difference can be luck. Decide the length before, and do not stop when it looks good.",
+   "world": "Two identical doors with counters and a crowd. A thousand parallel worlds on a wall, and the share that lies if you peek."
+  },
+  {
+   "n": 99,
+   "slug": "springs",
+   "title": "The Line That Learns",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "linear-regression-from-scratch"
+   ],
+   "hook": "Hang a rod on five hundred springs and let go. It finds the answer by itself.",
+   "idea": "Least squares is the rest position of springs: each point pulls with its error.",
+   "world": "A steel rod in the dark with springs to glowing nails. It swings and settles. One far nail pulls it away."
+  },
+  {
+   "n": 100,
+   "slug": "net",
+   "title": "The Fishing Net",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "logistic-regression-classification-metrics-from-scratch",
+    "capstone-fine-tuned-classifier",
+    "capstone-damaged-package-vision-classifier"
+   ],
+   "hook": "Catch every fish and you also catch every boot.",
+   "idea": "A classifier gives a number. Where you cut it trades what you miss for what you catch by mistake.",
+   "world": "A boat at night, a net with adjustable mesh, fish and boots of light. Two counters. The curve that the mesh draws."
+  },
+  {
+   "n": 101,
+   "slug": "twenty-questions",
+   "title": "Twenty Questions",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "decision-trees-random-forests-gradient-boosting",
+    "gradient-boosted-trees-production"
+   ],
+   "hook": "With twenty yes or no questions, you can find one thing among a million.",
+   "idea": "A tree asks the question that splits best. Many weak trees that correct each other beat a deep one.",
+   "world": "A dark forest where each fork is a question. Then archers: each aims at what the one before missed."
+  },
+  {
+   "n": 102,
+   "slug": "campfires",
+   "title": "Find the Tribes",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "clustering-pca-representation-learning",
+    "probabilistic-generative-models-em"
+   ],
+   "hook": "Nobody told it how many groups there are. It found them in the dark.",
+   "idea": "Guess the centers, assign, move the centers, repeat. Soft membership when the border is not sharp.",
+   "world": "Thousands of lights on a plain and three campfires that move to the middle of their people. People between two fires glow in both colors."
+  },
+  {
+   "n": 103,
+   "slug": "memorized",
+   "title": "The Student Who Memorized",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "cross-validation-leakage-generalization",
+    "statistical-learning-theory-generalization"
+   ],
+   "hook": "A perfect score in practice, and a zero in the exam.",
+   "idea": "Fitting is not learning. Hold data back, and hide it truly. The gap tells you the truth.",
+   "world": "An exam hall: a student with a photographic memory. A curve that bends through each point and misses the next. An answer sheet that leaked."
+  },
+  {
+   "n": 104,
+   "slug": "umbrella",
+   "title": "How Sure Is Sure?",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "conformal-prediction-uncertainty-sets"
+   ],
+   "hook": "The train arrives at eight forty-two. Give or take what?",
+   "idea": "Use past errors to draw a window that holds nine times out of ten, with any model.",
+   "world": "A night station, a clock, a train of light. Past arrivals as marks on the platform. The window that widens on foggy days."
+  },
+  {
+   "n": 105,
+   "slug": "sharks",
+   "title": "Ice Cream and Sharks",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "causal-inference-confounding-counterfactuals"
+   ],
+   "hook": "On days when people buy more ice cream, more people are bitten by sharks.",
+   "idea": "Two things move together because of a third. To know a cause, change it yourself.",
+   "world": "A beach with a huge sun. Strings from the sun move ice creams and swimmers. Scissors cut one string."
+  },
+  {
+   "n": 106,
+   "slug": "tomorrow",
+   "title": "Predict Tomorrow",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "forecasting-anomaly-detection",
+    "capstone-demand-forecasting-alerts",
+    "capstone-delivery-eta-prediction"
+   ],
+   "hook": "Yesterday is the best forecast that most people never beat.",
+   "idea": "Season, trend and a humble baseline. A forecast is a range, and an alert is a bet on that range.",
+   "world": "A seismograph drum and a tide wall at night. A paper curve, a fan of futures, a bell that rings too often."
+  },
+  {
+   "n": 107,
+   "slug": "newspaper",
+   "title": "The Newspaper From Tomorrow",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "feature-engineering-production-ml",
+    "batch-streaming-feature-pipelines"
+   ],
+   "hook": "The model was perfect. It had been reading tomorrow’s paper.",
+   "idea": "A feature must use only what was known at that moment. Late events and two pipelines make it cheat.",
+   "world": "A newsstand with a clock. A hand reaches behind tomorrow’s shutter. Two kitchens cook the same dish in different ways."
+  },
+  {
+   "n": 108,
+   "slug": "feed",
+   "title": "How the Feed Knows",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "ranking-recommendation-systems",
+    "capstone-product-ranking-recommendation"
+   ],
+   "hook": "It has never met you, and it knows what you will watch at eleven at night.",
+   "idea": "People and things are points, close ones match. Then a loop: what it shows is what it learns.",
+   "world": "A record shop at night. People and records drift to each other. A mirror corridor where the same record returns."
+  },
+  {
+   "n": 109,
+   "slug": "fairness",
+   "title": "Fair Twice Is Impossible",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "bias-detection-fairness-llms",
+    "responsible-ai-governance-ethics-compliance"
+   ],
+   "hook": "Both sides said the algorithm was unfair. Both were right.",
+   "idea": "When base rates differ, two sensible definitions of fair cannot both hold. Choosing is a decision for people, and it needs a record.",
+   "world": "Two brass scales linked by one lever. Level one and the other tips. A flight recorder that keeps who decided."
+  },
+  {
+   "n": 110,
+   "slug": "crowd",
+   "title": "Hide in the Crowd",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "privacy-preserving-ml-differential-privacy"
+   ],
+   "hook": "Ask a room of people an embarrassing question, and get the true number without knowing about anyone.",
+   "idea": "A coin flip gives each person an alibi. The sum stays true, and the privacy budget runs out.",
+   "world": "A masked ball. Coins in the air, raised hands, a counter that subtracts luck. An hourglass of privacy."
+  },
+  {
+   "n": 111,
+   "slug": "sonar",
+   "title": "Ask the Right Question",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "data-labeling-human-feedback-active-learning"
+   ],
+   "hook": "You can afford one hundred answers. A million are waiting.",
+   "idea": "Ask about what you are least sure of, and what is unlike what you have.",
+   "world": "A submarine map in the dark and sonar pings. Each ping lights a region. The border between two colors sharpens."
+  },
+  {
+   "n": 112,
+   "slug": "leaked-exam",
+   "title": "The Test That Leaked",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "llm-evaluation-benchmarks-limitations"
+   ],
+   "hook": "It scored ninety-two percent on the hardest exam. The answers were in its textbook.",
+   "idea": "A benchmark is a thermometer that people learn to warm. Contamination, noise and a narrow question.",
+   "world": "An exam room, a textbook with the test printed on page nine hundred. A thermometer with a candle under it."
+  },
+  {
+   "n": 113,
+   "slug": "judge",
+   "title": "Who Judges the Judge?",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "llm-as-judge-automated-evaluation"
+   ],
+   "hook": "Show the judge the same two answers in the other order, and the winner changes.",
+   "idea": "A model can grade, but it has tastes: first, longer, itself. Calibrate it against people.",
+   "world": "A talent show with a robot judge. Swap the chairs and the light moves. A tuning fork that is compared with a human one."
+  },
+  {
+   "n": 114,
+   "slug": "driving-test",
+   "title": "The Driving Test",
+   "group": "Numbers and evidence",
+   "lessons": [
+    "agent-evaluation-benchmarks"
+   ],
+   "hook": "It arrived at the address. It also drove through two gardens.",
+   "idea": "Grade what an agent did to the world and how, many times, and not only what it said at the end.",
+   "world": "A test course from above at night with cones, a car of light, its trail, knocked cones, ten runs on top of each other."
+  },
+  {
+   "n": 115,
+   "slug": "my-machine",
+   "title": "It Works on My Machine",
+   "group": "The craft",
+   "lessons": [
+    "docker-containerization-reproducible-ai",
+    "git-shell-linux-reproducible-ai"
+   ],
+   "hook": "Four words that ended a thousand launches.",
+   "idea": "Save the recipe and the kitchen: exact code, exact libraries, exact data, in a box that opens the same everywhere.",
+   "world": "A snow globe with a tiny working city. Shake it, ship it, open it elsewhere: snow of versions. Then a steel container with everything inside."
+  },
+  {
+   "n": 116,
+   "slug": "notebook",
+   "title": "The Experiment Nobody Could Repeat",
+   "group": "The craft",
+   "lessons": [
+    "experiment-tracking-mlflow-wandb",
+    "deep-dive-mlflow",
+    "capstone-reproducible-research-study",
+    "capstone-evaluation-dashboard"
+   ],
+   "hook": "The best result of the year. The person who made it cannot make it again.",
+   "idea": "Write down code, data, settings and seed with each result, and let another person repeat it.",
+   "world": "A laboratory at night, a glowing flask, a shelf of identical flasks that stay dark, a notebook with one page torn out."
+  },
+  {
+   "n": 117,
+   "slug": "million",
+   "title": "Why Your Code Dies at a Million",
+   "group": "The craft",
+   "lessons": [
+    "algorithms-complexity-ml-engineers",
+    "data-structures-for-ai-systems",
+    "sql-databases-data-modeling-ai"
+   ],
+   "hook": "It was instant with ten. It was fine with a thousand. At a million, it never came back.",
+   "idea": "How work grows matters more than how fast it is. An index is a promise to never look at everything.",
+   "world": "A hotel with a million doors and one key. Try every door, or follow the signs. Two towers of work that grow side by side out of the frame."
+  },
+  {
+   "n": 118,
+   "slug": "interview",
+   "title": "Inside the AI Lab Interview",
+   "group": "The craft",
+   "lessons": [
+    "ai-lab-coding-interview-python-systems",
+    "ai-lab-system-design-interview",
+    "ai-lab-behavioral-interview",
+    "ai-lab-technical-presentation"
+   ],
+   "hook": "They already know the answer. They want to watch you find it.",
+   "idea": "State the constraint, make the decision, show the number that would change your mind.",
+   "world": "A room with a whiteboard under one lamp. A question as a lock, the candidate tries keys aloud. The clock."
+  }
+ ]
+}

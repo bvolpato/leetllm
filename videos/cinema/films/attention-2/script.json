@@ -1,0 +1,69 @@
+{
+  "timeline": { "intro": 0, "pause": 0.1, "gap": 0.3, "tail": 4 },
+  "pronounce": {},
+  "scenes": [
+    { "id": "hook", "title": "The riddle", "beats": [
+      { "say": "This AI translator turns English into French. We give it this sentence: An elephant has a trunk.", "hold": 1.3 },
+      { "say": "The word trunk is a riddle. It can be the nose of an elephant, part of a tree, or of a car.", "hold": 1.3 },
+      { "say": "French has a different word for each. The translator picks the right one: elephant's trunk. How does it know?", "hold": 1.5 },
+      { "say": "Trunk takes information from elephant. You see this information as light. The light goes from elephant to trunk.", "hold": 1.5 },
+      { "say": "Now we cut one connection between them. This light does not reach trunk any more. The translator writes: tree trunk.", "hold": 1.5 },
+      { "say": "Taking information from other words is called attention. ChatGPT uses attention, too.", "hold": 1.25 },
+      { "say": "How does trunk find elephant? How much does it take? What does it take? Three steps: compare, share, mix.", "hold": 1.25 }
+    ] },
+    { "id": "same", "title": "What we start with", "beats": [
+      { "say": "The sentence becomes seven tokens: five words, the period, and an end mark.", "hold": 1.3 },
+      { "say": "Each token becomes a list of numbers. Trunk starts with the same list in each sentence.", "hold": 1.5 },
+      { "say": "This list alone cannot say which trunk. So our elephant has no trunk yet. The other tokens must help. All seven lists go into step one.", "hold": 1.4 }
+    ] },
+    { "id": "compare", "title": "Step one, compare", "beats": [
+      { "say": "Step one: compare. How does trunk find elephant?", "hold": 1.0 },
+      { "say": "From its list, trunk makes a query: a question in numbers, not words. Each token makes a key: a label in numbers.", "hold": 1.5 },
+      { "say": "Both are lists; we show the two numbers that decide. The better they match, the higher the score.", "hold": 1.0 },
+      { "say": "Trunk asks elephant. First number of the query times first number of the key gives an area. When both are large, the area is large: a match.", "hold": 1.6 },
+      { "say": "Second times second is below zero: a small area, taken away. Together, the score is 8.", "hold": 1.5 },
+      { "say": "Trunk asks each token, also itself. At the period, nearly all is taken away: a score of 0.1.", "hold": 1.25 },
+      { "say": "We have seven scores. Trunk has found elephant. All scores go on to step two.", "hold": 1.0 }
+    ] },
+    { "id": "share", "title": "Step two, share", "beats": [
+      { "say": "Step two: share. How much does trunk take from each token?", "hold": 1.0 },
+      { "say": "A rule called softmax turns each score into a share of one hundred percent. Each lamp is one share. Your guess: how much goes to elephant?", "hold": 2.0 },
+      { "say": "99 percent.", "hold": 1.5 },
+      { "say": "Softmax makes the lead of elephant larger. A share from softmax is called an attention weight.", "hold": 1.25 },
+      { "say": "An attention weight says how much trunk takes, not which word comes next. Each attention weight goes on to step three.", "hold": 1.25 }
+    ] },
+    { "id": "mix", "title": "Step three, mix", "beats": [
+      { "say": "Step three: mix. What does trunk take from elephant?", "hold": 1.0 },
+      { "say": "Each token makes one more list, its value: what it hands over.", "hold": 1.5 },
+      { "say": "Trunk takes 99 percent of elephant's value.", "hold": 1.0 },
+      { "say": "This is the light from the start: elephant's value, on its way to trunk.", "hold": 1.25 },
+      { "say": "The first number of elephant's value is 2.43; trunk gets 2.41. The other six add almost nothing.", "hold": 1.25 },
+      { "say": "The same with each number gives the mix, a list again.", "hold": 1.8 },
+      { "say": "The mix is added to trunk's list. So trunk's list has something of elephant in it. The translator takes all seven lists through steps that we skip, then picks the French word.", "hold": 1.5 }
+    ] },
+    { "id": "swap", "title": "A test: key and value", "beats": [
+      { "say": "How do we know what the key decides, and what the value?", "hold": 1.35 },
+      { "say": "A camel has no such nose. We ask the translator anyway: A camel has a trunk.", "hold": 1.25 },
+      { "say": "Camel gets 97 percent. Its value is another list. The translator writes: tree trunk, its usual word in such sentences.", "hold": 1.25 },
+      { "say": "In the elephant sentence, we put in camel's value. Nothing else changes: elephant still gets 99 percent. What will the translator write?", "hold": 2.0 },
+      { "say": "Tree trunk.", "hold": 1.5 },
+      { "say": "The other way: in the camel sentence, we put in elephant's value. The translator writes: elephant's trunk.", "hold": 1.5 },
+      { "say": "Query and key decide how much trunk takes. The value decides what trunk takes.", "hold": 1.25 }
+    ] },
+    { "id": "cut", "title": "The cut, explained", "beats": [
+      { "say": "Back to the cut. Nothing comes through this connection.", "hold": 1.0 },
+      { "say": "The other six share the one hundred percent. So the mix is another list.", "hold": 1.25 },
+      { "say": "With this list, the translator writes its usual word again: tree trunk.", "hold": 1.25 }
+    ] },
+    { "id": "scale", "title": "One of many", "beats": [
+      { "say": "All this was one head: numbers that make queries, keys, and values. Learned in training, the same for each sentence.", "hold": 1.25 },
+      { "say": "Each of the seven tokens can take from each of the seven: 49. This translator reads with 96 heads: 4,704 connections.", "hold": 1.5 },
+      { "say": "We cut them one at a time. Only this one changed the translation.", "hold": 1.25 }
+    ] },
+    { "id": "recap", "title": "The answer", "beats": [
+      { "say": "First, compare: the query of trunk meets each key.", "hold": 1.3 },
+      { "say": "Then, share: softmax turns each score into an attention weight. Then, mix: trunk takes the values.", "hold": 1.45 },
+      { "say": "So the word trunk asks, and the word elephant answers: you are my nose.", "hold": 1.25 }
+    ] }
+  ]
+}

@@ -1,0 +1,55 @@
+# Sources
+
+The patient is Kokoro-82M (Apache 2.0), voice af_heart, the voice of these films, on the CPU. It has a little noise of its own: two takes of one text by the same numbers differ by about -20 dB (mel cepstral distance 0.46), with the same length and marks. A slot, a comb and a tray are defined at the top of `data/lab.py`. `data/facts.py` checks 23 sentences of the script against the runs and stops if one is not true. "Heard" is what faster-whisper small.en writes down, and "the mark" is DNSMOS P.835 (1 to 5). **No person has listened yet.** A fact checker measured and changed this film: `facts-review.md`. In all tests: one model, four test sentences (two where it is said), and coins with seeds 1, 2, 3.
+
+## The operation
+
+| In the script | Experiment or source |
+| --- | --- |
+| "eighty-one million numbers, and they are my voice" | 81,606,357 sliders in 205 trays of 81,777,868 numbers with the weight norm folded (`combs.json`). Left alone: biases, gains of norms, and the alpha of the snake activations (they divide). The voice also has a style of 256 numbers, not touched. [Model card](https://huggingface.co/hexgrad/Kokoro-82M): "an open-weight TTS model with 82 million parameters" |
+| "every one of them goes into one of sixteen slots", the comb, "for every thirty-two" | The format Q4_0: [ggml-quants.c](https://github.com/ggml-org/llama.cpp/blob/master/ggml/src/ggml-quants.c), `quantize_row_q4_0_ref`: "const float d  = max / -8;", 32 values in a block ([ggml-common.h](https://github.com/ggml-org/llama.cpp/blob/master/ggml/src/ggml-common.h): "#define QK4_0 32"). Ours keeps the gap in 32 bits, the format in 16 |
+| "I fit in a seventh of the space" | 327.1 MB with 4 bytes for each number; 46.6 MB with 4.5 bits for each slider and 4 bytes for the rest: 7.02 times (`places`). Against 2 bytes, as chatbots are often kept, it is 3.5 times |
+| First copy, "More than half of the others fell to zero" | One comb for each tray: 56.9 in 100 of all sliders are zero, and 57.6 in 100 of the tray that shot 7 shows (`trayForTheCombs`). 12 in 100 with combs of 32. Word errors 21%; the test sentence is heard as "Bless do is for and the capital of France is period" |
+| Second copy | Word errors 0, marks 3.44 3.52 3.43 3.44 (whole: 3.43 3.52 3.44 3.50) |
+| "Ninety-seven in a hundred are wrong" | 3.14 in 100 are on the mark (the furthest of each comb), 48.4 too high (`places`). 92 in 100 are off by more than 1% |
+
+## The side of a mistake (`combs.py`, `lean.py`)
+
+| In the script | Experiment |
+| --- | --- |
+| "The same mistakes, the same sizes. But a coin decides" | w + abs(error of copy two) x side. Moved distance equal to four digits (0.0909 of the size) in copies 2 to 6. Seeds 1, 2, 3: word errors 0 each, and all 39 beats of the script with a coin (fact checker) |
+| "all too low" | Side -1 for each. Word errors 95%, a tenth of the loudness |
+| "All too high" | Side +1. Word errors 111% (it hears words that are not there). Samples reach 2.7e18 in the first 0.1 s, then a murmur at -40 dB: the file is clipped at full scale |
+| "Not one mistake got bigger. They only agreed." | Same distances as above. The intervention on "agreed": take from each too high mistake the mean of its tray, and nothing else: the sentence is heard right, mark 3.44 (`lean.json`, up-without-the-common-part) |
+| "Every needle adds up hundreds of sliders" | 118,217 rows, 690 sliders in a row on average, 99.99% of the sliders are in a row of a hundred or more |
+| "Some too high, some too low, and it stays near home. All on one side, and in one tray of five it is dragged far away" | `trays.json`, 198 trays, the test sentence, only the tray itself changed: the error of the sums is 2.9% of the sums with a coin (median) and 4.7% on one side. In 43 trays (22 in 100) one side is more than 5 times the coin, there it is 8 to 69%, median 38%; 32 of them are in decoder.generator. In 110 it is less than 1.5 times. The tray of the film, `decoder.generator.resblocks.0.convs1.0`, is the third worst: 0.67 against 0.07. `needle.json` has one row of it with its 768 inputs |
+| "and drags the next one with it" | Structure: the sums of a tray are the inputs of the trays behind it. All too high only in decoder.generator is enough to break her; only in one of the five other organs is not (`lean.json`) |
+| "Let one in ten lean the other way, and her voice drops. But every word is there." | 90 in 100 too high by a coin, four sentences, seeds 1, 2, 3 (the two last by the fact checker): word errors 0, also for 90 in 100 too low. -32.1 LUFS for -25.5. Marks 3.37 3.23. 55, 60, 70, 80: word errors 0. 95: heard right. 99: "Can't lose to the school, and the cabinet affirms his boss." |
+
+## Four slots (`purpose.py`, `samecombs.py`, `needle.py`)
+
+| In the script | Experiment or source |
+| --- | --- |
+| "Four slots. That was the same sentence." | The same comb with codes -2 to 1. Word errors 38%, heard: "2-4 in the cattle of France." |
+| "One goes in, and the needle moves. The ones that are still free shift a little, to bring it home. Then the next comb is cut, and the next one goes in." | The comb of the next 32 is set from sliders that have shifted: so copy eight has other combs and other slots than copy seven, and the script says both. GPTQ, our own program from [Frantar and others, 2022](https://arxiv.org/abs/2210.17323) ("the bitwidth down to 3 or 4 bits per weight", "negligible accuracy degradation"). It saw ten Harvard sentences, none of them in the test. 198 of 205 trays; the rest are nearest |
+| "One in six ends up in the wrong slot. On purpose." | 15.56% of the sliders are not in the slot that is nearest to their mark under the comb that is there. Word errors 1.8% (one word: window, heard as wind), marks 3.48 3.56 3.57 3.37. **Control:** the same combs, gap for gap, and each slider in the nearest slot: word errors 41%. Only those 15.56% differ. The sentence of the film is heard right in the control (mark 2.89, quieter), the three others are not |
+| "Further from the numbers. Closer to the voice." | Average distance from the mark 0.493 of the size, for 0.377 in the plain copy (1.31 times) and 0.402 in the control. Word errors 1.8% for 38% and 41% |
+
+| Picture: one goes in, the needle moves, the free ones shift, and it comes home | `steps.py`, a run of GPTQ of its own for the tray of `needle.json`, row and moment by the middle of two errors. First slider: the sum goes off by 1.2% and comes back to 0.2%. Second: 2.4% and 0.1%. After all 768: 15% of the sum, and nearest slots 33% (tray: 0.155 and 0.327) |
+| Picture: five needles, one is dragged, and the next one with it | `chain.py`: the sums of 102 trays of decoder.generator with the inputs of the whole model, for the test sentence. Alone: only this tray is changed. All: all trays of the generator are changed. `resblocks.2.convs1.1`: coin 0.074, all too high 0.66. `resblocks.2.convs2.1`, which gets its sums: alone 0.21, all 0.94. The other four of the bench: 0.25, 0.23, 0.27, 0.09 |
+
+## The turn and the end
+
+| In the script | Experiment or source |
+| --- | --- |
+| "It was over before my first word", "the voice that you have heard all along" | `takes.py`: 37 of the 39 takes of the film are said with sixteen slots. Can one hear it? Fact checker, 39 beats, the same text by the whole voice, by another take of it, and by sixteen slots: the same words as the whole in 36 of 39 for both; words heard wrong 1.5, 2.8 and 2.8%; DNSMOS 3.37, 3.36, 3.36; noise floor -82.5, -80.6, -81.7 dBFS; mel cepstral distance to the whole 0.46 for a repeat, 1.28 for another take, 1.74 for sixteen slots, 3.88 for another voice. A linear classifier on half seconds tells 39 of 39 pairs apart (another take: 22 of 39). One real slip: "in" heard as "and". So the film says neither that they are equal nor that nobody heard it. `compare.json`: my first comparison, with the first wording |
+| "with every number whole" | The take turn/4 |
+| "this sentence has only four slots" | The take agree/2, weights of `purpose.py`. It is 1.8 LU quieter than the others, so `takes.py` brings it to -25.4 LUFS, the level of the others. Its mark is 3.05, short takes have 2.9 to 3.3. The last line was tried with four slots and heard as "Stakes that agreed to", so it has sixteen |
+| "Surgeons do this with people" | [Weill Cornell](https://neurosurgery.weillcornell.org/about-us/blog/what-talk-about-during-brain-surgery): "The neuropsychologist keeps the patient talking, and as I probe the area to create the map". "they have gone too deep" is our words for it |
+| "In Montreal, in the nineteen thirties, Wilder Penfield kept his patients awake, and listened" | [Catani, Brain 2017](https://academic.oup.com/brain/article/140/11/3055/4566636): "126 patients, who were operated under local anaesthesia by Penfield between 1928 and 1936", "operating on awake patients". Montreal from 1928, the Institute from 1934: [Wikipedia](https://en.wikipedia.org/wiki/Wilder_Penfield). His words: "if the surgeon will but listen, this observer from underneath the sterile coverings can tell us what he is made to feel, to see, to hear and to dream" ([Can. J. Neurol. Sci.](https://www.cambridge.org/core/journals/canadian-journal-of-neurological-sciences/article/no-patient-alone-mapping-wilder-penfields-enduring-legacy-on-the-ethics-of-awake-craniotomy/1B7DDFE788B41BCA8372B4B04E002B2B)) |
+| The gallery, the opera glasses (picture) | [Yahoo News Canada](https://ca.news.yahoo.com/time-honour-montreal-forgotten-giant-165852652.html): "The small amphitheatre, complete with opera glasses". [PMC12466297](https://pmc.ncbi.nlm.nih.gov/articles/PMC12466297/): "a glassed-in viewing area". The glass roof and the plane tree are ours |
+| "Many chatbots that run at home have had this operation" | [Ollama, llama3.1 tags](https://ollama.com/library/llama3.1/tags): the default 8b and 8b-instruct-q4_K_M have the same digest (46e0c10c039e, 4.9 GB, for 16 GB in fp16); 70b is 43 GB for 141 GB. Q4_K_M is a richer 4-bit format than our comb |
+| "It still knows Paris. Of a hundred capitals it had eighty-nine. Now, seventy-five. With every mistake on one side: none." | `capitals.py`, Qwen3-0.6B, 595,984,384 sliders, same comb, greedy, list fixed before the run: whole 89, sixteen 75 (Paris right), coin 77, all too high 0, all too low 0, one comb for a tray 0. The strip: "IFIERIFIERIFIER" (too high), ".CreateInstance.CreateInstance" (too low). Fourteen capitals were lost: the film says it. Better methods lose less, the lesson has them |
+| "Small mistakes don't kill you. Mistakes that agree do." | Copies two to five of the voice, and the sixteen, coin, high and low runs of the chatbot. "Small" is needed: one comb for a tray and four nearest slots break her with no agreement. Not a law: nine in ten on one side did no harm to the words |
+
+WAV files are not in git: `combs.py` and `purpose.py` write `data/voice/`. To make the takes again after a change of the script: `purpose.py --weights` (writes `scratch/quantization/four.pt`), then `takes.py`. A copy of the one take with four slots is in `data/voice/`.

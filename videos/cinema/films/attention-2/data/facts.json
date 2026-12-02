@@ -1,0 +1,374 @@
+{
+ "model": {
+  "model": "Helsinki-NLP/opus-mt-tc-big-en-fr",
+  "revision": "6e062862ced6f5622a589ab2aadc2a1d4978db78",
+  "transformers": "4.57.3",
+  "torch": "2.9.1",
+  "numbers in the model": 232743936,
+  "layers that read": 6,
+  "heads in a layer": 16,
+  "head of the film": "layer 2, head 5",
+  "numbers in a query": 64
+ },
+ "sentence": "An elephant has a trunk.",
+ "tokens": [
+  "▁An",
+  "▁elephant",
+  "▁has",
+  "▁a",
+  "▁trunk",
+  ".",
+  "</s>"
+ ],
+ "token ids": [
+  4185,
+  17584,
+  23986,
+  1894,
+  49728,
+  35,
+  43311
+ ],
+ "id of trunk": 49728,
+ "translation": {
+  "greedy": "Un éléphant a une trompe.",
+  "search": "Un éléphant a une trompe."
+ },
+ "query": [
+  1.3,
+  1.9
+ ],
+ "keys": [
+  [
+   1.1,
+   -0.1
+  ],
+  [
+   6.6,
+   -0.3
+  ],
+  [
+   0.8,
+   -0.2
+  ],
+  [
+   1.2,
+   -0.4
+  ],
+  [
+   2.3,
+   -0.4
+  ],
+  [
+   1.1,
+   -0.7
+  ],
+  [
+   2.5,
+   -0.4
+  ]
+ ],
+ "products": [
+  [
+   1.43,
+   -0.19
+  ],
+  [
+   8.58,
+   -0.57
+  ],
+  [
+   1.04,
+   -0.38
+  ],
+  [
+   1.56,
+   -0.76
+  ],
+  [
+   2.99,
+   -0.76
+  ],
+  [
+   1.43,
+   -1.33
+  ],
+  [
+   3.25,
+   -0.76
+  ]
+ ],
+ "score": [
+  1.2,
+  8.0,
+  0.7,
+  0.8,
+  2.2,
+  0.1,
+  2.5
+ ],
+ "2.718 to the score": [
+  3,
+  3096,
+  2,
+  2,
+  9,
+  1,
+  12
+ ],
+ "sum": 3125,
+ "weight": [
+  0.1,
+  99.1,
+  0.1,
+  0.1,
+  0.3,
+  0.0,
+  0.4
+ ],
+ "weight, two decimals": [
+  0.11,
+  99.06,
+  0.07,
+  0.07,
+  0.29,
+  0.04,
+  0.37
+ ],
+ "value": [
+  0.13,
+  1.12,
+  0.57,
+  0.68,
+  -0.57,
+  0.31,
+  0.1
+ ],
+ "weight x value": [
+  0.0,
+  1.11,
+  0.0,
+  0.0,
+  -0.0,
+  0.0,
+  0.0
+ ],
+ "mix": 1.11,
+ "others together": 0.0,
+ "model says": {
+  "une trompe": 24.5,
+  "un tronc": 9.0,
+  "log odds": 1.0
+ },
+ "cut": {
+  "translation": {
+   "greedy": "Un éléphant a un tronc.",
+   "search": "Un éléphant a un tronc."
+  },
+  "weight": [
+   11.3,
+   0.0,
+   7.0,
+   7.8,
+   30.6,
+   3.8,
+   39.6
+  ],
+  "weight x value": [
+   0.01,
+   0.0,
+   0.04,
+   0.05,
+   -0.18,
+   0.01,
+   0.04
+  ],
+  "mix": -0.02,
+  "model": {
+   "une trompe": 15.0,
+   "un tronc": 21.4,
+   "log odds": -0.36
+  }
+ },
+ "single cuts": {
+  "connections": 4704,
+  "change the translation": [
+   {
+    "layer": 2,
+    "head": 5,
+    "from": "▁trunk",
+    "to": "▁elephant"
+   }
+  ]
+ },
+ "tree": 80.0,
+ "car": 38.9,
+ "camel": 97.0,
+ "value of camel": 0.01,
+ "three sentences": {
+  "A tree has a trunk.": {
+   "greedy": "Un arbre a un tronc.",
+   "search": "Un arbre a un tronc."
+  },
+  "A car has a trunk.": {
+   "greedy": "Une voiture a un coffre.",
+   "search": "Une voiture a un coffre."
+  },
+  "It has a trunk.": {
+   "greedy": "Il a un tronc.",
+   "search": "Il a un tronc."
+  }
+ },
+ "camel sentence": {
+  "greedy": "Un chameau a un tronc.",
+  "search": "Un chameau a un tronc."
+ },
+ "swap": {
+  "elephant sentence, value of camel": {
+   "translation": {
+    "greedy": "Un éléphant a un tronc.",
+    "search": "Un éléphant a un tronc."
+   },
+   "weight": [
+    0.1,
+    99.1,
+    0.1,
+    0.1,
+    0.3,
+    0.0,
+    0.4
+   ],
+   "mix": 0.01,
+   "model": {
+    "une trompe": 16.2,
+    "un tronc": 18.3,
+    "log odds": -0.12
+   }
+  },
+  "camel sentence, value of elephant": {
+   "translation": {
+    "greedy": "Un chameau a une trompe.",
+    "search": "Un chameau a une trompe."
+   },
+   "weight": [
+    0.2,
+    97.0,
+    0.1,
+    0.2,
+    1.4,
+    0.1,
+    1.0
+   ],
+   "mix": 1.08
+  }
+ },
+ "list": {
+  "greedy": {
+   "sentences": 30,
+   "elephant's trunk without a cut": 28,
+   "tree trunk with the cut": 23,
+   "another word with the cut": []
+  },
+  "search": {
+   "sentences": 30,
+   "elephant's trunk without a cut": 26,
+   "tree trunk with the cut": 15,
+   "another word with the cut": []
+  }
+ },
+ "nouns": {
+  "of": 46,
+  "greedy": {
+   "the noun gets the elephant's trunk": 12,
+   "the elephant gets a tree trunk": 37
+  },
+  "search": {
+   "the noun gets the elephant's trunk": 10,
+   "the elephant gets a tree trunk": 30
+  }
+ },
+ "heads that read": 96,
+ "connections": 4704,
+ "llama": {
+  "layers": 126,
+  "heads in a layer": 128,
+  "heads": 16128,
+  "source": "The Llama 3 Herd of Models (arXiv 2407.21783), table 3 and section 3.2: 405B has 126 layers and 128 attention heads"
+ },
+ "pairs for 1,000 tokens": 500500,
+ "weights for 1,000 tokens": 8072064000,
+ "bark": {
+  "The bark of the dog was loud.": {
+   "greedy": "L'écorce du chien était forte.",
+   "search": "L'écorce du chien était forte."
+  }
+ },
+ "usual": {
+  "tronc": 85,
+  "of": 100,
+  "search": 85,
+  "It has a trunk.": {
+   "greedy": "Il a un tronc.",
+   "search": "Il a un tronc."
+  }
+ },
+ "nothing added by this head": {
+  "greedy": "Un éléphant a un tronc.",
+  "search": "Un éléphant a un tronc."
+ },
+ "30 sentences, nothing added": {
+  "greedy": [
+   28,
+   20
+  ],
+  "search": [
+   26,
+   13
+  ]
+ },
+ "things": {
+  "tronc": 79,
+  "of": 117,
+  "search": 81
+ },
+ "first number of each value": [
+  -0.22,
+  2.43,
+  0.99,
+  0.71,
+  -0.23,
+  0.75,
+  0.2
+ ],
+ "first number of the mix": 2.41,
+ "six others, first number": 0.001,
+ "first number of the mix, cut": 0.14,
+ "first number of the value of camel": -0.69,
+ "times the next": 266.9,
+ "trunk's list": [
+  -0.09,
+  0.8,
+  0.21,
+  -0.37,
+  0.05,
+  0.19,
+  0.18,
+  -0.1,
+  -0.95,
+  1.47,
+  0.35,
+  1.24,
+  -1.47,
+  -0.57,
+  -0.69,
+  0.22,
+  -0.3,
+  0.09,
+  -0.19,
+  -0.76,
+  0.23,
+  -0.54,
+  -1.11,
+  0.11
+ ]
+}
