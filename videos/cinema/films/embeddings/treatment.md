@@ -1,6 +1,6 @@
 # A Town in the Middle of the Sea
 
-Slug `embeddings`. Lessons: word-embeddings-contextual-representations, dimensionality-reduction-embeddings, embeddings-cosine-dot-product-quantization.
+Slug `embeddings`. Lessons: sentence-embeddings-contrastive-learning, embeddings-cosine-dot-product-quantization.
 The catalog title was "Every Word Has an Address". The film proves the opposite first, so the title changed.
 
 ## Logline

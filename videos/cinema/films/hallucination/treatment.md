@@ -1,6 +1,6 @@
 # Why AI Lies With Confidence
 
-Lessons: hallucination-detection-mitigation, rag-evaluation-faithfulness-relevance
+Lessons: hallucination-detection-mitigation, design-production-rag-pipeline
 
 **Logline.** A boom town of perfect house fronts stands through every test you can make from the street. Then somebody looks up one name, the wind comes, and you see whose houses were behind them.
 

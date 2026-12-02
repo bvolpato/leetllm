@@ -44,8 +44,7 @@
    "title": "Every Word Has an Address",
    "group": "How models think",
    "lessons": [
-    "word-embeddings-contextual-representations",
-    "dimensionality-reduction-embeddings",
+    "sentence-embeddings-contrastive-learning",
     "embeddings-cosine-dot-product-quantization"
    ],
    "hook": "Somewhere in a space of a thousand dimensions, there is a direction that means royalty.",
@@ -83,8 +82,7 @@
    "title": "Who Is to Blame?",
    "group": "How models think",
    "lessons": [
-    "calculus-gradients-backpropagation-optimization",
-    "training-backpropagation-gradient-descent"
+    "calculus-gradients-backpropagation-optimization"
    ],
    "hook": "One wrong answer. A billion knobs. Which one do you turn?",
    "idea": "The chain rule sends blame backward through the machine, and each part learns its own share in one sweep.",
@@ -180,7 +178,6 @@
    "title": "Teaching Pictures to Speak",
    "group": "How models think",
    "lessons": [
-    "vision-language-models-clip-beyond",
     "multimodal-llms-architecture-design",
     "sentence-embeddings-contrastive-learning"
    ],
@@ -243,7 +240,7 @@
    "title": "Why the Clever Ideas Lose",
    "group": "How models think",
    "lessons": [
-    "bitter-lesson-compute-over-heuristics"
+    "scaling-laws-compute-optimal-training"
    ],
    "hook": "For seventy years, the smartest people in the room taught machines what they knew. Then the machines that were taught nothing won.",
    "idea": "Methods that use more compute keep beating methods that use more human knowledge.",
@@ -255,8 +252,7 @@
    "title": "From Autocomplete to Everything",
    "group": "How models think",
    "lessons": [
-    "gpt-to-modern-llms",
-    "llm-lifecycle-training-to-deployment"
+    "transformer-architecture-end-to-end"
    ],
    "hook": "In 2018 it could finish a sentence. The recipe barely changed. Look at what did.",
    "idea": "The same simple recipe, scaled and then taught manners: pretraining, instruction, preference, tools, reasoning.",
@@ -280,8 +276,7 @@
    "title": "The Dice Inside Every Answer",
    "group": "How models think",
    "lessons": [
-    "decoding-strategies-greedy-beam-nucleus",
-    "decoding-algorithms"
+    "decoding-strategies-greedy-beam-nucleus"
    ],
    "hook": "Ask the same question twice and get two answers. Somewhere inside, somebody rolled dice.",
    "idea": "The model gives probabilities. How you pick (greedy, temperature, top p, beams) decides between boring and nonsense.",
@@ -294,7 +289,7 @@
    "group": "How models think",
    "lessons": [
     "hallucination-detection-mitigation",
-    "rag-evaluation-faithfulness-relevance"
+    "design-production-rag-pipeline"
    ],
    "hook": "It gave a case number, a judge, and a date. None of them existed.",
    "idea": "A model is trained to sound right. Truth needs evidence, and each claim can be tied to a source or cut.",
@@ -320,7 +315,7 @@
    "title": "One More Word Changes the Question",
    "group": "How models think",
    "lessons": [
-    "prompt-engineering-fundamentals"
+    "chain-of-thought-advanced-prompting"
    ],
    "hook": "Wish for a long life from a careless genie, and you get a very long afternoon.",
    "idea": "A prompt is a wish to a literal mind. Say the goal, the limits, an example, and how you will check it.",
@@ -333,7 +328,7 @@
    "group": "How models learn",
    "lessons": [
     "pre-training-data-pipelines-scale",
-    "dataset-pipelines-data-quality"
+    "cross-validation-leakage-generalization"
    ],
    "hook": "Forty-five terabytes of internet go in. Most of it goes in the trash.",
    "idea": "Data is the diet: filter, remove copies, mix. A small choice in the kitchen changes the mind that grows.",
@@ -357,7 +352,6 @@
    "title": "From Autocomplete to Assistant",
    "group": "How models learn",
    "lessons": [
-    "instruction-tuning-chat-templates",
     "supervised-fine-tuning-pipeline"
    ],
    "hook": "Ask a raw model a question and it answers with five more questions.",
@@ -370,7 +364,7 @@
    "title": "Sending a Model to Medical School",
    "group": "How models learn",
    "lessons": [
-    "continued-pretraining-domain-adaptation"
+    "pre-training-data-pipelines-scale"
    ],
    "hook": "It read the whole internet, and it fails the first exam of a nurse.",
    "idea": "More reading in one field teaches the field and erases others. Mix the old with the new and measure both.",
@@ -418,7 +412,7 @@
    "title": "The AI That Argues With Itself",
    "group": "How models learn",
    "lessons": [
-    "constitutional-ai-automated-red-teaming"
+    "rlhf-dpo-aligning-language-models"
    ],
    "hook": "Write sixteen rules. Then let the model mark its own homework.",
    "idea": "A model critiques and rewrites its answers with written principles, and learns from its own revisions.",
@@ -430,10 +424,7 @@
    "title": "An Answer You Can Check",
    "group": "How models learn",
    "lessons": [
-    "rlvr-verifiable-rewards-training",
-    "deep-dive-skyrl",
-    "deep-dive-slime",
-    "deep-dive-tinker"
+    "rlvr-verifiable-rewards-training"
    ],
    "hook": "Some answers come with their own lock. Turn the key and you know.",
    "idea": "Where a program can check the answer, a model can practice alone, a million times, and learn to reason.",
@@ -457,8 +448,7 @@
    "title": "Turn the Ship With a Finger",
    "group": "How models learn",
    "lessons": [
-    "lora-parameter-efficient-fine-tuning",
-    "deep-dive-light-peft"
+    "lora-parameter-efficient-fine-tuning"
    ],
    "hook": "To teach a giant something new, change a tenth of a percent of it.",
    "idea": "The change that a task needs has few directions. Two thin strips multiply into a full sheet.",
@@ -481,9 +471,7 @@
    "slug": "model-merging",
    "title": "Average Two Minds",
    "group": "How models learn",
-   "lessons": [
-    "model-merging-weight-interpolation"
-   ],
+   "lessons": [],
    "hook": "Take two models, average their brains number by number, and get one that can do both. It should not work.",
    "idea": "Models from one ancestor lie in one valley, so the middle is still low. Others have a mountain between them.",
    "world": "Two lanterns in one valley walk toward each other. Then two in different valleys with a wall between."
@@ -495,9 +483,7 @@
    "group": "How models learn",
    "lessons": [
     "distributed-training-fsdp-deepspeed-zero",
-    "deep-dive-megatron",
-    "deep-dive-deepspeed",
-    "deep-dive-ray"
+    "deep-dive-megatron"
    ],
    "hook": "A model of 405 billion numbers does not fit in any computer that you can buy. So cut it.",
    "idea": "Split the data, the layers and the matrices over thousands of chips, and bring each piece only when its turn comes.",
@@ -521,8 +507,7 @@
    "title": "Fifty-Four Days",
    "group": "How models learn",
    "lessons": [
-    "training-run-operations",
-    "gpu-failure-operations"
+    "distributed-training-fsdp-deepspeed-zero"
    ],
    "hook": "Sixteen thousand GPUs, fifty-four days, four hundred and sixty-six interruptions.",
    "idea": "A large training run is a survival problem: save often, detect the silent failures, restart in minutes. From the Llama 3 report.",
@@ -547,8 +532,7 @@
    "title": "The Tape That Remembers",
    "group": "How models learn",
    "lessons": [
-    "deep-dive-pytorch",
-    "deep-dive-transformers"
+    "deep-dive-pytorch"
    ],
    "hook": "You wrote the forward pass. You never wrote the backward one. Who did?",
    "idea": "The framework records each operation on a tape and plays it backward. Views share one storage.",
@@ -559,9 +543,7 @@
    "slug": "jax",
    "title": "The Function That Reads Functions",
    "group": "How models learn",
-   "lessons": [
-    "jax-for-ml-research"
-   ],
+   "lessons": [],
    "hook": "Write the math one time. Ask for its derivative, its batch, and its fast version. Change nothing.",
    "idea": "Trace a pure function into a small program, and transform the program: grad, vmap, jit.",
    "world": "A blueprint table. Tracing paper over a drawing, and new blueprints that come out of the same trace."
@@ -572,8 +554,7 @@
    "title": "An Agent Is a Loop",
    "group": "Agents",
    "lessons": [
-    "agentic-architectures-react-plan-execute",
-    "capstone-production-llm-agent"
+    "agentic-architectures-react-plan-execute"
    ],
    "hook": "Lock a language model in a room with a door, a note, and a drawer. Watch what it does.",
    "idea": "Look, think, act, look again. The loop, and what stops it, is the whole idea.",
@@ -597,7 +578,7 @@
    "title": "One Plug for Every Tool",
    "group": "Agents",
    "lessons": [
-    "mcp-tool-protocol-standards"
+    "function-calling-tool-use-llms"
    ],
    "hook": "Ten apps and ten tools. A hundred cables. Or one plug.",
    "idea": "A shared protocol turns N times M adapters into N plus M, and lets a model discover what a tool can do.",
@@ -644,9 +625,7 @@
    "slug": "computer-use",
    "title": "The AI That Uses Your Mouse",
    "group": "Agents",
-   "lessons": [
-    "computer-use-gui-browser-agents"
-   ],
+   "lessons": [],
    "hook": "It cannot see your files. It can only look at the screen, and move the mouse, like you.",
    "idea": "Screenshot, decide, click, look again. The screen moves while it thinks, and that is where it fails.",
    "world": "A giant monitor in a dark room, a small robot in front of it with a pole, a button that moves at the last moment."
@@ -657,7 +636,7 @@
    "title": "The Two-Key Rule",
    "group": "Agents",
    "lessons": [
-    "human-in-the-loop-agent-architecture"
+    "agent-failure-states-retry-fallback"
    ],
    "hook": "The agent is one hundred percent sure. That is exactly when a person must turn the second key.",
    "idea": "Pause before an action that cannot be undone, show what will happen, bind the approval to exactly that action.",
@@ -669,9 +648,7 @@
    "title": "Never Run Code From a Stranger",
    "group": "Agents",
    "lessons": [
-    "code-generation-agents-sandboxing",
-    "local-agent-sandboxing-seatbelt-landlock",
-    "design-agent-sandbox-platform"
+    "code-generation-agents-sandboxing"
    ],
    "hook": "Your assistant just wrote a program. Would you run it on the computer with your photos?",
    "idea": "Put it behind walls that it cannot see: no files, no network, limits, and burn the room after.",
@@ -683,8 +660,7 @@
    "title": "The Pull Request That Wrote Itself",
    "group": "Agents",
    "lessons": [
-    "ai-coding-workflow-with-agents",
-    "python-for-ai-engineering"
+    "code-generation-agents-sandboxing"
    ],
    "hook": "It changed forty files in nine minutes. How do you know that you can trust one line?",
    "idea": "Give it a small task, a test that fails first, and gates that each change must pass. Review evidence and not effort.",
@@ -708,8 +684,7 @@
    "title": "The Bouncer",
    "group": "Agents",
    "lessons": [
-    "guardrails-safety-filters-production",
-    "design-real-time-content-moderation-system"
+    "prompt-injection-defense-strategies"
    ],
    "hook": "Every second, thousands of messages. Let one bad one in and it spreads. Keep one good one out and you lose a friend.",
    "idea": "Layers of checks with different cost, a threshold that trades two mistakes, and a person for the middle.",
@@ -721,7 +696,7 @@
    "title": "The Book Too Long to Read",
    "group": "Agents",
    "lessons": [
-    "recursive-language-models-rlm"
+    "long-context-engineering-beyond-management"
    ],
    "hook": "Ten million words, and a mind that can hold a few thousand. It sends copies of itself.",
    "idea": "Let the model write a plan that splits the text, asks copies of itself, and combines small answers.",
@@ -734,7 +709,7 @@
    "group": "Agents",
    "lessons": [
     "long-context-engineering-beyond-management",
-    "long-context-window-management"
+    "positional-encoding-rope-alibi"
    ],
    "hook": "Give a model a million words and hide the answer in the middle. It reads the first page, and the last.",
    "idea": "Context is a limited suitcase with bad light in the middle. Choose, order and shorten what goes in.",
@@ -745,9 +720,7 @@
    "slug": "evolving-prompt",
    "title": "The Prompt That Evolved",
    "group": "Agents",
-   "lessons": [
-    "programmatic-prompt-optimization-dspy"
-   ],
+   "lessons": [],
    "hook": "Nobody wrote this prompt. It survived.",
    "idea": "Treat a prompt as a program with a score, try mutations, keep what works on data that it has not seen.",
    "world": "A greenhouse at night: prompts are plants, a breeder of light crosses them, a frost test kills the ones that only fit one day."
@@ -769,10 +742,7 @@
    "slug": "request",
    "title": "The Life of a Request",
    "group": "Agents",
-   "lessons": [
-    "calling-llm-apis-production",
-    "first-ai-app-end-to-end"
-   ],
+   "lessons": [],
    "hook": "You press enter. For the next four seconds, your sentence travels farther than you did today.",
    "idea": "Timeouts, streaming, retries with a key, limits: what happens between a click and the first word.",
    "world": "A pneumatic tube post of the thirties under a city, a capsule with your words, stations, a stuck valve, a second capsule with the same stamp."
@@ -783,7 +753,7 @@
    "title": "Send the Easy Ones to the Small Model",
    "group": "Agents",
    "lessons": [
-    "model-gateways-routing-fallbacks"
+    "llm-cost-engineering-token-economics"
    ],
    "hook": "You hire a surgeon to put on a bandage. A thousand times a day.",
    "idea": "Most questions are easy. A router that knows when it does not know saves most of the cost.",
@@ -807,7 +777,7 @@
    "title": "The Answer It Already Gave",
    "group": "Agents",
    "lessons": [
-    "semantic-caching-cost-latency-optimization"
+    "llm-cost-engineering-token-economics"
    ],
    "hook": "The barista starts your order before you speak. One day, she is wrong.",
    "idea": "Close questions can share an answer, if close enough and still true. The threshold is a risk.",
@@ -819,8 +789,8 @@
    "title": "Flying Blind",
    "group": "Agents",
    "lessons": [
-    "observability-monitoring-llm-systems",
-    "monitoring-predictive-models"
+    "llm-deployment-gpu-serving-autoscaling",
+    "feature-engineering-production-ml"
    ],
    "hook": "Every instrument is green, and the plane is turning upside down.",
    "idea": "A dashboard of averages hides the answer that was wrong. Follow one request through all its parts, and watch for drift.",
@@ -832,9 +802,7 @@
    "title": "The Safe Way Home",
    "group": "Agents",
    "lessons": [
-    "model-versioning-continuous-deployment",
-    "advanced-mlops-devops-ai",
-    "capstone-production-ml-pipeline"
+    "llm-deployment-gpu-serving-autoscaling"
    ],
    "hook": "Miners carried a bird. Release engineers still do.",
    "idea": "Send one percent of the traffic to the new version, watch, and keep a way back that works in seconds.",
@@ -869,10 +837,7 @@
    "slug": "support",
    "title": "The Bot That Says I Do Not Know",
    "group": "Agents",
-   "lessons": [
-    "design-conversational-ai-support-bot",
-    "decision-models-jev-kev"
-   ],
+   "lessons": [],
    "hook": "The most expensive sentence a bot can say is a confident wrong one.",
    "idea": "Act, ask, or hand over: choose by the value of each mistake. A refusal can be the best answer.",
    "world": "A night reception desk with three bells. A scale with the cost of two mistakes. The needle decides which bell."
@@ -883,8 +848,7 @@
    "title": "The Open-Book Exam",
    "group": "Finding things",
    "lessons": [
-    "design-production-rag-pipeline",
-    "capstone-document-qa-product"
+    "design-production-rag-pipeline"
    ],
    "hook": "The model studied for years, and the exam is about something that happened this morning.",
    "idea": "Fetch the right pages, put them on the desk, and answer only from them.",
@@ -896,8 +860,7 @@
    "title": "Where to Cut",
    "group": "Finding things",
    "lessons": [
-    "chunking-strategies-document-processing",
-    "file-ingestion-pdfs-html-ocr-markdown"
+    "chunking-strategies-document-processing"
    ],
    "hook": "Cut this sentence in the wrong place and an innocent person goes to jail.",
    "idea": "Retrieval finds pieces, so where you cut decides what can be found and what it means.",
@@ -922,7 +885,7 @@
    "title": "Two Detectives",
    "group": "Finding things",
    "lessons": [
-    "hybrid-search-dense-sparse-retrieval",
+    "core-retrieval-algorithms",
     "design-llm-powered-search-engine"
    ],
    "hook": "One detective understands everything and remembers no license plate. The other remembers only plates.",
@@ -935,7 +898,7 @@
    "title": "The Second Look",
    "group": "Finding things",
    "lessons": [
-    "reranking-cross-encoders-rag"
+    "core-retrieval-algorithms"
    ],
    "hook": "A thousand people audition in an hour. Who gets a real hearing?",
    "idea": "A fast model shortlists, a slow model reads each pair together. The order changes everything.",
@@ -971,7 +934,7 @@
    "title": "The Assistant That Knew Too Much",
    "group": "Finding things",
    "lessons": [
-    "enterprise-rag-security-rbac-access-control"
+    "design-production-rag-pipeline"
    ],
    "hook": "You asked about lunch. It answered with the salary of your boss.",
    "idea": "Filter by who asks before the search, not after. The model must never see what the person may not.",
@@ -1009,7 +972,7 @@
    "title": "The Same First Page",
    "group": "Making it fast",
    "lessons": [
-    "prefix-caching-prompt-caching",
+    "kv-cache-paged-attention-llm-serving",
     "deep-dive-sglang"
    ],
    "hook": "Ten thousand people ask ten thousand questions about the same document. It reads page one ten thousand times.",
@@ -1035,7 +998,6 @@
    "group": "Making it fast",
    "lessons": [
     "flashattention-memory-efficient-attention",
-    "deep-dive-flashattention",
     "deep-dive-flashinfer"
    ],
    "hook": "The fastest knife in the world, and the fridge is down the street.",
@@ -1048,8 +1010,7 @@
    "title": "The Lift That Never Stops",
    "group": "Making it fast",
    "lessons": [
-    "continuous-batching-request-scheduling",
-    "scaling-llm-inference-batching-kv-cache"
+    "continuous-batching-request-scheduling"
    ],
    "hook": "A bus that waits until everyone has arrived, and then waits until everyone has left.",
    "idea": "Let requests board and leave at every step. The machine stays full and nobody waits for the slowest.",
@@ -1061,8 +1022,7 @@
    "title": "One Model, Four Chips",
    "group": "Making it fast",
    "lessons": [
-    "model-parallelism-for-llm-inference",
-    "distributed-inference-data-plane"
+    "model-parallelism-for-llm-inference"
    ],
    "hook": "It does not fit. So four chips must think one thought together.",
    "idea": "Split layers, split matrices, or split reading from writing. Each split pays in a different kind of traffic.",
@@ -1074,9 +1034,8 @@
    "title": "Inside the Chip",
    "group": "Making it fast",
    "lessons": [
-    "accelerator-architecture-field-guide",
-    "gpu-runtime-execution-lab",
-    "mps-metal-mac-ml-training"
+    "gpu-kernel-performance-engineering-lab",
+    "cuda-gpu-computing-for-ml"
    ],
    "hook": "Eighty billion switches, and most of the energy goes into moving numbers around.",
    "idea": "Fly from the board to the core: memory, caches, registers, arithmetic. Distance is time and energy.",
@@ -1116,7 +1075,6 @@
    "title": "The Speedup That Was a Lie",
    "group": "Making it fast",
    "lessons": [
-    "gpu-profiling-correctness-benchmarking",
     "gpu-kernel-performance-engineering-lab"
    ],
    "hook": "It ran twelve times faster. It also skipped the work.",
@@ -1130,7 +1088,7 @@
    "group": "Making it fast",
    "lessons": [
     "gpu-compilers-kernel-languages",
-    "ai-generated-kernel-engineering"
+    "gpu-kernel-performance-engineering-lab"
    ],
    "hook": "You write one line. A machine turns it into forty thousand tiny orders.",
    "idea": "A compiler lowers an idea step by step: graph, loops, instructions. A model can write a kernel, and only a test can accept it.",
@@ -1154,8 +1112,7 @@
    "title": "A Brain in Your Pocket",
    "group": "Making it fast",
    "lessons": [
-    "local-llm-deployment-hardware-quantization",
-    "slm-specialization-edge-deployment"
+    "local-llm-deployment-hardware-quantization"
    ],
    "hook": "A model that needed a building now runs on a phone, in a tunnel, with no signal.",
    "idea": "What limits a local model is memory bandwidth. Fewer bits, fewer tokens moved, and a narrow job.",
@@ -1192,7 +1149,7 @@
    "title": "The Shadow That Keeps the Most",
    "group": "Numbers and evidence",
    "lessons": [
-    "vectors-matrices-tensors",
+    "numpy-and-tensor-shapes",
     "linear-algebra-machine-learning-deeper"
    ],
    "hook": "Hold an object in front of a lamp. Some shadows tell you everything. Most tell you nothing.",
@@ -1206,7 +1163,7 @@
    "group": "Numbers and evidence",
    "lessons": [
     "probability-for-machine-learning",
-    "bayesian-inference-priors-posteriors"
+    "hypothesis-tests-confidence-intervals-passk"
    ],
    "hook": "The test is ninety-nine percent accurate. It says that you are sick. Do not panic yet.",
    "idea": "Rare things stay rare. Count the people, not the percent. Each new piece of evidence moves the belief.",
@@ -1218,8 +1175,8 @@
    "title": "What a Spoonful Can Tell",
    "group": "Numbers and evidence",
    "lessons": [
-    "statistics-estimation-uncertainty",
-    "distributions-sampling-simulation"
+    "hypothesis-tests-confidence-intervals-passk",
+    "probability-for-machine-learning"
    ],
    "hook": "How many spoons must you taste to know the pot?",
    "idea": "A random sample tells about the whole, with an error that shrinks like a square root. Not if you did not stir.",
@@ -1232,8 +1189,7 @@
    "group": "Numbers and evidence",
    "lessons": [
     "hypothesis-tests-confidence-intervals-passk",
-    "experiment-design-ab-testing",
-    "ab-testing-online-evaluation-llms"
+    "experiment-design-ab-testing"
    ],
    "hook": "Flip two identical coins and look often enough. One of them will win.",
    "idea": "A difference can be luck. Decide the length before, and do not stop when it looks good.",
@@ -1257,9 +1213,7 @@
    "title": "The Fishing Net",
    "group": "Numbers and evidence",
    "lessons": [
-    "logistic-regression-classification-metrics-from-scratch",
-    "capstone-fine-tuned-classifier",
-    "capstone-damaged-package-vision-classifier"
+    "logistic-regression-classification-metrics-from-scratch"
    ],
    "hook": "Catch every fish and you also catch every boot.",
    "idea": "A classifier gives a number. Where you cut it trades what you miss for what you catch by mistake.",
@@ -1271,8 +1225,7 @@
    "title": "Twenty Questions",
    "group": "Numbers and evidence",
    "lessons": [
-    "decision-trees-random-forests-gradient-boosting",
-    "gradient-boosted-trees-production"
+    "decision-trees-random-forests-gradient-boosting"
    ],
    "hook": "With twenty yes or no questions, you can find one thing among a million.",
    "idea": "A tree asks the question that splits best. Many weak trees that correct each other beat a deep one.",
@@ -1285,7 +1238,7 @@
    "group": "Numbers and evidence",
    "lessons": [
     "clustering-pca-representation-learning",
-    "probabilistic-generative-models-em"
+    "autoencoders-vaes-generative-modeling-basics"
    ],
    "hook": "Nobody told it how many groups there are. It found them in the dark.",
    "idea": "Guess the centers, assign, move the centers, repeat. Soft membership when the border is not sharp.",
@@ -1297,8 +1250,7 @@
    "title": "The Student Who Memorized",
    "group": "Numbers and evidence",
    "lessons": [
-    "cross-validation-leakage-generalization",
-    "statistical-learning-theory-generalization"
+    "cross-validation-leakage-generalization"
    ],
    "hook": "A perfect score in practice, and a zero in the exam.",
    "idea": "Fitting is not learning. Hold data back, and hide it truly. The gap tells you the truth.",
@@ -1309,9 +1261,7 @@
    "slug": "umbrella",
    "title": "How Sure Is Sure?",
    "group": "Numbers and evidence",
-   "lessons": [
-    "conformal-prediction-uncertainty-sets"
-   ],
+   "lessons": [],
    "hook": "The train arrives at eight forty-two. Give or take what?",
    "idea": "Use past errors to draw a window that holds nine times out of ten, with any model.",
    "world": "A night station, a clock, a train of light. Past arrivals as marks on the platform. The window that widens on foggy days."
@@ -1321,9 +1271,7 @@
    "slug": "sharks",
    "title": "Ice Cream and Sharks",
    "group": "Numbers and evidence",
-   "lessons": [
-    "causal-inference-confounding-counterfactuals"
-   ],
+   "lessons": [],
    "hook": "On days when people buy more ice cream, more people are bitten by sharks.",
    "idea": "Two things move together because of a third. To know a cause, change it yourself.",
    "world": "A beach with a huge sun. Strings from the sun move ice creams and swimmers. Scissors cut one string."
@@ -1333,11 +1281,7 @@
    "slug": "tomorrow",
    "title": "Predict Tomorrow",
    "group": "Numbers and evidence",
-   "lessons": [
-    "forecasting-anomaly-detection",
-    "capstone-demand-forecasting-alerts",
-    "capstone-delivery-eta-prediction"
-   ],
+   "lessons": [],
    "hook": "Yesterday is the best forecast that most people never beat.",
    "idea": "Season, trend and a humble baseline. A forecast is a range, and an alert is a bet on that range.",
    "world": "A seismograph drum and a tide wall at night. A paper curve, a fan of futures, a bell that rings too often."
@@ -1348,8 +1292,7 @@
    "title": "The Newspaper From Tomorrow",
    "group": "Numbers and evidence",
    "lessons": [
-    "feature-engineering-production-ml",
-    "batch-streaming-feature-pipelines"
+    "feature-engineering-production-ml"
    ],
    "hook": "The model was perfect. It had been reading tomorrow’s paper.",
    "idea": "A feature must use only what was known at that moment. Late events and two pipelines make it cheat.",
@@ -1360,10 +1303,7 @@
    "slug": "feed",
    "title": "How the Feed Knows",
    "group": "Numbers and evidence",
-   "lessons": [
-    "ranking-recommendation-systems",
-    "capstone-product-ranking-recommendation"
-   ],
+   "lessons": [],
    "hook": "It has never met you, and it knows what you will watch at eleven at night.",
    "idea": "People and things are points, close ones match. Then a loop: what it shows is what it learns.",
    "world": "A record shop at night. People and records drift to each other. A mirror corridor where the same record returns."
@@ -1373,10 +1313,7 @@
    "slug": "fairness",
    "title": "Fair Twice Is Impossible",
    "group": "Numbers and evidence",
-   "lessons": [
-    "bias-detection-fairness-llms",
-    "responsible-ai-governance-ethics-compliance"
-   ],
+   "lessons": [],
    "hook": "Both sides said the algorithm was unfair. Both were right.",
    "idea": "When base rates differ, two sensible definitions of fair cannot both hold. Choosing is a decision for people, and it needs a record.",
    "world": "Two brass scales linked by one lever. Level one and the other tips. A flight recorder that keeps who decided."
@@ -1386,9 +1323,7 @@
    "slug": "crowd",
    "title": "Hide in the Crowd",
    "group": "Numbers and evidence",
-   "lessons": [
-    "privacy-preserving-ml-differential-privacy"
-   ],
+   "lessons": [],
    "hook": "Ask a room of people an embarrassing question, and get the true number without knowing about anyone.",
    "idea": "A coin flip gives each person an alibi. The sum stays true, and the privacy budget runs out.",
    "world": "A masked ball. Coins in the air, raised hands, a counter that subtracts luck. An hourglass of privacy."
@@ -1399,7 +1334,7 @@
    "title": "Ask the Right Question",
    "group": "Numbers and evidence",
    "lessons": [
-    "data-labeling-human-feedback-active-learning"
+    "reward-modeling-from-preference-data"
    ],
    "hook": "You can afford one hundred answers. A million are waiting.",
    "idea": "Ask about what you are least sure of, and what is unlike what you have.",
@@ -1446,10 +1381,7 @@
    "slug": "my-machine",
    "title": "It Works on My Machine",
    "group": "The craft",
-   "lessons": [
-    "docker-containerization-reproducible-ai",
-    "git-shell-linux-reproducible-ai"
-   ],
+   "lessons": [],
    "hook": "Four words that ended a thousand launches.",
    "idea": "Save the recipe and the kitchen: exact code, exact libraries, exact data, in a box that opens the same everywhere.",
    "world": "A snow globe with a tiny working city. Shake it, ship it, open it elsewhere: snow of versions. Then a steel container with everything inside."
@@ -1459,12 +1391,7 @@
    "slug": "notebook",
    "title": "The Experiment Nobody Could Repeat",
    "group": "The craft",
-   "lessons": [
-    "experiment-tracking-mlflow-wandb",
-    "deep-dive-mlflow",
-    "capstone-reproducible-research-study",
-    "capstone-evaluation-dashboard"
-   ],
+   "lessons": [],
    "hook": "The best result of the year. The person who made it cannot make it again.",
    "idea": "Write down code, data, settings and seed with each result, and let another person repeat it.",
    "world": "A laboratory at night, a glowing flask, a shelf of identical flasks that stay dark, a notebook with one page torn out."
@@ -1474,11 +1401,7 @@
    "slug": "million",
    "title": "Why Your Code Dies at a Million",
    "group": "The craft",
-   "lessons": [
-    "algorithms-complexity-ml-engineers",
-    "data-structures-for-ai-systems",
-    "sql-databases-data-modeling-ai"
-   ],
+   "lessons": [],
    "hook": "It was instant with ten. It was fine with a thousand. At a million, it never came back.",
    "idea": "How work grows matters more than how fast it is. An index is a promise to never look at everything.",
    "world": "A hotel with a million doors and one key. Try every door, or follow the signs. Two towers of work that grow side by side out of the frame."
@@ -1490,9 +1413,7 @@
    "group": "The craft",
    "lessons": [
     "ai-lab-coding-interview-python-systems",
-    "ai-lab-system-design-interview",
-    "ai-lab-behavioral-interview",
-    "ai-lab-technical-presentation"
+    "ai-lab-system-design-interview"
    ],
    "hook": "They already know the answer. They want to watch you find it.",
    "idea": "State the constraint, make the decision, show the number that would change your mind.",

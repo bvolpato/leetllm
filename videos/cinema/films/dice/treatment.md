@@ -1,6 +1,6 @@
 # The Dice Inside Every Answer
 
-Lessons: decoding-strategies-greedy-beam-nucleus, decoding-algorithms
+Lesson: decoding-strategies-greedy-beam-nucleus
 
 ## Logline
 

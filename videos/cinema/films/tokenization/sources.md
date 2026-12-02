@@ -1,6 +1,6 @@
 # Sources
 
-The machine of the film is `Qwen/Qwen3-0.6B`, float16 on the GPU of a laptop, greedy, seeds fixed. The numbers are in `data/facts.json`, which `data/facts.py` builds from `press.py`, `cut.py` and `corpus.py`. `hook.py` and `count.py` are checks.
+The machine of the film is `Qwen/Qwen3-0.6B`, float16 on the GPU of a laptop, greedy, seeds fixed. The numbers are in `data/facts.json`, which `data/facts.py` builds from `press.py`, `cut.py` and `corpus.py`. `hook.py` and `count.py` are checks. "Lesson article" is the edition of commit `2424373f` of this repository. The lesson has changed since, and the sentences in quotation marks are not in the present edition.
 
 ## Each line of the script
 

@@ -13,7 +13,7 @@ This folder has the rules, the kit, the tools and the sources of the finished fi
 | [tools/briefs/](tools/briefs) | One brief for each role: writer, cold reader, fact checker, director, viewer, critic |
 | [tools/](tools) | The render tool, the lock, and the tools for readers and viewers |
 | [kit/](kit) | The type, the light, the camera and the end card that all films share |
-| [catalog.json](catalog.json) | The plan: films with lessons, hook, idea, and a proposal for the world |
+| [catalog.json](catalog.json) | The plan: 118 films with lessons, hook, idea, and a proposal for the world. 15 of them have no lesson in this repository |
 | `films/<name>/` | One film |
 
 ## The films
@@ -33,14 +33,14 @@ The first 16 cinematic films. They are beautiful and harder to follow, and they 
 | [attention](films/attention) | How a Word Decides Where to Look | 3:18 | [scaled-dot-product-attention](https://leetllm.com/learn/scaled-dot-product-attention) |
 | [transformer](films/transformer) | The Machine That Guesses One Word | 4:08 | [transformer-architecture-end-to-end](https://leetllm.com/learn/transformer-architecture-end-to-end), [language-modeling-next-token-prediction](https://leetllm.com/learn/language-modeling-next-token-prediction) |
 | [tokenization](films/tokenization) | AI Cannot Read | 3:17 | [tokenization-bpe-wordpiece-sentencepiece](https://leetllm.com/learn/tokenization-bpe-wordpiece-sentencepiece) |
-| [embeddings](films/embeddings) | A Town in the Middle of the Sea | 3:11 | [word-embeddings-contextual-representations](https://leetllm.com/learn/word-embeddings-contextual-representations), [dimensionality-reduction-embeddings](https://leetllm.com/learn/dimensionality-reduction-embeddings), [embeddings-cosine-dot-product-quantization](https://leetllm.com/learn/embeddings-cosine-dot-product-quantization) |
-| [backprop](films/backprop) | Who Is to Blame? | 3:59 | [calculus-gradients-backpropagation-optimization](https://leetllm.com/learn/calculus-gradients-backpropagation-optimization), [training-backpropagation-gradient-descent](https://leetllm.com/learn/training-backpropagation-gradient-descent) |
+| [embeddings](films/embeddings) | A Town in the Middle of the Sea | 3:11 | [sentence-embeddings-contrastive-learning](https://leetllm.com/learn/sentence-embeddings-contrastive-learning), [embeddings-cosine-dot-product-quantization](https://leetllm.com/learn/embeddings-cosine-dot-product-quantization) |
+| [backprop](films/backprop) | Who Is to Blame? | 3:59 | [calculus-gradients-backpropagation-optimization](https://leetllm.com/learn/calculus-gradients-backpropagation-optimization) |
 | [descent](films/descent) | Walking Downhill in the Dark | 3:38 | [optimization-algorithms-adam-schedulers](https://leetllm.com/learn/optimization-algorithms-adam-schedulers) |
 | [diffusion](films/diffusion) | Nobody Drew This Cat | 3:49 | [image-generation-diffusion-models](https://leetllm.com/learn/image-generation-diffusion-models) |
 | [moe](films/moe) | Every Pipe Is Paid For | 3:26 | [mixture-of-experts-architecture](https://leetllm.com/learn/mixture-of-experts-architecture), [deep-dive-deepep](https://leetllm.com/learn/deep-dive-deepep) |
 | [interpretability](films/interpretability) | This Card Is Wrong | 4:05 | [mechanistic-interpretability-sparse-autoencoders](https://leetllm.com/learn/mechanistic-interpretability-sparse-autoencoders) |
-| [dice](films/dice) | The Dice Inside Every Answer | 3:28 | [decoding-strategies-greedy-beam-nucleus](https://leetllm.com/learn/decoding-strategies-greedy-beam-nucleus), [decoding-algorithms](https://leetllm.com/learn/decoding-algorithms) |
-| [hallucination](films/hallucination) | Why AI Lies With Confidence | 3:41 | [hallucination-detection-mitigation](https://leetllm.com/learn/hallucination-detection-mitigation), [rag-evaluation-faithfulness-relevance](https://leetllm.com/learn/rag-evaluation-faithfulness-relevance) |
+| [dice](films/dice) | The Dice Inside Every Answer | 3:28 | [decoding-strategies-greedy-beam-nucleus](https://leetllm.com/learn/decoding-strategies-greedy-beam-nucleus) |
+| [hallucination](films/hallucination) | Why AI Lies With Confidence | 3:41 | [hallucination-detection-mitigation](https://leetllm.com/learn/hallucination-detection-mitigation), [design-production-rag-pipeline](https://leetllm.com/learn/design-production-rag-pipeline) |
 | [reasoning](films/reasoning) | Are You Sure? | 4:29 | [reasoning-models-test-time-compute](https://leetllm.com/learn/reasoning-models-test-time-compute), [chain-of-thought-advanced-prompting](https://leetllm.com/learn/chain-of-thought-advanced-prompting), [design-reasoning-agent-test-time-compute](https://leetllm.com/learn/design-reasoning-agent-test-time-compute) |
 | [reward-hacking](films/reward-hacking) | The Boat That Refused to Win | 3:46 | [reward-modeling-from-preference-data](https://leetllm.com/learn/reward-modeling-from-preference-data) |
 | [prompt-injection](films/prompt-injection) | The Email That Hacked an AI | 3:49 | [prompt-injection-defense-strategies](https://leetllm.com/learn/prompt-injection-defense-strategies) |

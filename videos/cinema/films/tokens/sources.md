@@ -1,6 +1,6 @@
 # Sources
 
-The small model of the film is `Qwen/Qwen3-0.6B`, an open model, in the mode that answers at once (no thinking). All runs: 2026-11-29, on a laptop. Web pages and papers: read on the same day.
+The small model of the film is `Qwen/Qwen3-0.6B`, an open model, in the mode that answers at once (no thinking). All runs: 2026-11-29, on a laptop. Web pages and papers: read on the same day. "Lesson article" is the edition of commit `2424373f` of this repository. The lesson has changed since, and the sentences in quotation marks are not in the present edition.
 
 ## Each line of the script
 

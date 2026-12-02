@@ -1,6 +1,6 @@
 # Who Is to Blame?
 
-Lessons: calculus-gradients-backpropagation-optimization, training-backpropagation-gradient-descent
+Lesson: calculus-gradients-backpropagation-optimization
 
 **Logline.** A machine with 124 million brass beads says that two plus two is one. Pull the rope of the right gong, and every bead feels its share. They move the bead that felt the most, and the machine says FOUR to everything. They nail it down, let the others move by a hair, and every sum is right.
 

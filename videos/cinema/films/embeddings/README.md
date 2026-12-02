@@ -4,8 +4,7 @@ A machine that only ever read sentences knows roughly where cities are, and it p
 hundreds of kilometres from the nearest land. Then a newer machine reads the sentence around the name, and the word
 can go home.
 
-- Slug `embeddings`. Lessons: word-embeddings-contextual-representations, dimensionality-reduction-embeddings,
-  embeddings-cosine-dot-product-quantization.
+- Slug `embeddings`. Lessons: sentence-embeddings-contrastive-learning, embeddings-cosine-dot-product-quantization.
 - 3 minutes 11 seconds of film, 190.8 s with the end card. 434 words.
 - The pages: `treatment.md` (the world and the shots), `script.json` (the voice), `sources.md` (every claim),
   `enemy.md` (what I would attack), `facts-review.md` (what the fact checker found, and what I changed).
