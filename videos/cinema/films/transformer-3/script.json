@@ -1,0 +1,243 @@
+{
+  "timeline": {
+    "intro": 0,
+    "pause": 0.1,
+    "gap": 0.3,
+    "tail": 3
+  },
+  "pronounce": {},
+  "scenes": [
+    {
+      "id": "hook",
+      "title": "The riddle",
+      "beats": [
+        {
+          "say": "A small AI model gets a sentence: Everyone loves the comedian Robin.",
+          "hold": 1
+        },
+        {
+          "say": "The last word is Robin. What comes next? Hood? Williams?",
+          "hold": 1.5
+        },
+        {
+          "say": "The model writes: Williams. But stop half way and read it the same way. The guess is Hood. Robin Hood.",
+          "hold": 0.55
+        },
+        {
+          "say": "How does Hood become Williams? With a transformer: the letter T in ChatGPT.",
+          "hold": 0.45000000000000007
+        },
+        {
+          "say": "Think of a transformer as a tower. Each floor is called a layer.",
+          "hold": 0.45000000000000007
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "What goes into a layer?",
+      "beats": [
+        {
+          "say": "Which word helped you guess Williams?",
+          "hold": 2.4
+        },
+        {
+          "say": "Comedian. How can that clue reach Robin?",
+          "hold": 1.1
+        },
+        {
+          "say": "Here, each word is one piece of text, called a token.",
+          "hold": 0.6
+        },
+        {
+          "say": "Each token starts with a list of numbers for the word and its place in the sentence.",
+          "hold": 0.7
+        },
+        {
+          "say": "We'll draw the list as a panel of lights. Bigger number, brighter light.",
+          "hold": 1
+        },
+        {
+          "say": "The next word comes after Robin. So watch Robin's panel. So far, it has no clue that Robin is a comedian.",
+          "hold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "attention",
+      "title": "Attention brings in a clue",
+      "beats": [
+        {
+          "say": "On the first floor, two things happen.",
+          "hold": 0.65
+        },
+        {
+          "say": "First, look across the row. Robin can draw information from the words so far.",
+          "hold": 0.65
+        },
+        {
+          "say": "The model works out how much to take from each. This step is called attention.",
+          "hold": 0.8
+        },
+        {
+          "say": "Follow this beam. Information from comedian gets mixed into Robin's numbers.",
+          "hold": 1.1
+        },
+        {
+          "say": "Now cover the other words. Is the clue gone?",
+          "hold": 2.3
+        },
+        {
+          "say": "The clue is still there. It has already changed Robin's pattern of lights.",
+          "hold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "feed",
+      "title": "Feed-forward changes one panel",
+      "beats": [
+        {
+          "say": "The second step works on this panel alone. It’s called the feed-forward network.",
+          "hold": 0.7
+        },
+        {
+          "say": "Think of a bank of dimmer switches. Let’s watch just one.",
+          "hold": 0.7
+        },
+        {
+          "say": "It looks for a particular pattern of bright and dim lights. The closer the match here, the further it turns.",
+          "hold": 0.8
+        },
+        {
+          "say": "Let’s see what this dimmer does by itself. One light gets brighter. Another gets dimmer.",
+          "hold": 1.25
+        },
+        {
+          "say": "The model learned which patterns to look for and which lights to adjust during training.",
+          "hold": 0.55
+        },
+        {
+          "say": "Many adjustments add up to a new pattern. The same network does this for each word separately.",
+          "hold": 0.9
+        }
+      ]
+    },
+    {
+      "id": "repeat",
+      "title": "What goes up to the next layer?",
+      "beats": [
+        {
+          "say": "That's one layer. What goes upstairs?",
+          "hold": 1.8
+        },
+        {
+          "say": "The updated panels. The words in our sentence stay exactly the same.",
+          "hold": 0.7
+        },
+        {
+          "say": "On floor two, attention mixes information across words again.",
+          "hold": 0.6
+        },
+        {
+          "say": "Then the feed-forward network adjusts each panel on its own.",
+          "hold": 0.8
+        },
+        {
+          "say": "Each floor has its own learned settings. And it starts where the last floor left off.",
+          "hold": 0.9
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "title": "Where does the guess come from?",
+      "beats": [
+        {
+          "say": "At the top, the model uses the last panel to score every possible next token.",
+          "hold": 0.6
+        },
+        {
+          "say": "We can try that same step early. Halfway up, Hood gets the highest score.",
+          "hold": 0.8
+        },
+        {
+          "say": "That's our preview. The model hasn't written Hood. Robin's numbers keep changing.",
+          "hold": 0.8
+        },
+        {
+          "say": "Near the top, Williams takes the lead.",
+          "hold": 1
+        },
+        {
+          "say": "Here we choose the highest scoring token. So the model writes Williams.",
+          "hold": 0.9
+        }
+      ]
+    },
+    {
+      "id": "swap",
+      "title": "Change one clue",
+      "beats": [
+        {
+          "say": "Try it yourself. Replace comedian with outlaw.",
+          "hold": 1.1
+        },
+        {
+          "say": "Everyone loves the outlaw Robin.",
+          "hold": 0.55
+        },
+        {
+          "say": "Same Robin, same place. Its starting lights are identical.",
+          "hold": 0.75
+        },
+        {
+          "say": "Which step first brings in the new clue?",
+          "hold": 2.7
+        },
+        {
+          "say": "Attention. Now Robin gets information from outlaw.",
+          "hold": 0.8
+        },
+        {
+          "say": "And watch that same dimmer on the first floor. With comedian, it turned a long way.",
+          "hold": 0.65
+        },
+        {
+          "say": "Change the word to outlaw, and it barely moves.",
+          "hold": 1.05
+        },
+        {
+          "say": "The dimmer only sees Robin’s panel. But attention has changed what it sees.",
+          "hold": 0.9
+        },
+        {
+          "say": "We picked this dimmer to show one change among many. After all twelve layers, this time the model writes Hood.",
+          "hold": 1.25
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "title": "Across words, then within each word",
+      "beats": [
+        {
+          "say": "Back to comedian. What happens in each layer? Attention brings information across words.",
+          "hold": 0.6
+        },
+        {
+          "say": "The feed-forward network works within each word.",
+          "hold": 0.55
+        },
+        {
+          "say": "The new patterns go up. At the top, one more token joins the sentence.",
+          "hold": 1.15
+        },
+        {
+          "say": "Then the model can do it again.",
+          "hold": 0.9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "timeline": {
+    "intro": 0,
+    "pause": 0.1,
+    "gap": 0.3,
+    "tail": 5
+  },
+  "pronounce": {
+    "Qwen3": "Kwen three",
+    "top-p": "top P",
+    "Top-p": "Top P"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "title": "Two answers",
+      "beats": [
+        {
+          "say": "We asked an AI model: Are you alive? It answered: Yes, I am alive.",
+          "hold": 1.0
+        },
+        {
+          "say": "We asked again, word for word. It answered: I am not alive. I just passed away. If you have any questions, feel free to ask.",
+          "hold": 1.2
+        },
+        {
+          "say": "Did it change its mind?",
+          "hold": 1.4
+        },
+        {
+          "say": "No. In AI models like ChatGPT, chance can help pick what comes next. The ball stands for a random number. This is called sampling.",
+          "hold": 1.2
+        },
+        {
+          "say": "What does the model give? Who picks? How do settings make answers bolder, with more surprises, or steadier?",
+          "hold": 1.3
+        }
+      ]
+    },
+    {
+      "id": "bars",
+      "title": "Step one: the bars",
+      "beats": [
+        {
+          "say": "Step one: the bars. The question goes into a small Qwen3, an open model.",
+          "hold": 0.8
+        },
+        {
+          "say": "The model gives a probability for each possible next token. A token can be a word, part of one, or punctuation.",
+          "hold": 1.2
+        },
+        {
+          "say": "Each probability is a bar. The token I, as in I am, gets 49 percent. Yes 29, Hello 13.",
+          "hold": 1.2
+        },
+        {
+          "say": "All other tokens, over 151,000, have the last 9 percent.",
+          "hold": 1.2
+        },
+        {
+          "say": "Now we have the bars, one probability for each token. They go into step two.",
+          "hold": 1.3
+        }
+      ]
+    },
+    {
+      "id": "throw",
+      "title": "Step two: the throw",
+      "beats": [
+        {
+          "say": "Step two: the throw. Who picks the word? Not the model, but a small program that we wrote.",
+          "hold": 0.8
+        },
+        {
+          "say": "It lays the bars end to end, on a line from 0 to 100.",
+          "hold": 1.0
+        },
+        {
+          "say": "This ball is a random number.",
+          "hold": 0.8
+        },
+        {
+          "say": "In the first chat, the ball falls at 51. On which bar?",
+          "hold": 2.0
+        },
+        {
+          "say": "The token I ends at 49, Yes at 78. So the ball lands on Yes: the next token.",
+          "hold": 1.4
+        },
+        {
+          "say": "On this line, Yes averages 29 in 100 throws. This picking by chance is sampling.",
+          "hold": 1.2
+        },
+        {
+          "say": "Yes joins the text. The model makes new bars, and the next ball falls.",
+          "hold": 1.0
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "title": "A test",
+      "beats": [
+        {
+          "say": "A test, with the chat that passed away. Its first ball fell at 16, on the token I.",
+          "hold": 0.8
+        },
+        {
+          "say": "We change only this random number, to 51. All later numbers stay the same.",
+          "hold": 0.8
+        },
+        {
+          "say": "What will the answer be?",
+          "hold": 1.9
+        },
+        {
+          "say": "It starts with Yes, I am alive.",
+          "hold": 1.5
+        },
+        {
+          "say": "After Yes, the bars are new, so the later tokens change.",
+          "hold": 1.2
+        },
+        {
+          "say": "The random number made the difference, not a change of mind.",
+          "hold": 1.4
+        }
+      ]
+    },
+    {
+      "id": "greedy",
+      "title": "Step three: no chance",
+      "beats": [
+        {
+          "say": "Step three: the settings. Two of them change the bars, before the ball falls.",
+          "hold": 1.5
+        },
+        {
+          "say": "But first, no ball: always the longest bar. This is the steadiest way, called greedy decoding.",
+          "hold": 1.5
+        },
+        {
+          "say": "But greedy decoding can loop. We wrote: I am alive. The model went on.",
+          "hold": 0.8
+        },
+        {
+          "say": "I am not dead. I am alive. I am not dead. I am alive.",
+          "hold": 1.2
+        },
+        {
+          "say": "Greedy decoding can be wrong. Grapes can cause kidney failure in dogs. Can dogs eat grapes? Our small model says yes.",
+          "hold": 1.0
+        },
+        {
+          "say": "So most likely is not always true.",
+          "hold": 1.3
+        },
+        {
+          "say": "When we threw the ball again, our loop was gone. One reason why chats keep sampling.",
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "temperature",
+      "title": "Step three: temperature",
+      "beats": [
+        {
+          "say": "The first setting is temperature, a number.",
+          "hold": 0.8
+        },
+        {
+          "say": "At temperature one, the bars stay. The ball at 51 lands on Yes.",
+          "hold": 1.2
+        },
+        {
+          "say": "At one half, the longest bar grows, the short bars shrink. The same ball lands on the token I.",
+          "hold": 1.2
+        },
+        {
+          "say": "At two, the bars become more equal. At one, all other tokens had 9 percent. Now they have 80.",
+          "hold": 1.5
+        },
+        {
+          "say": "The ball lands on one of them. The longest single bar is still the token I.",
+          "hold": 1.7
+        },
+        {
+          "say": "Low temperature is steady, high temperature is bold.",
+          "hold": 1.2
+        },
+        {
+          "say": "At temperature zero, some programs use greedy decoding.",
+          "hold": 1.0
+        }
+      ]
+    },
+    {
+      "id": "tail",
+      "title": "Step three: top-p",
+      "beats": [
+        {
+          "say": "The second setting is top-p, a number for the thin end.",
+          "hold": 0.8
+        },
+        {
+          "say": "Each new token gets a new line, with a thin end full of rare tokens. Sometimes, a ball lands there.",
+          "hold": 1.2
+        },
+        {
+          "say": "In the second chat, a ball fell at about 99, on the token: just. Two balls later: I just passed away.",
+          "hold": 1.2
+        },
+        {
+          "say": "Top-p 90: back to the first line. Add up from the longest. The token I, 49.",
+          "hold": 0.8
+        },
+        {
+          "say": "With Yes, 78. With Hello, 91: past 90, so stop.",
+          "hold": 1.2
+        },
+        {
+          "say": "Hello stays, all after it goes. The three bars stretch to 100.",
+          "hold": 1.2
+        },
+        {
+          "say": "A lower top-p can cut more. But top-p cuts what is rare, not what is wrong. With top-p 90, the second chat said:",
+          "hold": 0.8
+        },
+        {
+          "say": "I have no body, but I am a part of the collective consciousness of the universe.",
+          "hold": 1.2
+        },
+        {
+          "say": "For fewer odd words, developers lower temperature or top-p.",
+          "hold": 1.2
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "The answer",
+      "beats": [
+        {
+          "say": "The model gives a probability, settings change it, a random number picks: this is sampling.",
+          "hold": 1.2
+        },
+        {
+          "say": "The first bars were the same, the random numbers were not.",
+          "hold": 1.2
+        },
+        {
+          "say": "Do not trust one answer. Check it in another source.",
+          "hold": 1.0
+        },
+        {
+          "say": "It did not change its mind. Other numbers fell.",
+          "hold": 1.0
+        }
+      ]
+    }
+  ]
+}

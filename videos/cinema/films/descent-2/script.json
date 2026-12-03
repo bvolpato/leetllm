@@ -1,0 +1,257 @@
+{
+  "timeline": {
+    "intro": 0,
+    "pause": 0.1,
+    "gap": 0.3,
+    "tail": 4
+  },
+  "pronounce": {},
+  "scenes": [
+    {
+      "id": "hook",
+      "title": "The riddle",
+      "beats": [
+        {
+          "say": "Old Faithful erupted for three and a third minutes. Our model predicts when it erupts again.",
+          "hold": 0.55
+        },
+        {
+          "say": "The model says: in 38 years.",
+          "hold": 0.65
+        },
+        {
+          "say": "Training changes the model step by step. One step later: 98 years ago.",
+          "hold": 0.65
+        },
+        {
+          "say": "We change one number and train again: in 78 minutes. The real time was 74.",
+          "hold": 0.65
+        },
+        {
+          "say": "This is gradient descent. Large language models use versions of it.",
+          "hold": 0.55
+        },
+        {
+          "say": "What does the model change when it learns? How does it know which way? How far does it go?",
+          "hold": 0.55
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "title": "Question one: what changes?",
+      "beats": [
+        {
+          "say": "Question one: what does the model change?",
+          "hold": 0.55
+        },
+        {
+          "say": "This block is the model. It has two numbers inside: its weights.",
+          "hold": 0.55
+        },
+        {
+          "say": "Its prediction: weight one times the minutes of the last eruption, plus weight two.",
+          "hold": 0.55
+        },
+        {
+          "say": "We train with two other eruptions. The first lasted 3.6 minutes.",
+          "hold": 0.55
+        },
+        {
+          "say": "Both weights are zero: 0 times 3.6, plus 0. The prediction is 0 minutes.",
+          "hold": 0.55
+        },
+        {
+          "say": "But the next one came after 79 minutes: too low by 79. The second one: too low by 54.",
+          "hold": 0.55
+        },
+        {
+          "say": "79 times 79. 54 times 54. So high and low count alike.",
+          "hold": 0.55
+        },
+        {
+          "say": "The average is about 4,600. This is the loss: how wrong the model is.",
+          "hold": 0.75
+        },
+        {
+          "say": "Height shows loss. We plot every pair of weights. So we get a canyon.",
+          "hold": 0.55
+        },
+        {
+          "say": "East is weight one, north is weight two. The height is the loss.",
+          "hold": 0.75
+        },
+        {
+          "say": "At the lowest point, about 13.9 and 29, both predictions are right. We see it. The model cannot.",
+          "hold": 0.75
+        },
+        {
+          "say": "So learning means: change the weights, make the loss smaller. We keep the start and its loss.",
+          "hold": 0.75
+        }
+      ]
+    },
+    {
+      "id": "slope",
+      "title": "Question two: which way?",
+      "beats": [
+        {
+          "say": "Question two: which way is down? The block starts here, at zero and zero, with the loss 4,600.",
+          "hold": 0.55
+        },
+        {
+          "say": "It is like a walk downhill in the dark. The model can only feel the ground.",
+          "hold": 0.55
+        },
+        {
+          "say": "Make weight one larger by 0.01. The loss falls by 3.8. At that pace, a whole unit would cut loss by about 380.",
+          "hold": 0.55
+        },
+        {
+          "say": "The exact slope here is minus 381.6.",
+          "hold": 0.65
+        },
+        {
+          "say": "These two planks are the slopes: of weight one, and of weight two, minus 133.",
+          "hold": 0.55
+        },
+        {
+          "say": "Both slopes are negative here. Increase either weight a little, and loss falls. Decrease it, and loss rises. The two slopes form the gradient. It points uphill. We step the other way.",
+          "hold": 0.15
+        }
+      ]
+    },
+    {
+      "id": "step",
+      "title": "Question three: how far?",
+      "beats": [
+        {
+          "say": "How much should each weight increase?",
+          "hold": 0.8
+        },
+        {
+          "say": "We choose the learning rate: 0.05 for all weights. Subtract each slope times the rate.",
+          "hold": 0.8
+        },
+        {
+          "say": "The slope is minus 381.6. Subtract that times 0.05. The step is positive.",
+          "hold": 0.8
+        },
+        {
+          "say": "Here, downhill means up in weight. So weight one gains 19.08 and weight two gains 6.65.",
+          "hold": 0.8
+        },
+        {
+          "say": "If a slope is plus 100, uphill, that weight goes down. 100 times 0.05: by 5.",
+          "hold": 0.8
+        },
+        {
+          "say": "Now the block slides from zero and zero to these new weights.",
+          "hold": 1.1
+        },
+        {
+          "say": "The loss was 4,600. Now it is 91: 98 percent is gone.",
+          "hold": 1
+        },
+        {
+          "say": "Then again: feel the slopes, take a step. This is gradient descent.",
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "rate",
+      "title": "The test",
+      "beats": [
+        {
+          "say": "Now a test. We change only the learning rate, from 0.05 to 0.2.",
+          "hold": 0.8
+        },
+        {
+          "say": "The first step is four times as long. Your guess: what happens?",
+          "hold": 1.4
+        },
+        {
+          "say": "The block jumps over the floor, up the other wall. For our three and a third minute eruption, the prediction: in 5 hours.",
+          "hold": 0.8
+        },
+        {
+          "say": "There, the wall is steeper. So each next step is longer, and ends higher.",
+          "hold": 0.8
+        },
+        {
+          "say": "Then the prediction is below zero: 8 hours ago. Then: in one day.",
+          "hold": 0.8
+        },
+        {
+          "say": "Jump 13: in 38 years. Jump 14: 98 years ago.",
+          "hold": 1
+        },
+        {
+          "say": "So the number was the learning rate. Too large: the model flies out. Too small: thousands of steps.",
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "floor",
+      "title": "A compromise",
+      "beats": [
+        {
+          "say": "With 0.05, 238 more steps bring both misses under one minute. The floor is almost flat: small slope, small step.",
+          "hold": 0.8
+        },
+        {
+          "say": "Across, the canyon is steep. One learning rate for both is a compromise.",
+          "hold": 0.9
+        }
+      ]
+    },
+    {
+      "id": "real",
+      "title": "Large models",
+      "beats": [
+        {
+          "say": "Even with no map, a large model can use local slopes.",
+          "hold": 0.9
+        },
+        {
+          "say": "We ask GPT-2 to finish: We gave it the name of. The text says Old Faithful. We train for one step at 0.05.",
+          "hold": 0.8
+        },
+        {
+          "say": "Loss jumps. It writes from, from, from. Too large for this text.",
+          "hold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "title": "One step",
+      "beats": [
+        {
+          "say": "The largest Llama 3.1 model has 405 billion slopes. Two millimeters for each: to the Moon and back.",
+          "hold": 0.9
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "The answer",
+      "beats": [
+        {
+          "say": "Gradient descent: feel the slopes, then subtract each slope times the learning rate.",
+          "hold": 0.8
+        },
+        {
+          "say": "Why 38 years? The learning rate was too large. At 14 steps, 78 minutes. At 600 steps, 75. The real wait was 74.",
+          "hold": 0.8
+        },
+        {
+          "say": "No map. Feel the slope, take a small step, and again.",
+          "hold": 0.8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screening room · LeetLLM Cinema</title>
+<style>
+:root{color-scheme:dark;--bg:#101716;--panel:#1c2927;--line:#344442;--fg:#f5f3ee;--quiet:#afc1bd;--accent:#ffe393;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 var(--font)}
+button,select,a{font:inherit;color:inherit}
+button,select{cursor:pointer}
+:focus-visible{outline:3px solid #84edef;outline-offset:3px}
+header,main{max-width:1520px;margin:auto;padding-inline:clamp(18px,4.5vw,68px)}
+header{height:80px;display:flex;align-items:center;gap:.7em}
+header strong{font-size:19px;letter-spacing:-.02em}
+header small{margin-left:auto;color:var(--quiet)}
+svg{color:var(--accent)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:3.5%;padding-bottom:56px}
+article,aside{min-width:0}
+video{width:100%;aspect-ratio:16/9;display:block;background:#030506;box-shadow:0 12px 40px #0004}
+video::cue{color:white;background:rgba(0,0,0,.86)}
+h1{font:500 clamp(30px,3.2vw,53px)/1.13 Charter,Georgia,serif;margin:26px 0 10px;letter-spacing:-.027em}
+#intro{font-size:clamp(17px,1.6vw,25px);margin:0;color:#c9d6d3}
+#controls{display:flex;align-items:center;gap:1.1em;flex-wrap:wrap;margin:1.6em 0}
+#controls a{text-underline-offset:5px;text-decoration-color:var(--line);font-size:15px}
+#cc,select{padding:9px 14px;border:1px solid var(--line);border-radius:7px;background:var(--panel);font-size:15px}
+#cc[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+h2,summary{font-weight:650;font-size:16px;margin:0 0 14px}
+aside button{border:0;background:transparent;width:100%;text-align:left;color:var(--fg);border-radius:6px}
+aside button:hover,aside button[aria-current=true]{background:var(--panel)}
+aside button[aria-current=true]{color:var(--accent)}
+#library button{padding:9px;display:flex;gap:14px;align-items:center;font-weight:560}
+#library img{width:102px;aspect-ratio:16/9;object-fit:cover;border-radius:3px}
+time{font-size:14px;color:var(--quiet);font-variant-numeric:tabular-nums}
+#library time{display:block;margin-top:4px}
+aside h2:nth-of-type(2){margin-top:24px;border-top:1px solid var(--line);padding-top:19px}
+#chapters button{padding:7px 10px;display:grid;grid-template-columns:54px 1fr;gap:4px;line-height:1.24;font-size:15px}
+#choice{display:none}
+summary{cursor:pointer;color:var(--quiet)}
+#photos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#photos a{text-decoration:none;display:flex;flex-direction:column;gap:4px}
+#photos img{width:100%;display:block}
+@media(max-width:899px){main{display:block}header{height:64px}#library,aside h2:nth-of-type(2){display:none}#choice{display:block;width:100%;margin-bottom:12px}#photos{grid-template-columns:repeat(2,1fr)}#controls{margin:1.1em 0}header small{font-size:12px}aside button{min-height:40px}}
+#library{max-height: min(52vh,540px);overflow:auto;position:relative;scrollbar-width:thin}
+#chapters button{grid-template-columns:44px 1fr}
+#notes{max-width:68ch;color:var(--fg);white-space:pre-line;overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);padding-top:12px}
+details:last-of-type{margin-bottom:18px}
+#transcript button{display:block;width:100%;color:inherit;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:.6em}
+#transcript button:hover{background:var(--panel)}
+#transcript time{display:inline-block;width:3.4em;color:var(--accent)}
+#transcript{max-height:17em;overflow:auto}
+#choices{display:flex;flex-wrap:wrap;gap:10px}
+#choices button,#back,#inspect{border:1px solid var(--line);background:var(--panel);padding:10px 14px;border-radius:6px}
+#choices button:hover,#back:hover{border-color:var(--quiet)}
+#choices button[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+#ask,#feedback{max-width:66ch}
+#back{margin-bottom:18px}
+#watch{color:var(--accent);font-weight:650}
+#library button[data-preview]{margin-bottom:8px;border:1px solid var(--line)}
+#facts section{margin:20px 0 0;max-width:68ch;padding:18px 20px;border-radius:10px;background:var(--panel)}
+#facts section p{margin:.6em 0;color:#c9d6d3}
+#facts input{display:block;width:100%;accent-color:var(--accent);margin:8px 0 12px}
+#tally{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+#bar{height:10px;background:#92dccf;border-radius:6px;overflow:hidden;margin-top:12px}
+#share{height:100%;background:var(--accent)}
+#win{color:var(--accent)}#hood{color:#92dccf}
+#rates{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-variant-numeric:tabular-nums}
+#rates span{border-top:1px solid var(--line);padding-top:10px}
+#rates strong{display:block;font-size:clamp(17px,2vw,23px)}
+#rapid{color:var(--accent)}#steady{color:#92dccf}
+#groups{width:100%;text-align:right;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:clamp(12px,2.6vw,16px)}
+#groups th,#groups td{padding:.6em .22em;border-bottom:1px solid var(--line)}
+#groups th:first-child{text-align:left}
+#groups tbody tr:last-child{color:var(--accent);font-weight:700}
+#facts input[type=checkbox]{display:inline-block;width:20px;height:20px;vertical-align:middle;margin:0 5px 0 0}
+
+#versions:not([hidden]){display:flex;gap:4px;margin:0 0 10px}
+#versions a{padding:7px 13px;text-decoration:none;border:1px solid var(--line);border-radius:7px;font-size:15px}
+#versions a[aria-current=true]{color:var(--accent);border-color:currentColor;background:var(--panel)}
+#versions a:hover{text-decoration:underline}
+</style>
+<header><svg width="30" height="34" viewBox="0 0 30 34" fill="none" aria-hidden="true">
+<path d="M15 1 29 9v16l-14 8L1 25V9Z" stroke="currentColor" stroke-width="2"/><path d="m12 11 9 6-9 6Z" fill="currentColor"/></svg>
+<strong>LeetLLM Cinema</strong><small id="quality"></small></header>
+<main>
+<article>
+<select aria-label="Film" id="choice"></select>
+<div id="versions" role="group" aria-label="Transformer film version" hidden>
+<a href="#transformer-lesson">Step-by-step</a><a href="#transformer">Detailed</a>
+</div>
+<video controls playsinline preload="metadata" aria-label="Film player"></video>
+<h1 id="name"></h1><p id="intro"></p>
+<div id="controls"><a id="watch" hidden></a><button id="cc" aria-pressed="false">English captions</button><a id="mp4">Open MP4</a><a id="subs" download>Download subtitles</a></div>
+<details id="practice"><summary>Try one question</summary>
+<p id="ask"></p><div id="choices"></div><p id="feedback" aria-live="polite"></p><button id="back">Replay this step</button></details>
+<details id="facts"><summary>About this experiment</summary><button type="button" id="inspect" hidden></button>
+<section id="layers" hidden>
+<h2>When does Williams come first?</h2>
+<p>The model reads “Everyone loves the comedian Robin.” All twelve layers run. Choose how many keep the link that lets Robin use information from “comedian.”</p>
+<label for="layerCount">Layers with the link open &nbsp; <strong id="openCount"></strong></label>
+<input type="range" min="0" max="12" value="2" id="layerCount">
+<div aria-live="polite"><p id="trials"></p>
+<div id="tally"><span id="win"></span><span id="hood"></span></div></div>
+<div id="bar" aria-hidden="true"><div id="share"></div></div>
+</section>
+<section id="eruption" hidden>
+<h2>When will Old Faithful erupt again?</h2>
+<p>Both runs learned from the same two eruptions. Move the slider to compare their predictions for the next wait. It lasted 74 minutes.</p>
+<label for="stepNum">Training step &nbsp; <strong id="stepCount"></strong></label>
+<input type="range" min="0" max="14" value="13" id="stepNum">
+<div id="rates" aria-live="polite">
+<span>Rate 0.05 <strong id="steady"></strong></span>
+<span>Rate 0.2 <strong id="rapid"></strong></span>
+</div>
+<p>Times are rounded. A prediction in the past means the model gave an impossible negative wait.</p>
+</section>
+<section id="birthday" hidden>
+<h2>How often did Gemma get the date right?</h2>
+<p>Each person has a Wikidata entry. We counted the pages it links to on Wikipedia and its sister sites. Two language editions count as two pages. Both runs asked for the same 100 birthdays.</p>
+<label><input type="checkbox" id="decline">Add “If you do not know, say ‘I do not know.’”</label>
+<table id="groups" aria-label="Birthdays by linked page count"><thead><tr>
+<th>Pages</th><th>People</th><th>Right</th><th>Wrong</th><th>Declined</th>
+</tr></thead><tbody id="counts" aria-live="polite"></tbody></table>
+</section>
+<p id="notes"></p></details>
+<details><summary>Transcript</summary><div id="transcript"></div></details>
+<details><summary>1080p stills</summary><div id="photos"></div></details>
+</article>
+<aside><h2>Chapters</h2><nav aria-label="Chapters" id="chapters"></nav><h2>Films</h2><nav aria-label="Films" id="library"></nav></aside>
+</main>
+<script id="data" type="application/json">FILM_DATA_HERE</script>
+<script>
+const get=id=>document.getElementById(id)
+const films=JSON.parse(get('data').textContent)
+const v=document.querySelector('video')
+const clock=ms=>Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0')
+const tag=(name,text='')=>Object.assign(document.createElement(name),{textContent:text})
+function showNotes(text){
+ const block=get('notes')
+ block.replaceChildren()
+ let start=0
+ for (const m of text.matchAll(/\[([^\]\n]+)\]\((https:\/\/(?:[^\s()]|\([^()\s]*\))+)\)|\*([^*\n]+)\*/g)){
+   block.append(text.slice(start,m.index))
+   if(m[1]){
+     const a=tag('a',m[1])
+     a.href=m[2]; a.rel='noopener noreferrer'; a.target='_blank'
+     block.append(a)
+   }else block.append(tag('em',m[3]))
+   start=m.index+m[0].length
+ }
+ block.append(text.slice(start))
+}
+let active
+const cc=v.addTextTrack('captions','English','en')
+cc.mode='hidden'
+const mode=()=>get('cc').setAttribute('aria-pressed',String(cc.mode==='showing'))
+v.textTracks.addEventListener('change',mode)
+get('cc').onclick=()=>{cc.mode=cc.mode==='showing'?'hidden':'showing';mode()}
+const lesson=films.find(f=>f.name==='transformer-lesson')
+const detailed=films.find(f=>f.name==='transformer')
+const paired=lesson&&detailed
+const topic=f=>paired&&f===detailed?lesson:f
+const topics=films.filter(f=>!paired||f!==lesson).map(topic)
+for(const film of topics){
+ const row=tag('button'),img=tag('img'),text=tag('span',film.title)
+ row.type='button';img.src=film.name+'.jpg';img.alt=''
+ if(film.name==='preview')row.dataset.preview=''
+ text.append(tag('time',clock(Math.round(film.duration/1000)*1000)+' · '+(film.quality==='Master'?'1080p':film.quality)))
+ row.append(img,text)
+ row.onclick=()=>{location.hash=film.name}
+ get('library').append(row)
+ get('choice').add(new Option(film.title,film.name))
+}
+get('choice').onchange=e=>{location.hash=e.target.value}
+function tally(){
+ const k=Number(get('layerCount').value)
+ const [w,h]=active.subsets[k]
+ get('openCount').textContent=k+' of 12'
+ get('trials').textContent=w+h===1?'Which token came first in the only possible combination?':'Across all '+(w+h)+' combinations, how often did each token come first?'
+ get('win').textContent='Williams · '+w
+ get('hood').textContent='Hood · '+h
+ get('share').style.width=(100*w/(w+h))+'%'
+}
+get('layerCount').oninput=tally
+function predict(){
+ const i=Number(get('stepNum').value)
+ const [small,large]=active.steps[i]
+ const when=n=>{
+  if(n===0)return '0 minutes'
+  const size=Math.abs(n)
+  const [unit,step]=size>=525600?['year',525600]:size>=1440?['day',1440]:size>=120?['hour',60]:['minute',1]
+  const x=Math.round(size/step)
+  const value=x+' '+unit+(x===1?'':'s')
+  return n<0?value+' ago':'In '+value
+ }
+ get('stepCount').textContent=i+' of 14'
+ get('steady').textContent=when(small)
+ get('rapid').textContent=when(large)
+}
+get('stepNum').oninput=predict
+function groups(){
+ const key=get('decline').checked?'after':'before'
+ get('counts').replaceChildren(...active.birthdays.map(group=>{
+   const tr=tag('tr'),th=tag('th',group.label)
+   th.scope='row'
+   tr.append(th,...[group.total,...group[key]].map(n=>tag('td',n)))
+   return tr
+ }))
+}
+get('decline').onchange=groups
+function highlight(){
+ const i=active.chapters.findLastIndex(ch=>ch.start<=1000*v.currentTime+.5)
+ Array.from(get('chapters').children).forEach((b,k)=>b.setAttribute('aria-current',String(k===i)))
+ if(active.name==='preview' && i>=0){
+   get('watch').textContent='Watch '+active.chapters[i].title+' in full'
+   get('watch').href='#'+active.chapters[i].id
+ }
+}
+get('watch').onclick=e=>{
+ e.preventDefault()
+ location.hash=e.currentTarget.hash
+ openFilm()
+ v.scrollIntoView({block:'center'})
+ v.play().catch(()=>{})
+}
+function openFilm(){
+ const film=films.find(f=>f.name===location.hash.slice(1))||lesson||detailed||films[0]
+ if(active===film)return
+ active=film
+ get('choice').value=topic(film).name
+ get('versions').hidden=!paired||topic(film)!==lesson
+ for(const link of get('versions').children)
+   link.setAttribute('aria-current',String(link.hash==='#'+film.name))
+ get('facts').querySelector('summary').textContent=film===lesson?'Math and notes':'About this experiment'
+ get('watch').hidden=film.name!=='preview'
+ get('photos').parentElement.hidden=!film.stills.length
+ document.title=film.title+' · LeetLLM Cinema'
+ Array.from(get('library').children).forEach((b,k)=>b.setAttribute('aria-current',String(topics[k]===topic(film))))
+ v.pause()
+ const keep=cc.mode==='showing'
+ cc.mode='hidden'
+ for(const cue of Array.from(cc.cues||[]))cc.removeCue(cue)
+ v.poster=film.name+'.jpg'
+ v.src=film.name+'.mp4'
+ get('mp4').href=film.name+'.mp4'
+ get('subs').href=film.name+'.vtt'
+ get('name').textContent=film.title
+ get('quality').textContent=film.quality+' · '+film.height+'p · '+film.fps+' fps'
+ get('facts').hidden=!(film.notes||film.detail)
+ get('facts').open=false
+ get('layers').hidden=!film.subsets
+ if(film.subsets)tally()
+ get('eruption').hidden=!film.steps
+ if(film.steps)predict()
+ get('birthday').hidden=!film.birthdays
+ if(film.birthdays){get('decline').checked=false;groups()}
+ const inspect=get('inspect')
+ inspect.hidden=!film.detail
+ if(film.detail){
+   inspect.textContent='Pause at '+clock(film.detail[0]*1000)
+   inspect.onclick=()=>{v.pause();v.currentTime=film.detail[0];v.scrollIntoView({block:'center'})}
+ }
+ showNotes([film.detail?.[1],film.notes].filter(Boolean).join('\n\n'))
+ const task=film.practice
+ get('practice').hidden=!task
+ get('practice').open=false
+ if(task){
+   get('ask').textContent=task.question
+   get('feedback').textContent=''
+   get('choices').replaceChildren(...task.answers.map((answer,i)=>{
+     const b=tag('button',answer)
+     b.setAttribute('aria-pressed','false')
+     b.onclick=()=>{
+       Array.from(get('choices').children).forEach(a=>a.setAttribute('aria-pressed',String(a===b)))
+       get('feedback').textContent=(i===task.correct?'Correct. ':'Look again. ')+task.explanation
+     }
+     return b
+   }))
+   get('back').onclick=()=>{v.currentTime=task.chapter/1000;v.play().catch(()=>{});v.scrollIntoView({block:'center'})}
+ }
+ const library=get('library'),current=library.querySelector('[aria-current=true]')
+ if(current.offsetTop<library.scrollTop || current.offsetTop+current.offsetHeight>library.scrollTop+library.clientHeight)library.scrollTop=current.offsetTop-library.clientHeight/2
+ get('transcript').replaceChildren(...film.rows.map(row=>{
+   const b=tag('button')
+   b.append(tag('time',clock(row.start)),document.createTextNode(row.text))
+   b.onclick=()=>{v.currentTime=row.start/1000;v.play().catch(()=>{});v.scrollIntoView({block:'center'})}
+   return b
+ }))
+ get('intro').textContent=film.question
+ for (const row of film.rows)cc.addCue(new VTTCue(row.start/1000,row.end/1000,row.text))
+ cc.mode=keep?'showing':'hidden';mode()
+ get('chapters').replaceChildren(...film.chapters.map(ch=>{
+   const btn=tag('button')
+   btn.append(tag('time',clock(ch.start)),tag('span',ch.title))
+   btn.onclick=()=>{v.currentTime=ch.start/1000;v.play().catch(()=>{});if(innerWidth<900)v.scrollIntoView({block:'center'})}
+   return btn
+ }))
+ get('photos').replaceChildren(...film.stills.map(file=>{
+  const link=tag('a'),photo=tag('img')
+  link.href=(film.gallery||'stills/'+film.name)+'/'+file; link.target='_blank'; link.rel='noopener'
+  photo.alt='Full-size film frame';photo.loading='lazy';photo.src=link.href
+  link.append(photo,tag('time',clock(1000*parseFloat(file.slice(6)))))
+  return link
+ }))
+ highlight()
+}
+v.ontimeupdate=highlight
+window.addEventListener('hashchange',openFilm)
+openFilm()
+if(active===lesson){
+ const id=new URLSearchParams(location.search).get('chapter')
+ const chapter=lesson.chapters.find(c=>c.id===id)
+ if(chapter)v.currentTime=chapter.start/1000
+}
+</script>
+</html>

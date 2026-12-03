@@ -1,12 +1,12 @@
 // The things that come back: a token, its key, its value, the query, the model, a wait. Each has one shape in the whole film:
 // a key is a tag with a hole, a value is a drawer with square corners, a query is light, the model is graphite.
-import { porcelain, type TableKit, type TableLook, type TableThing } from 'vizmatic/tabletop'
+import { signal, type TableKit, type TableTheme, type TableThing } from 'vizmatic/tabletop'
 import type { Tok } from './data'
 
 export type Things = TableThing[]
 export type Kit = TableKit
 /** Glass is blue-green. It is in the place of the cobalt of the series, because this film has no token IDs. */
-export const look: TableLook = { ...porcelain, paint: { ...porcelain.paint, color: '#1f8a9c' }, ink: { pale: { ...porcelain.ink.pale, number: '#0c6575' }, dark: { ...porcelain.ink.dark, number: '#8fdcea' }, body: { ...porcelain.ink.body, number: '#0c6575' } } }
+export const theme: TableTheme = { ...signal, paint: { ...signal.paint, color: '#1f8a9c' }, ink: { pale: { ...signal.ink.pale, number: '#0c6575' }, dark: { ...signal.ink.dark, number: '#8fdcea' }, body: { ...signal.ink.body, word: '#d01c2e', share: '#9a5600', number: '#0c6575' } } }
 export const C = { glass: '#a9d9e2', kept: '#4fb0c2', new: '#ffd24a', empty: '#dde3e4', light: '#ffe08a', rim: '#c07a00', time: '#4a5b78', timeOld: '#4b5c79', spark: '#ffb52e', amber: '#e9a23b', dark: '#2a2e36', page: '#fbf8f0' } as const
 export const clamp = (v: number, a = 0, b = 1): number => Math.max(a, Math.min(b, v))
 

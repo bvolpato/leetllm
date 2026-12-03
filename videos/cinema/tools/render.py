@@ -104,6 +104,24 @@ def key(folder):
     return h.hexdigest()[:12]
 
 
+def shared_files(slug, stage):
+    """Copy sibling inputs and include their contents in the render cache key."""
+    if slug == 'transformer-3':
+        dest = stage / 'films/transformer-2'
+        source = STUDIO / 'films/transformer-2'
+        subprocess.run(['rsync', '-a', '--delete', '--exclude', 'node_modules', '--exclude', 'dist',
+                        '--exclude', 'stills*', '--exclude', 'audio', '--exclude', '*.wav',
+                        f'{source}/', f'{dest}/'], check=True)
+        return key(dest)
+    if slug == 'moe-2':
+        for rel in ('moe/data/presses.json', 'moe/assets/fonts/Gloock-Regular.ttf'):
+            dest = stage / 'films' / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(STUDIO / 'films' / rel, dest)
+        return key(stage / 'films/moe')
+    return ''
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('slug')
@@ -126,7 +144,7 @@ def main():
     name = f"{a.slug}-{'draft' if a.draft else 'final'}"
     stage = FARM / 'stage' / name
     stage.mkdir(parents=True, exist_ok=True)
-    subprocess.run(['rsync', '-a', '--delete', '--exclude', 'node_modules', '--exclude', 'films', '--exclude', 'tools', f'{STUDIO}/', f'{stage}/'], check=True)
+    subprocess.run(['rsync', '-a', '--delete', '--exclude', 'node_modules', '--exclude', 'films', '--exclude', 'screening', '--exclude', 'tools', f'{STUDIO}/', f'{stage}/'], check=True)
     (stage / 'films').mkdir(exist_ok=True)
     subprocess.run(['rsync', '-a', '--delete', '--exclude', 'dist', '--exclude', 'stills', '--exclude', 'node_modules', f'{film}/', f'{stage}/films/{a.slug}/'], check=True)
     (stage / 'node_modules').mkdir(exist_ok=True)
@@ -134,7 +152,8 @@ def main():
     if link.is_symlink(): link.unlink()
     link.symlink_to(library)
     work = stage / 'films' / a.slug
-    ident = f'{key(work)}-{key(stage / "kit")}-{library.name}-{fps}-{width}-{quality}-{a.part:g}'
+    shared = shared_files(a.slug, stage)
+    ident = f'{key(work)}{shared}-{key(stage / "kit")}-{library.name}-{fps}-{width}-{quality}-{a.part:g}'
     parts = FARM / 'parts' / name
     if (parts / 'ident').exists() and (parts / 'ident').read_text() != ident:
         shutil.rmtree(parts)

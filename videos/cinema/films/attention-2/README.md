@@ -53,7 +53,13 @@ Each program runs the translator (Helsinki-NLP/opus-mt-tc-big-en-fr) through `da
 
 ## The build
 
-`V` is `node ../../node_modules/vizmatic/dist/cli.js`.
+First follow the [Vizmatic setup instructions](../../README.md#attention-and-kv-cache) for this film.
+
+The film type-checked and rendered in the solid view with the public build. Its draft stills matched the original build pixel for pixel at 3, 77, 150, 208, 307 and 341 seconds at 768 × 432 pixels, and at 24, 90 and 200 seconds at 640 × 360 pixels. These comparisons do not cover the full movie, master quality or sound.
+
+With `--look midnight --motion`, the flat check reported 0 errors and 128 warnings on the original build and 261 errors and 121 warnings on the public build. With `VIZMATIC_TABLETOP` unset, the same check reported 72 errors and 14 warnings on the original build and 309 errors and 14 warnings on the public build. All errors came from the tabletop checks. The film uses its own camera for the solid view. The public tabletop checker uses a different camera projection and a stricter threshold for covered labels. The check cannot verify the text drawn inside the film's custom shaders.
+
+`V` is `node node_modules/vizmatic/dist/cli.js`.
 
 1. Run `VIZMATIC_TABLETOP=flat V narrated marks .`, then `score .`, then `mix .`
 2. Run `VIZMATIC_TABLETOP=flat V check film.ts --look midnight --motion --json`.
@@ -65,7 +71,7 @@ If `data/labels.py` or the voice changes, write `lib/labels.json` again. The fil
 
 - **Numbers:** `lib/data.ts` compares the numbers of the labels with the data, and the film stops when one differs. `lib/areas.ts` does the same for the areas of two scores.
 - **Cues:** `lib/times.ts` stops the film for a word that the voice does not say, and for a label with another time than the writer has.
-- **Flat check, last run:** 0 errors and 128 warnings. 18 are things that leave the frame, 57 and 50 are texts that cross or overlap (mostly fades and travel, not all read one by one), and 3 are screens with 14 or 15 words.
+- **Original flat check:** 0 errors and 128 warnings. 18 are things that leave the frame, 57 and 50 are texts that cross or overlap (mostly fades and travel, not all read one by one), and 3 are screens with 14 or 15 words.
 - **Solid view, by measure:** the wood of a named word 0.58, of the others 0.25 to 0.26. Red letters 4.6 and 4.9 to 1, brown letters 5.2 to 1. The three labels of the riddle 7.4 to 9.4 to 1 (frames at 33.2 s and 14.8 s).
 - **Solid view, by eye:** one frame for each label of draft 5, sheets with a frame each 1.2 s, and stills. The flat check does not see the solid view.
 - **Sound:** -14.3 LUFS and -1.6 dBFS true peak. The music is 8.5 to 11.4 LU under the voice in each scene. Music and effects are silent for 0.6 s before the first slam, the 99 percent and the gold pane. Only before the 99 percent is the voice silent, too.
@@ -112,7 +118,7 @@ A point that is not shown must be behind the camera. With such points far before
 
 ## In this repository
 
-- **It does not run on Vizmatic main yet.** It was made with a build from before the tabletop layer was merged, and the names in that layer changed (`library.txt`). With that build, three stills of the files in git were the same as stills of the film, pixel by pixel.
+- The original film used an uncommitted Vizmatic build. The public rebuild uses the commit in `library.txt`.
 - Not in git: the takes of the voice (`audio/`), the music, the effects, the mix (`narration.wav`), stills and movies. [The README of the studio](../../README.md) says how to make them.
 - `plates/*.webp` are the six plates without loss. `../../tools/unpack.py attention-2` makes the PNG files that the film reads. `look/plates.ts` draws the plates again: a frame each second, from 0.5 s to 5.5 s, far and near in the blue hour, the morning and the evening.
 - `poster.jpg` is the frame at 0:12.

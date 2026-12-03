@@ -1,0 +1,146 @@
+{
+  "timeline": {
+    "intro": 0,
+    "pause": 0.1,
+    "gap": 0.3,
+    "tail": 5
+  },
+  "scenes": [
+    {
+      "id": "start",
+      "title": "Six sums",
+      "beats": [
+        {
+          "say": "Two plus two equals one. That's the top guess of an AI model called G P T two. How can backpropagation help fix it?",
+          "hold": 1.7
+        },
+        {
+          "say": "The model predicts what comes next. On six different sums, the most likely next word was always one.",
+          "hold": 1.7
+        },
+        {
+          "say": "The model has over a hundred million adjustable numbers called weights. Think of each weight as a slider.",
+          "hold": 1.7
+        },
+        {
+          "say": "What changes? How do we work backward? Does the fix help?",
+          "hold": 1.7
+        }
+      ]
+    },
+    {
+      "id": "paths",
+      "title": "Local slopes",
+      "beats": [
+        {
+          "say": "For two plus two, we want four. We measure the error with a number called loss. The more likely four becomes, the lower the loss.",
+          "hold": 1.7
+        },
+        {
+          "say": "Let's build a small example with made up numbers. One weight affects the loss along two paths.",
+          "hold": 1.7
+        },
+        {
+          "say": "Watch the top path. Move the weight up one tiny tick. The middle slider shows a calculated value. It goes up two ticks.",
+          "hold": 1.7
+        },
+        {
+          "say": "That's a local slope of plus two. A slope tells us how much the output changes per unit of input, right here.",
+          "hold": 1.7
+        },
+        {
+          "say": "Watch the gears. One tick up in the middle takes three ticks off the loss. The slope is minus three.",
+          "hold": 1.7
+        },
+        {
+          "say": "So what do two ticks up in the middle do to the loss?",
+          "hold": 4
+        },
+        {
+          "say": "Down three, twice. Down six. We multiply along the path because each of the two ticks has the same effect.",
+          "hold": 1.7
+        },
+        {
+          "say": "But the same weight also acts directly on the loss. For one tick up, this path adds two ticks.",
+          "hold": 1.7
+        },
+        {
+          "say": "Both changes happen together. Start six ticks down and add two back. The loss ends up four ticks lower.",
+          "hold": 1.7
+        }
+      ]
+    },
+    {
+      "id": "reverse",
+      "title": "Backpropagation",
+      "beats": [
+        {
+          "say": "Reset the sliders. Can we find the same answer without moving the weight?",
+          "hold": 1.7
+        },
+        {
+          "say": "The model already ran forward to make its guess. The values it saved and the rules for each calculation give us the local slopes.",
+          "hold": 1.7
+        },
+        {
+          "say": "Keep the sliders still. The displays now show slopes. Start at the loss. Its slope relative to itself is plus one.",
+          "hold": 1.7
+        },
+        {
+          "say": "Pass that one back through minus three. The slope of the loss for the middle slider is minus three.",
+          "hold": 1.7
+        },
+        {
+          "say": "Pass minus three back through plus two. That's minus six arriving at the weight.",
+          "hold": 1.7
+        },
+        {
+          "say": "On the direct path, one times plus two sends plus two to the same weight. Add the arrivals. Minus four.",
+          "hold": 1.7
+        },
+        {
+          "say": "These slopes of the loss for the weights form the gradient. If ten weights affect the middle slider, reuse its minus three for all ten. Backpropagation finds the whole gradient in one sweep.",
+          "hold": 1.7
+        },
+        {
+          "say": "Which way should we move this weight to lower the loss?",
+          "hold": 4
+        },
+        {
+          "say": "Up a little. The slope is negative. Backpropagation calculated the slope. A separate update moves the weight.",
+          "hold": 1.7
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "title": "One update",
+      "beats": [
+        {
+          "say": "Does the fix help on other sums? Back in the real model, we calculated the gradient for two plus two alone.",
+          "hold": 1.7
+        },
+        {
+          "say": "The steepest slope belonged to a weight used to score the word four. Its slope was about minus two hundred and twenty.",
+          "hold": 1.7
+        },
+        {
+          "say": "We increased just that weight by sixteen thousandths. Two plus two now gets four.",
+          "hold": 1.7
+        },
+        {
+          "say": "What does the model guess for six plus six?",
+          "hold": 4
+        },
+        {
+          "say": "Four. We tried different increases and picked the first that made four win on all six sums.",
+          "hold": 1.7
+        },
+        {
+          "say": "Multiply along each path. Add where paths meet. One backward sweep tells us how to lower this loss. But only one answer is right. Always check other examples.",
+          "hold": 1.7
+        }
+      ]
+    }
+  ]
+}

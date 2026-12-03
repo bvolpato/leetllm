@@ -1,0 +1,110 @@
+{
+ "the same scores in five calls": true,
+ "bars": {
+  "I": 48.54983692183883,
+  "Yes": 29.328357655787556,
+  "Hello": 13.221646358725442,
+  "others": 8.900159063648161
+ },
+ "1 program A, seeds 1 to 400": [
+  169,
+  123,
+  61
+ ],
+ "1 the numbers alone, seeds 1 to 400": [
+  169,
+  123,
+  61,
+  47
+ ],
+ "1 each of the 400 first tokens is the one under its number": true,
+ "2 seeds 1 to 400": {
+  "counts": [
+   169,
+   123,
+   61,
+   47
+  ],
+  "expected": [
+   194.2,
+   117.3,
+   52.9,
+   35.6
+  ],
+  "z of I": -2.52,
+  "p of all four (chi square)": 0.0377,
+  "p that the numbers are even (KS)": 0.0239
+ },
+ "2 seeds 401 to 800": {
+  "counts": [
+   202,
+   124,
+   39,
+   35
+  ],
+  "expected": [
+   194.2,
+   117.3,
+   52.9,
+   35.6
+  ],
+  "z of I": 0.78,
+  "p of all four (chi square)": 0.226,
+  "p that the numbers are even (KS)": 0.611
+ },
+ "2 seeds 1 to 4,000": {
+  "counts": [
+   1929,
+   1195,
+   522,
+   354
+  ],
+  "expected": [
+   1942.0,
+   1173.1,
+   528.9,
+   356.0
+  ],
+  "z of I": -0.41,
+  "p of all four (chi square)": 0.8976,
+  "p that the numbers are even (KS)": 0.9131
+ },
+ "2 100 blocks of 400 seeds: count of I": {
+  "mean": 197.12,
+  "sd": 10.249690805881006,
+  "sd of a fair draw": 9.995793169222218,
+  "blocks as far off as 169 (169 or less, 219 or more)": 2
+ },
+ "2 one long stream, 4,000 numbers (default_rng(1))": {
+  "counts": [
+   1966,
+   1152,
+   512,
+   370
+  ],
+  "expected": [
+   1942.0,
+   1173.1,
+   528.9,
+   356.0
+  ],
+  "z of I": 0.76,
+  "p of all four (chi square)": 0.6225,
+  "p that the numbers are even (KS)": 0.9553
+ },
+ "3 torch.multinomial, 4,000 draws": {
+  "counts": [
+   1967,
+   1202,
+   501,
+   330
+  ],
+  "expected": [
+   1942.0,
+   1173.1,
+   528.9,
+   356.0
+  ],
+  "p (chi square)": 0.2214
+ }
+}

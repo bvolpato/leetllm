@@ -23,7 +23,7 @@ One state (`lib/`) drives two views at the timing of the voice. All times are cu
 | `place/common.ts`, `place/grass.ts`, `place/light.ts` | Chalk, grass, the closed form of the shaft, and the light of the day |
 | `data/rows.py`, `data/rings.py`, `data/digits.py` | The programs of the director: rows of the other texts, 128 searches, the real numbers of the 2,743 rings, and the digits on the glass (keys with two decimals, values with three) |
 
-The library is a build of Vizmatic from before its tabletop layer was merged (`library.txt`). The tabletop layer gives the state, the layout and the flat view. The solid view is the film's own, because this build of the layer has no open places. That is why the film has more than 1,500 lines.
+Vizmatic supplies the tabletop state, layout and flat view. The film draws the solid view with its own shaders.
 
 What the pictures say:
 
@@ -52,11 +52,17 @@ What the pictures say:
 
 The cliff has the hours of the day: a cool morning in question one, noon in question two, late gold in question three, and the blue hour in the cost (`HOURS` in `place/light.ts`). The dark is a cloud that takes the sun and leaves one beam, so that what gives light is the brightest thing (`DIM` in `place/light.ts`).
 
-How to build it (`V` is `node ../../node_modules/vizmatic/dist/cli.js`): `V narrated marks .`, `V narrated score .`, `V narrated mix .`, then the render tool. The flat check is `VIZMATIC_TABLETOP=flat V check film.ts --motion --text-size 44`.
+First follow the [Vizmatic setup instructions](../../README.md#attention-and-kv-cache) for this film.
+
+The film type-checked and rendered in the solid view with the public build. Its draft stills matched the original build pixel for pixel at 3, 77, 150, 208, 307 and 341 seconds at 768 × 432 pixels, and at 24, 66, 74, 90 and 200 seconds at 640 × 360 pixels. These comparisons do not cover the full movie, master quality or sound.
+
+With `--look midnight --motion --text-size 44`, the flat check reported 0 errors and 86 warnings on the original build and 57 errors and 40 warnings on the public build. With `VIZMATIC_TABLETOP` unset, the same check reported 2 errors and 13 warnings on the original build and 75 errors and 13 warnings on the public build. All errors came from the tabletop checks. The film uses its own camera for the solid view. The public tabletop checker uses a different camera projection and a stricter threshold for covered labels. The check cannot verify the text drawn inside the film's custom shaders.
+
+How to build it (`V` is `node node_modules/vizmatic/dist/cli.js`): `V narrated marks .`, `V narrated score .`, `V narrated mix .`, then the render tool. The flat check is `VIZMATIC_TABLETOP=flat V check film.ts --motion --text-size 44`.
 
 ## In this repository
 
-- **It does not run on Vizmatic main yet.** It was made with a build from before the tabletop layer was merged, and the names in that layer changed (`library.txt`). With that build, three stills of the files in git were the same as stills of the film, pixel by pixel.
+- The original film used an uncommitted Vizmatic build. The public rebuild uses the commit in `library.txt`.
 - Not in git: the takes of the voice (`audio/`), the music, the effects, the mix (`narration.wav`), stills and movies. [The README of the studio](../../README.md) says how to make them.
 - `poster.jpg` is the frame at 0:38.
 - Text: *Alice's Adventures in Wonderland*, chapter 1, by Lewis Carroll, is in the public domain (Project Gutenberg 11, `data/alice-chapter-1.txt`).

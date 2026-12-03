@@ -10,13 +10,13 @@ import { ARCHES } from './lib/p1'
 import { HEAD } from './lib/p5'
 import { solid, strip } from './lib/show'
 import { marks } from './lib/sound'
-import { LOOK, PLACE } from './lib/theater'
+import { LOOK, PLACE, THEME } from './lib/theater'
 import { cue, SCENES } from './lib/times'
 import timing from './timing.json'
 
 const now = (t: number): readonly number[] => (t >= cue('compare 0 compare') && t < cue('share 0') ? [0] : t >= cue('share 0') && t < cue('mix 0') ? [1] : t >= cue('mix 0') && t < cue('swap 0') ? [2] : t >= HEAD && t < cue('recap 0') ? [0, 1, 2] : [])
 const FLAT = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env['VIZMATIC_TABLETOP'] === 'flat', pictures = PICTURES, PARTS = ['compare', 'share', 'mix'], ON = cue('hook 6 Three', 1.6), OFF = cue('scale 2 end', -0.4)
-const table: TabletopOptions = { look: LOOK, place: PLACE, light: [[0, 'night'], [cue('same 0'), 'morning']], pictures, spotlight: SPOTS, ...(FLAT ? { strip: { parts: PARTS, now, on: ON, off: OFF } } : {}), sway: 0, view: 'flat' }
+const table: TabletopOptions = { look: LOOK, theme: THEME, place: PLACE, light: [[0, 'night'], [cue('same 0'), 'morning']], pictures, spotlight: SPOTS, ...(FLAT ? { strip: { parts: PARTS, now, on: ON, off: OFF } } : {}), sway: 0, view: 'flat' }
 
 const scene = (id: string): SceneFunction => (s, c) => {
     const i = SCENES.indexOf(id as (typeof SCENES)[number])

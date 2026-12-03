@@ -1,5 +1,5 @@
 // The theater: what it is made of, its light, where the things are on the stage, and the things that come back in many pictures.
-import { daylight, porcelain, type TableKit, type TableLight, type TableLook, type TablePlace, type TableThing } from 'vizmatic/tabletop'
+import { daylight, porcelain, type TableKit, type TableLight, signal, type TableMaterials, type TableTheme, type TablePlace, type TableThing } from 'vizmatic/tabletop'
 import { KEYS, TOKENS } from './data'
 import { ROWS24 } from './rows'
 import { grid, HAND_AT, inkAt, paint, put, RIBS, VEC } from './paint'
@@ -12,9 +12,10 @@ type Of<K extends TableThing['kind']> = Extract<TableThing, { kind: K }>
 export const C = { linen: '#efe8d8', night: '#262d3b', shadow: '#242832', graphite: '#262b33', wood: '#e9d3a6', steel: '#71839b', amber: '#f0a020', white: '#f6f9ff', beam: '#fff0c8' } as const
 
 /** Limewood, graphite, brass, linen. */
-export const LOOK: TableLook = { ...porcelain, name: 'shadow theater', body: { ...porcelain.body, color: C.wood, grain: 'wood', rough: 0.6, gloss: 0.15 }, paint: { color: '#cda246', grain: 'brass', rough: 0.3, gloss: 1, ink: '#1d1609' }, model: { ...porcelain.model, color: C.graphite, line: '#a98a4a' }, share: { ...porcelain.share, color: C.amber }, vector: VEC, lit: '#ffd56a' }
+export const LOOK: TableMaterials = { ...porcelain, name: 'shadow theater', body: { ...porcelain.body, color: C.wood, grain: 'wood', rough: 0.6, gloss: 0.15 }, model: { ...porcelain.model, color: C.graphite, line: '#a98a4a' } }
+export const THEME: TableTheme = { ...signal, ink: { ...signal.ink, body: { ...signal.ink.body, word: '#d01c2e', share: '#9a5600' }, pale: { ...signal.ink.pale, share: '#9a5600' } }, paint: { color: '#cda246', grain: 'brass', rough: 0.3, gloss: 1, ink: '#1d1609' }, share: { color: C.amber }, vector: VEC, lit: '#ffd56a' }
 const L = daylight.lights as Record<string, TableLight>
-export const PLACE: TablePlace = { ...daylight, name: 'snow theater', ground: { color: '#a9b8c9', grain: 'plaster', rough: 1, gloss: 0 }, lights: { night: L['night']!, morning: L['morning']!, noon: L['noon']!, afternoon: L['afternoon']! }, leaves: false }
+export const PLACE: TablePlace = { ...daylight, name: 'snow theater', ground: { color: '#a9b8c9', grain: 'plaster', rough: 1, gloss: 0 }, lights: { night: L['night']!, morning: L['morning']!, noon: L['noon']!, afternoon: L['afternoon']! } }
 
 // ── The stage, straight on ──────────────────────────────────────────────────
 /** Seven columns. The column of elephant is wider, because its word is. */
