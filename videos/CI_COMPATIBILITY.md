@@ -1,6 +1,6 @@
 # CI and runtime compatibility
 
-The video package and lockfile use the published `vizmatic@0.8.3`. For local review movies, `vizmatic-review.commit` selects the exact merged source revision of `bvolpato/vizmatic`. This development build includes changes after the npm release without changing the production dependency pin. CI also checks upstream `main` for compatibility with the next library changes.
+The video package and lockfile use the published `vizmatic@0.10.0`. For local review movies, `vizmatic-review.commit` selects a separate source revision of `bvolpato/vizmatic`. CI checks both that revision and upstream `main` without changing the production dependency pin.
 
 ## CI jobs
 
@@ -8,9 +8,9 @@ The video package and lockfile use the published `vizmatic@0.8.3`. For local rev
 | ----------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Video checks (published Vizmatic)                     | The registry package installed by `npm ci --ignore-scripts`              | The top-level Node test suite, including the cold registry snapshot, provenance, release authority, and legacy compatibility tests. It also retains the existing package, editorial, export, lesson, stage, and text audit commands. |
 | Stage compatibility (Vizmatic main, development only) | A fresh checkout of upstream `main`, built with its frozen pnpm lockfile | The narrated adapter suite in `test/upstream/`, every rebuilt folder lesson, the registered legacy stage films, the runtime capability regression, and runtime hashing tests.                                                        |
-| Film compatibility (pinned Vizmatic review build) | The commit in `vizmatic-review.commit`, built with its frozen pnpm lockfile | The same stage suite plus the Flash Attention, Diffusion, Voice Agents, and Fairness Audits canvas films. |
+| Film compatibility (pinned Vizmatic review build) | The commit in `vizmatic-review.commit`, built with its frozen pnpm lockfile | The same stage suite plus the Flash Attention, Diffusion, Voice Agents, and Benchmark Audits canvas films. |
 
-Every job validates the npm lockfile release ages and audits the video dependencies. Both source builds use upstream's pnpm release-age policy and frozen lockfile. They disable install scripts, run the package build explicitly, and audit the upstream dependency graph.
+Every job validates the npm lockfile release ages and audits the video dependencies. Both source builds omit `github-actionlint`, which Vizmatic uses only to lint its own workflows. They install the remaining dependencies at their locked versions with install scripts disabled and the upstream release-age policy in effect. They audit those dependencies before building, then restore the upstream package metadata before recording its hashes.
 
 Each source job links its built checkout into an isolated video installation. The job summary and its `vizmatic-review-runtime` or `vizmatic-main-runtime` artifact record the upstream commit and the hashes of the renderer and dependency lock. Use these values when comparing a local render with CI.
 
@@ -74,7 +74,7 @@ On macOS, run the portable published-runtime contracts below. Some existing full
 admit_review 1073741824 node --test --test-concurrency=1 test/vizmatic-compatibility.test.mjs test/lesson-production.test.mjs test/cohort-definition.test.mjs test/render-engine.test.mjs test/check-npm-release-age.test.mjs
 ```
 
-Build and check the pinned review runtime with the same commands as CI.
+Use Mike Farah's `yq` v4 to omit the workflow linter from the isolated checkout. Build and check the pinned review runtime with the same dependency selection as CI.
 
 ```bash
 admit_review 1073741824 bash -s -- "$ci_root" "$review_ref" <<'SH'
@@ -84,10 +84,14 @@ review_ref=$2
 cd "$ci_root/vizmatic"
 test "$(git rev-parse HEAD)" = "$review_ref"
 test -z "$(git status --porcelain)"
+yq -i -o=json 'del(.devDependencies["github-actionlint"])' package.json
+yq -i 'del(.importers["."].devDependencies["github-actionlint"])' pnpm-lock.yaml
+git add package.json pnpm-lock.yaml
 corepack pnpm install --frozen-lockfile --ignore-scripts
-corepack pnpm build
 corepack pnpm audit --audit-level=low
+corepack pnpm build
 git diff --exit-code
+git restore --staged --worktree package.json pnpm-lock.yaml
 
 cd "$ci_root/leetllm.com/videos"
 mv node_modules/vizmatic node_modules/.vizmatic-published

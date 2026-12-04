@@ -197,10 +197,18 @@ jobs:
       - name: Build and audit the selected Vizmatic source
         working-directory: vizmatic
         run: |
+          # Vizmatic uses github-actionlint only to lint its own workflows.
+          # Remove that dev dependency before installation and keep the other versions locked.
+          if jq -e '.devDependencies | has("github-actionlint")' package.json >/dev/null; then
+            yq -i -o=json 'del(.devDependencies["github-actionlint"])' package.json
+            yq -i 'del(.importers["."].devDependencies["github-actionlint"])' pnpm-lock.yaml
+            git add package.json pnpm-lock.yaml
+          fi
           pnpm install --frozen-lockfile --ignore-scripts
-          pnpm build
           pnpm audit --audit-level=low
+          pnpm build
           git diff --exit-code
+          git restore --staged --worktree package.json pnpm-lock.yaml
       - name: Use development runtime without changing the production pin
         run: |
           mv node_modules/vizmatic node_modules/.vizmatic-published
@@ -236,7 +244,7 @@ jobs:
       - name: Draw the review films through the canvas renderer
         if: matrix.runtime == 'review'
         run: |
-          for lesson in flash-attention diffusion voice-agents fairness-audits; do
+          for lesson in flash-attention diffusion voice-agents benchmark-audits; do
             node render.mjs --lesson "$lesson" --validate
           done
       - name: Keep development runtime identity
@@ -278,7 +286,16 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Check illustration source formatting
-        run: pnpm illustrations:format:check
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
+        run: |
+          if [[ -n "$PR_BASE_SHA" ]] &&
+             git diff --quiet "$PR_BASE_SHA"...HEAD -- ':(glob)src/content/**/illustrations/**' tools/illustrations &&
+             git diff --quiet -G 'prettier|illustrations:format' "$PR_BASE_SHA"...HEAD -- package.json pnpm-lock.yaml pnpm-workspace.yaml; then
+            echo "Illustration sources, tools and formatter settings are unchanged."
+          else
+            pnpm illustrations:format:check
+          fi
 
       - name: Strictly typecheck changed illustration sources
         shell: bash
@@ -483,8 +500,8 @@ jobs:
             web/tools/diagrams/.cache
           key: generated-visuals-v1-${{ runner.os }}-${{ hashFiles('web/src/content/**/*.md', 'web/src/content/**/illustrations/*.tsx', 'web/tools/illustrations/**/*.ts', 'web/tools/diagrams/**/*.ts', 'web/scripts/hydrate-ios-images.ts', 'web/pnpm-lock.yaml') }}
 
-      - name: Generate glossary, route index, and search index
-        run: pnpm glossary:build && pnpm content-routes:build && pnpm search-index:build
+      - name: Generate image manifest, glossary, route index, and search index
+        run: pnpm content-images:build && pnpm glossary:build && pnpm content-routes:build && pnpm search-index:build
 
       - name: Export iOS content
         run: pnpm exec tsx scripts/export-ios-content.ts
