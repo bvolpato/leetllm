@@ -334,7 +334,7 @@ class BatchSelectionTests(unittest.TestCase):
                 assert.equal(options.shards, 2);
                 const rubric = JSON.parse(await readFile('videos/curation-rubric.json', 'utf8'));
                 assert.equal(rubric.dimensions.reduce((sum, dimension) => sum + dimension.maximum, 0), 100);
-                const timeline = await loadMeasuredTimeline('model-merging');
+                const timeline = await loadMeasuredTimeline('diffusion');
                 assert(timeline.scenes.some(scene => scene.sounds.some(sound => sound.words.length > 0)));
             """
             result = subprocess.run(["node", "--input-type=module", "-e", script],
@@ -508,7 +508,7 @@ class AdapterProvenanceTests(unittest.TestCase):
     def test_source_fingerprint_matches_the_canonical_renderer(self):
         source = Path(__file__).resolve().parents[1]
         repository = source.parent
-        lesson_id = "vectors"
+        lesson_id = "linear-algebra"
         fingerprint_module = (source / "lib/source-fingerprint.mjs").as_uri()
         engine_module = (source / "lib/render-engine.mjs").as_uri()
         script = f"""

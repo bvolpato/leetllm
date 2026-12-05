@@ -1,0 +1,108 @@
+"""What stands on the screen, and from which word to which word. check.py turns this into times and tests it.
+
+Row: (id, kind, text, size in px at 1920 x 1080, on, off). A place is (scene, beat, "phrase" | "start" | "end", seconds).
+kind: L label, D definition, O object with its own text, N number. The strip (1 what > 2 which way > 3 how far) and the captions are not rows.
+Every label is said in the same moment.
+"""
+S = "start"; E = "end"
+ROWS = [
+    # HOOK
+    ("hook.board", "O", "AFTER 3m 20s", 72, ("hook", 0, "when", 0), ("hook", 4, "start", 0)),
+    ("hook.38", "O", "in 38 years", 120, ("hook", 1, "in 38", -0.2), ("hook", 2, "98", -0.1)),
+    ("hook.steps", "L", "training: step by step", 64, ("hook", 2, "Training", 0.2), ("hook", 3, "start", 0)),
+    ("hook.98", "O", "98 years ago", 120, ("hook", 2, "98", -0.1), ("hook", 3, "in 78", -0.1)),
+    ("hook.one", "L", "one number changed", 64, ("hook", 3, "one number", 0), ("hook", 3, "74", -0.3)),
+    ("hook.78", "O", "in 78 minutes", 120, ("hook", 3, "in 78", -0.1), ("hook", 4, "start", 0)),
+    ("hook.74", "N", "real: 74 minutes", 84, ("hook", 3, "74", -0.3), ("hook", 4, "start", 0.8)),
+    ("hook.name", "L", "GRADIENT DESCENT", 180, ("hook", 4, "gradient", -0.3), ("hook", 5, "start", 0)),
+    ("hook.q1", "L", "1 What does it change?", 72, ("hook", 5, "What does", 0), ("land", 0, "start", 0.4)),
+    ("hook.q2", "L", "2 Which way?", 72, ("hook", 5, "How does", 0), ("land", 0, "start", 0.4)),
+    ("hook.q3", "L", "3 How far?", 72, ("hook", 5, "How far", 0), ("land", 0, "start", 0.4)),
+    # LAND
+    ("land.q", "L", "1 What does it change?", 84, ("land", 0, "start", 0.4), ("land", 1, "start", 0)),
+    ("land.model", "L", "the model", 64, ("land", 1, "the model", 0), ("land", 2, "start", 0)),
+    ("land.w", "L", "weight 1 | weight 2", 64, ("land", 1, "its weights", -0.2), ("land", 2, "start", 0.6)),
+    ("land.rule", "O", "prediction = weight 1 x minutes + weight 2", 60, ("land", 2, "weight one", 0), ("land", 4, "start", 0)),
+    ("land.36", "N", "lasted 3.6 minutes", 72, ("land", 3, "The first", 0), ("land", 4, "The prediction", 0)),
+    ("land.1980", "L", "Old Faithful", 56, ("land", 3, "start", 0.4), ("land", 4, "start", 0)),
+    ("land.sum0", "N", "0 x 3.6 + 0 = 0 minutes", 96, ("land", 4, "0 times", -0.1), ("land", 6, "start", 0)),
+    ("land.79", "N", "real 79: too low by 79", 64, ("land", 5, "79", -0.2), ("land", 6, "54 times", 0)),
+    ("land.54", "N", "second: too low by 54", 64, ("land", 5, "The second", 0), ("land", 6, "54 times", 0.4)),
+    ("land.sq1", "N", "79 x 79 = 6,241", 72, ("land", 6, "start", 0.2), ("land", 7, "start", 0.4)),
+    ("land.sq2", "N", "54 x 54 = 2,916", 72, ("land", 6, "54 times", 0), ("land", 7, "start", 0.4)),
+    ("land.loss", "N", "loss: about 4,600", 110, ("land", 7, "about", -0.2), ("land", 8, "start", 0)),
+    ("land.def", "D", "loss: how wrong the model is", 64, ("land", 7, "how wrong", 0), ("land", 8, "start", 0.3)),
+    ("land.every", "L", "height = loss", 64, ("land", 8, "every", 0), ("land", 9, "start", 0)),
+    ("land.east", "L", "east: weight 1", 64, ("land", 9, "East", 0), ("land", 11, "start", 0)),
+    ("land.north", "L", "north: weight 2", 64, ("land", 9, "north", 0), ("land", 11, "start", 0)),
+    ("land.height", "L", "height: loss", 72, ("land", 9, "The height", 0), ("land", 10, "start", 0.4)),
+    ("land.low", "N", "lowest ≈ 13.9 | 29", 84, ("land", 10, "13.9", -0.3), ("land", 11, "start", 0)),
+    ("land.right", "N", "13.9 × 3.6 + 29 ≈ 79", 72, ("land", 10, "Both", -0.2), ("land", 11, "start", 0)),
+    ("land.train", "D", "to learn: change the weights, lower the loss", 60, ("land", 11, "change", 0), ("land", 11, "We keep", 0.8)),
+    ("land.keep", "N", "kept: 0 | 0, loss 4,600", 64, ("land", 11, "We keep", 0), ("slope", 1, "start", 0)),
+    # SLOPE
+    ("slope.q", "L", "2 Which way is down?", 84, ("slope", 0, "start", 0.2), ("slope", 0, "at zero", 0)),
+    ("slope.dark", "L", "downhill in the dark", 64, ("slope", 1, "a walk", 0), ("slope", 2, "start", 0)),
+    ("slope.nudge", "N", "weight 1 + 0.01", 84, ("slope", 2, "larger", -0.2), ("slope", 2, "a whole", 0)),
+    ("slope.fall", "N", "loss - 3.8", 84, ("slope", 2, "the loss", 0), ("slope", 2, "a whole", 0)),
+    ("slope.380", "N", "at this slope, loss falls ≈ 380 per unit", 72, ("slope", 2, "a whole", 0), ("slope", 3, "start", 0.4)),
+    ("slope.s1", "N", "slope 1: −381.6", 84, ("slope", 3, "minus 381.6", -0.3), ("step", 1, "start", 0)),
+
+
+    ("slope.s2", "N", "slope 2: −133", 84, ("slope", 4, "minus 133", -0.3), ("step", 1, "start", 0)),
+    ("slope.def", "D", "Gradient · uphill, less of both. Step · downhill, more of both.", 64, ("slope", 5, "Both", 0.2), ("step", 0, "start", 0)),
+    # STEP
+    ("step.q", "L", "3 How far?", 84, ("step", 0, "start", 0.2), ("step", 1, "start", 0)),
+    ("step.lr", "D", "learning rate: a number that we choose", 60, ("step", 1, "the learning", 0), ("step", 1, "Subtract", 0)),
+    ("step.005", "N", "0.05, for all weights", 96, ("step", 1, "0.05", -0.1), ("step", 2, "start", 0)),
+    ("step.rule", "O", "change = −slope × rate", 68, ("step", 1, "Subtract", 0), ("step", 3, "start", 0)),
+    ("step.sum", "N", "−(−381.6) × 0.05 = +19.08", 65, ("step", 2, "381.6", -0.2), ("step", 3, "and weight", 0)),
+    ("step.up1", "N", "weight 1: +19.08", 72, ("step", 3, "So weight", 0), ("step", 4, "start", 0)),
+    ("step.up2", "N", "−(−133) × 0.05 = +6.65", 57, ("step", 3, "and weight", 0), ("step", 4, "start", 0.3)),
+    ("step.plus", "N", "slope +100: weight down", 72, ("step", 4, "plus 100", 0), ("step", 5, "start", 0)),
+    ("step.5", "N", "−(+100) × 0.05 = −5", 59, ("step", 4, "100 times", 0), ("step", 5, "start", 0.2)),
+    ("step.move", "N", "0 | 0 → 19.08 | 6.65", 96, ("step", 5, "from", 0), ("step", 6, "start", 0.2)),
+    ("step.loss", "N", "loss: 4,578.5 → 91.28", 70, ("step", 6, "91", -0.3), ("step", 7, "start", 0)),
+    ("step.98", "N", "- 98 %", 120, ("step", 6, "98 percent", -0.1), ("step", 7, "start", 0.4)),
+    ("step.gd", "D", "gradient descent: slopes, step, and again", 64, ("step", 7, "start", 0.4), ("rate", 0, "start", 0)),
+    # RATE
+    ("rate.test", "L", "test: only the learning rate", 72, ("rate", 0, "start", 0.3), ("rate", 1, "start", 0)),
+    ("rate.02", "N", "0.05 to 0.2", 120, ("rate", 0, "0.05", -0.1), ("rate", 1, "Your", 0)),
+    ("rate.guess", "L", "Your guess?", 110, ("rate", 1, "Your", 0), ("rate", 2, "start", 0)),
+    ("rate.5h", "O", "in 5 hours", 96, ("rate", 2, "in 5", -0.2), ("rate", 4, "start", 0)),
+    ("rate.longer", "L", "steeper: longer step, higher", 64, ("rate", 3, "the wall", 0), ("rate", 4, "start", 0.3)),
+    ("rate.8h", "O", "8 hours ago", 96, ("rate", 4, "8 hours", -0.2), ("rate", 5, "start", 0)),
+    ("rate.1d", "O", "in one day", 96, ("rate", 4, "in one", -0.2), ("rate", 5, "start", 0.4)),
+    ("rate.38", "O", "jump 13: in 38 years", 84, ("rate", 5, "start", 0.2), ("rate", 6, "start", 0.2)),
+    ("rate.scale", "L", "not to scale", 44, ("rate", 5, "start", 0.2), ("rate", 6, "start", 0.2)),
+    ("rate.98", "O", "jump 14: 98 years ago", 84, ("rate", 5, "Jump 14", 0), ("rate", 6, "start", 0.6)),
+    ("rate.it", "L", "the number: learning rate", 72, ("rate", 6, "the learning", -0.2), ("rate", 6, "Too small", 0)),
+    ("rate.large", "L", "too large: flies out", 64, ("rate", 6, "Too large", 0), ("floor", 0, "start", 0)),
+    ("rate.small", "L", "too small: thousands of steps", 64, ("rate", 6, "Too small", 0), ("floor", 0, "start", 0.6)),
+    # FLOOR
+    ("floor.238", "N", "0.05: 238 more steps", 96, ("floor", 0, "238", -0.2), ("floor", 0, "small slope", 0)),
+    ("floor.min", "L", "both misses under 1 minute", 64, ("floor", 0, "minute", 0.1), ("floor", 0, "small slope", 0)),
+    ("floor.flat", "L", "flat floor: small slope, small step", 64, ("floor", 0, "small slope", 0), ("floor", 1, "end", 0)),
+    ("floor.walls", "L", "across: steep", 64, ("floor", 1, "start", 0.3), ("floor", 1, "end", 0)),
+    ("floor.comp", "L", "one learning rate: a compromise", 72, ("floor", 1, "One", 0), ("floor", 1, "end", 0.3)),
+    # REAL
+    ("real.nomap", "L", "no map", 96, ("real", 0, "no map", 0), ("real", 1, "start", 0)),
+    ("real.slopes", "L", "local slopes", 96, ("real", 0, "local slopes", 0), ("real", 1, "start", 0.4)),
+    ("real.gpt2", "L", "GPT-2, small language model", 64, ("real", 1, "GPT-2", -0.2), ("real", 2, "end", 0)),
+    ("real.005", "N", "one step, 0.05", 72, ("real", 1, "one step", 0), ("real", 2, "start", 0)),
+    ("real.from", "O", "from from from", 120, ("real", 2, "from", -0.1), ("real", 2, "end", 0.4)),
+    ("real.too", "L", "loss: 3.52 → 72.19", 64, ("real", 2, "start", 0), ("real", 2, "end", 0.4)),
+    # SCALE
+    ("scale.llama", "N", "Llama 3.1, largest: 405 billion slopes", 72, ("scale", 0, "Llama", -0.2), ("scale", 0, "end", 0)),
+    ("scale.mm", "L", "2 mm each (our calculation)", 56, ("scale", 0, "Two", 0), ("scale", 0, "end", 0.2)),
+    ("scale.back", "L", "to the Moon and back", 84, ("scale", 0, "to the Moon", 0), ("scale", 0, "end", 0.4)),
+    # RECAP
+    ("recap.1", "L", "gradient descent: feel the slopes, then step", 64, ("recap", 0, "gradient", 0), ("recap", 1, "start", 0)),
+    ("recap.2", "L", "weight change = −slope × rate", 72, ("recap", 0, "slope times", 0), ("recap", 1, "start", 0.2)),
+    ("recap.38", "O", "in 38 years", 96, ("recap", 1, "38 years", -0.2), ("recap", 1, "78", -0.2)),
+    ("recap.large", "L", "learning rate: too large", 72, ("recap", 1, "The learning", 0), ("recap", 1, "78", -0.2)),
+    ("recap.78", "O", "in 78 minutes", 96, ("recap", 1, "At 14", 0), ("recap", 1, "At 600", 0)),
+    ("recap.14", "L", "14 steps, real 74", 72, ("recap", 1, "At 14", 0), ("recap", 1, "At 600", 0)),
+    ("recap.75", "N", "600 steps, real 74", 72, ("recap", 1, "At 600", 0), ("recap", 2, "start", 0.8)),
+    ("recap.last", "L", "No map. Feel the slope, take a small step, and again.", 72, ("recap", 2, "start", 0.2), ("recap", 2, "end", 2)),
+]

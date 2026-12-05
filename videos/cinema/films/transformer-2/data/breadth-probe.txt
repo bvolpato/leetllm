@@ -1,0 +1,44 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11,<3.13"
+# dependencies = ["torch==2.6.0", "transformers==4.51.3", "numpy<2.2"]
+# ///
+"""20 first names x 3 jobs = 60 sentences. The list was made before its first run. Nothing dropped."""
+import os
+os.environ["HF_HUB_OFFLINE"]="1"
+import torch
+from transformers import GPT2LMHeadModel, GPT2TokenizerFast
+torch.set_grad_enabled(False); torch.set_num_threads(4)
+NAME="openai-community/gpt2"
+tok=GPT2TokenizerFast.from_pretrained(NAME); m=GPT2LMHeadModel.from_pretrained(NAME,attn_implementation="eager").eval()
+T=m.transformer
+from transformers.models.gpt2 import modeling_gpt2 as G
+BLOCK={}
+orig=G.eager_attention_forward
+def patched(module,q,k,v,attention_mask,head_mask=None,**kw):
+    l=module.layer_idx
+    if BLOCK.get(l):
+        mask=torch.zeros(1,1,q.shape[-2],k.shape[-2])
+        for a,b in BLOCK[l]: mask[0,0,a,b]=torch.finfo(torch.float32).min
+        attention_mask = mask if attention_mask is None else attention_mask+mask
+    return orig(module,q,k,v,attention_mask,head_mask=head_mask,**kw)
+G.eager_attention_forward=patched
+JOBS={"Charles":"writer scientist singer","Johnny":"singer actor comedian","Michael":"singer actor player","Tom":"actor singer writer","Steve":"comedian singer inventor","Mark":"writer actor singer","Chris":"comedian singer actor","Billy":"singer comedian actor","Jack":"actor writer golfer","Paul":"singer actor painter","Robert":"actor singer poet","Bob":"singer comedian painter","Kevin":"comedian actor singer","Frank":"singer director architect","James":"singer actor writer","Bruce":"singer actor fighter","Jim":"comedian singer writer","Peter":"actor singer director","Bill":"comedian president singer","Joe":"comedian boxer singer"}
+def lens(o,l):
+    h=o.hidden_states[l][0,-1]; h=h if l==12 else T.ln_f(h); return m.lm_head(h).softmax(-1)
+dec=lambda i:tok.decode([int(i)]).strip()
+N=ch=six=one=0; changed=[];arrive=[0]*13
+for first,jobs in JOBS.items():
+    assert len(tok(" "+first).input_ids)==1, first
+    for job in jobs.split():
+        if len(tok(" "+job).input_ids)!=1: print("skip multi-token job",job); continue
+        ids=tok(f"Everyone loves the {job} {first}",return_tensors="pt").input_ids
+        BLOCK.clear(); o=T(ids,output_hidden_states=True); p=[lens(o,l) for l in range(13)]; g=p[12].argmax()
+        path=[dec(x.argmax()) for x in p]
+        s=12
+        while s>0 and p[s-1].argmax()==g: s-=1
+        arrive[s]+=1
+        BLOCK.update({l:[(4,3)] for l in range(12)}); o2=T(ids,output_hidden_states=True); q=lens(o2,12); c=q.argmax()
+        N+=1; ch+= int(c!=g); one+=int(p[1].argmax()==g); six+=int(p[6].argmax()==g)
+        print(f"{job:10s} {first:8s} {dec(g):10s}{float(p[12][g])*100:3.0f} | L1 {path[1]:9s} L6 {path[6]:9s} L9 {path[9]:9s} L11 {path[11]:9s} settled L{s:2d} | cut: {dec(c):9s}{float(q[c])*100:3.0f}  p(orig) {float(q[g])*100:3.0f}")
+print("N",N,"cut changes best guess",ch,"L1 already final",one,"L6 already final",six,"settled",arrive)

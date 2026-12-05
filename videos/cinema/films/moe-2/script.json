@@ -1,0 +1,140 @@
+{
+  "timeline": {
+    "intro": 0,
+    "pause": 0.1,
+    "gap": 0.25,
+    "tail": 5
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "title": "Mixture of Experts",
+      "beats": [
+        {
+          "say": "Watch eight experts switch on. How can an AI model skip nine hundred million learned numbers for one piece of text? The design is called mixture of experts.",
+          "hold": 1.85
+        },
+        {
+          "say": "The model we studied is IBM Granite. Think of its experts as the stops on a pipe organ. Pull a knob to let a group of pipes sound.",
+          "hold": 1.85
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "title": "Which experts run?",
+      "beats": [
+        {
+          "say": "First, which experts run? We gave Granite this sentence. The stream ended at the bank.",
+          "hold": 1.85
+        },
+        {
+          "say": "A token is a piece of text. Here the space and the word bank form one token. Follow bank.",
+          "hold": 1.85
+        },
+        {
+          "say": "The model represents bank with a list of numbers. In the first stage, called a layer, those numbers already carry information from the earlier words.",
+          "hold": 1.85
+        },
+        {
+          "say": "An expert is a small network that transforms that list into another list. Each expert has its own learned numbers, called parameters.",
+          "hold": 1.85
+        },
+        {
+          "say": "The router is a learned calculation that scores each expert for this token. Here are all thirty-two scores. Taller pipes mean higher scores.",
+          "hold": 1.85
+        },
+        {
+          "say": "Granite keeps the eight highest scores. Which expert came first for bank?",
+          "hold": 4
+        },
+        {
+          "say": "Expert twenty-seven. Expert twelve just made the cut, in eighth place. Expert thirty-one ranked ninth. Expert thirty-one stays off.",
+          "hold": 1.85
+        }
+      ]
+    },
+    {
+      "id": "mix",
+      "title": "How do the results combine?",
+      "beats": [
+        {
+          "say": "Second, how do the results combine? All eight experts get the same input list. Each calculates its own output list.",
+          "hold": 1.85
+        },
+        {
+          "say": "Granite turns the eight winning scores into shares that add up to a hundred percent. Higher scores get larger shares.",
+          "hold": 1.85
+        },
+        {
+          "say": "Expert twenty seven gets about nineteen and a half percent. That share tells us how much of its output to use.",
+          "hold": 1.85
+        },
+        {
+          "say": "Look at the first number in each output list. Suppose expert twenty-seven returns ten. Imagine a pipe ten units long. Ten is made up. The share comes from Granite.",
+          "hold": 1.85
+        },
+        {
+          "say": "Keep nineteen and a half percent of the length. How much is left?",
+          "hold": 4
+        },
+        {
+          "say": "One point nine five. Suppose the other seven experts together contribute three after we apply their shares.",
+          "hold": 1.85
+        },
+        {
+          "say": "Slide the two lengths together. Four point nine five is the first number of the combined list. Repeat at each position. Multiply by each share, then add. That is a weighted sum.",
+          "hold": 1.85
+        }
+      ]
+    },
+    {
+      "id": "keep",
+      "title": "What stays in memory?",
+      "beats": [
+        {
+          "say": "Third, what must stay in memory? To find out, we compared bank with the token just before it, the. Same sentence, same layer.",
+          "hold": 1.85
+        },
+        {
+          "say": "Here are the eight for bank. How many of those eight also worked on the previous token?",
+          "hold": 4
+        },
+        {
+          "say": "None. The router picked eight entirely different experts. Throw away the quiet ones for bank, and you lose every expert chosen for the.",
+          "hold": 1.85
+        },
+        {
+          "say": "During training, the router learns which experts to use. In each new layer, a different router chooses again for bank.",
+          "hold": 1.85
+        },
+        {
+          "say": "Each row is a layer. Granite has twenty-four. In every row, eight of thirty-two equal-sized experts run. One quarter of the expert parameters are active.",
+          "hold": 1.85
+        },
+        {
+          "say": "The model also has shared parts used for every token. Counting those, about four hundred twenty nine million parameters are active per token. About nine hundred six million are skipped.",
+          "hold": 1.85
+        },
+        {
+          "say": "If your computer only has room for the active parameters, the full model will not fit. To keep it all in memory takes about one point three billion parameters.",
+          "hold": 1.85
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "title": "One token",
+      "beats": [
+        {
+          "say": "For bank, the router picks eight experts. Their outputs form a weighted sum.",
+          "hold": 1.85
+        },
+        {
+          "say": "Granite skips work for one token. It keeps all the experts available for the next.",
+          "hold": 1.85
+        }
+      ]
+    }
+  ]
+}

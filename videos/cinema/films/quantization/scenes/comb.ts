@@ -1,0 +1,28 @@
+// One slider. The comb. Copy one: a comb for a whole tray. Copy two: a small comb for each 32.
+import type { SceneFunction } from 'vizmatic/stage'
+import { jump, oneComb, press, rowOf } from '../lib/data'
+import { linen } from '../lib/linen'
+import { mix, path, shots, soft } from '../lib/shot'
+import { slate } from '../lib/things'
+import { PITCH, S, tray } from '../lib/tray'
+import { COPY, moved, word } from '../lib/views'
+import { voice } from '../lib/voice'
+
+const row = rowOf(5, 3), under = rowOf(5, 3, 3), many = rowOf(7, 5), one = 3
+export const comb: SceneFunction = (s, c) => {
+    const b = c.beats, tool = b[1]!.start - 0.1, down = word(c, 1, 'press') + 0.22, first = b[2]!.start - 0.12, big = word(c, 2, 'number') + 0.15, mute = b[2]!.end + 0.1, zero = b[3]!.start - 0.15, small = b[4]!.start - 0.12, hail = word(c, 4, 'thirty-two'), alive = b[4]!.end + 0.1, chalk = b[5]!.start - 0.12
+    for (const [t, m] of [[word(c, 0, 'slider'), 'slide'], [word(c, 0, 'belongs'), 'tick'], [down, 'press'], [big, 'press-big'], [mute + 0.12, 'copy-one-comb'], [hail, 'hail'], [alive + 0.12, 'copy-16'], [chalk + 0.3, 'chalk']] as const) s.at(t, () => c.mark(m))
+    const home = row.marks[one]!, from = home + 2.7
+    const single = (t: number) => { const out = row.marks.slice(); out[one] = mix(mix(from, home + 3.6, soft(t, c.start, word(c, 0, 'wire'))), home, soft(t, word(c, 0, 'mark') - 0.2, word(c, 0, 'belongs') + 0.15)); return out }
+    const X = home * S, Y = one * PITCH
+    shots(s, c, [
+        [0, () => tray('one', { marks: row.marks, places: single, threads: 0, leafAt: [0.05, 1.3], sun: [-0.62, 0.28, 0.95], camera: path([[c.start - 0.5, { eye: [X - 0.4, Y - 7.2, 3.2], target: [X + 2.6, Y, 0.9], lens: 1900, focus: [X + 3, Y - 0.3, 1], aperture: 0.06 }], [tool, { eye: [X - 1.2, Y - 5.0, 2.5], target: [X + 0.25, Y, 0.85], lens: 2000, focus: [X, Y - 0.3, 0.9], aperture: 0.05 }]], 0.015) })],
+        [tool, () => tray('tool', { deep: 0, marks: under.marks, places: jump(under.marks, under.places, (i) => (i >= 3 && i < 35 ? down : 1e9)), threads: 0, sun: [-0.62, 0.28, 0.95], combs: (t) => [{ high: mix(4.2, 1.9, soft(t, tool - 0.3, down - 0.5)) - 1.9 + press(t, down, 1.9), row: 3, gap: under.gaps[0]!, first: under.firsts[0]! }], camera: path([[tool, { eye: [-3.2, -6.2, 5.4], target: [-0.2, 5.0, 2.6], lens: 1800, focus: 11.0, aperture: 0.07 }], [down - 0.2, { eye: [-1.8, -5.4, 4.3], target: [0.2, 4.6, 1.5], lens: 2000, focus: 10.4, aperture: 0.06 }], [first, { eye: [-1.0, -4.6, 3.9], target: [0.4, 4.6, 1.1], lens: 2100, focus: 9.7, aperture: 0.06 }]], 0.02) })],
+        [first, () => { const y = oneComb.furthest * PITCH; return tray('whole', { marks: oneComb.marks, places: jump(oneComb.marks, oneComb.places, () => big), threads: 0, drops: false, wall: -90, sun: [-0.62, 0.28, 0.95], leafAt: [0.1, 1.2], combs: (t) => [{ high: mix(16.0, 2.2, soft(t, first + 1.2, big - 0.5)) - 2.2 + press(t, big, 2.2), row: 61, rows: 99, first: -7 }], camera: path([[first, { eye: [13.0, y - 9.5, 4.6], target: [9.0, y + 1, 1.0], lens: 1750, focus: [8 * S, y, 1], aperture: 0.07 }], [word(c, 2, 'tray') + 0.2, { eye: [9.5, y - 15, 8.0], target: [5.5, y + 5, 1.2], lens: 1650, focus: [8 * S, y, 1], aperture: 0.08 }], [big - 0.2, { eye: [4.0, y - 19, 11.5], target: [3.0, y + 8, 0.6], lens: 1600, focus: 23, aperture: 0.09 }], [mute, { eye: [3.4, y - 18, 10.5], target: [2.8, y + 8, 0.6], lens: 1600, focus: 22, aperture: 0.09 }]], 0.03) }) }],
+        [mute, () => linen('copy1', { voice: voice([{ take: 'copy-16-one-comb', at: mute + 0.12 }], 1.5), plate: '1', leafAt: [3.1, 0.7], camera: path([[mute, COPY], [zero, moved(COPY, [0, 0.7, -0.3])]], 0.012) })],
+        [zero, () => { const y = oneComb.furthest * PITCH; return tray('zeros', { marks: oneComb.marks, places: oneComb.places, threads: 0, drops: false, wall: -90, zero: (t) => soft(t, word(c, 3, 'fell') - 0.9, word(c, 3, 'zero')), sun: [-0.62, 0.28, 0.95], leafAt: [0.1, 1.2], camera: path([[zero, { eye: [9.0, y - 11, 5.2], target: [8.6, y, 1.2], lens: 1800, focus: [8 * S, y, 1], aperture: 0.07 }], [word(c, 3, 'more') - 0.6, { eye: [7.0, y - 14, 6.0], target: [5.0, y + 2, 1.2], lens: 1750, focus: 16, aperture: 0.07 }], [word(c, 3, 'fell') + 0.2, { eye: [0.3, y - 12, 7.5], target: [0.0, y + 6, 0.0], lens: 1750, focus: 17, aperture: 0.07 }], [small, { eye: [0.2, y - 4, 7.0], target: [0.0, y + 14, 0.0], lens: 1750, focus: 17, aperture: 0.07 }]], 0.02) }) }],
+        [small, () => tray('hail', { marks: many.marks, places: jump(many.marks, many.places, (i) => hail + 0.17 * Math.floor(i / 32)), threads: 0, drops: false, sun: [-0.62, 0.28, 0.95], leafAt: [1.6, 0.4], combs: (t) => many.gaps.map((g, k) => ({ high: press(t, hail + 0.17 * k, 6 + 1.5 * k + 1.6 * soft(t, small, small + 1) * 0, hail + 0.9 + 0.17 * k), row: k * 32, gap: g, first: many.firsts[k]! })), camera: path([[small, { eye: [-10, -17, 17], target: [1.2, 22, -3], lens: 1500, focus: 38, aperture: 0.12 }], [alive, { eye: [-8, 8, 15], target: [1.2, 50, -4], lens: 1500, focus: 40, aperture: 0.12 }]], 0.05) })],
+        [alive, () => linen('copy2', { voice: voice([{ take: 'copy-16', at: alive + 0.12 }]), plate: '2', cloth: 1, leafAt: [4.4, 3.3], camera: path([[alive, moved(COPY, [-1.6, 0.2, 0.2])], [chalk, moved(COPY, [-1.4, 1.2, -0.3])]], 0.012) })],
+        [chalk, () => slate('name', { lines: [{ text: 'quantization', at: [0, 0.5], size: 5.6, shown: (t) => soft(t, word(c, 5, 'this') - 0.25, word(c, 5, 'quantization', 0, 'end') + 0.05) }], camera: path([[chalk, { eye: [-10, -82, 6], target: [0, 0, -0.5], lens: 2000, focus: 82, aperture: 0.2 }], [c.end, { eye: [-6, -74, 4], target: [0, 0, -0.5], lens: 2000, focus: 74, aperture: 0.2 }]], 0.05) })],
+    ])
+}

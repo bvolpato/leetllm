@@ -1,0 +1,225 @@
+{
+  "timeline": {
+    "intro": 0,
+    "pause": 0.1,
+    "gap": 0.3,
+    "tail": 4
+  },
+  "pronounce": {},
+  "scenes": [
+    {
+      "id": "hook",
+      "title": "The cat with a caption",
+      "beats": [
+        {
+          "say": "Look at the cat. Now try to read the writing.",
+          "hold": 1.78
+        },
+        {
+          "say": "It looks like a caption. Can you read even one sentence?",
+          "hold": 1.78
+        },
+        {
+          "say": "An AI made this image by diffusion. It started here, with random noise.",
+          "hold": 1.78
+        },
+        {
+          "say": "How did it learn to draw? What does it do with a word? And could this be a copy?",
+          "hold": 1.78
+        }
+      ]
+    },
+    {
+      "id": "learn",
+      "title": "What the model learns",
+      "beats": [
+        {
+          "say": "First, how does it learn? We trained a smaller model so we can follow every pixel.",
+          "hold": 1.12
+        },
+        {
+          "say": "Its pictures have just eight squares, called pixels. Each number says how bright one square is.",
+          "hold": 1.72
+        },
+        {
+          "say": "Above zero is light. Below zero is dark.",
+          "hold": 1.72
+        },
+        {
+          "say": "Two ears at the corners. We call this shape a cat. Lights in the middle make a hat.",
+          "hold": 1.72
+        },
+        {
+          "say": "Start with a clean cat. Add a random number at every square. That is the noise.",
+          "hold": 1.72
+        },
+        {
+          "say": "For our example, add four here. Nine plus four is thirteen.",
+          "hold": 1.12
+        },
+        {
+          "say": "The model gets the noisy picture and a noise level. That says how big the random changes tend to be. Each change stays hidden. We can also give it a word.",
+          "hold": 1.12
+        },
+        {
+          "say": "Its job is to guess the noise in every square. What answer would be perfect here?",
+          "hold": 1.72
+        },
+        {
+          "say": "Four. We know because we added it.",
+          "hold": 2.07
+        },
+        {
+          "say": "Our trained model guessed four point eight. Off by point eight. During training, errors like this guide changes to the numbers inside the model.",
+          "hold": 1.12
+        },
+        {
+          "say": "Again and again, with new noise. Sometimes a little, sometimes enough to hide both ears.",
+          "hold": 1.72
+        }
+      ]
+    },
+    {
+      "id": "draw",
+      "title": "Seven steps from noise",
+      "beats": [
+        {
+          "say": "Time to draw. Start with eight random numbers.",
+          "hold": 1.12
+        },
+        {
+          "say": "Give it the word cat. Watch this corner.",
+          "hold": 1.12
+        },
+        {
+          "say": "Brightness, fourteen. Noise guess, six. Here we round each guess to the nearest even number.",
+          "hold": 1.12
+        },
+        {
+          "say": "Our program takes away half the guess. Half of 6 is 3. That leaves 11.",
+          "hold": 2.07
+        },
+        {
+          "say": "It does that at all eight squares. That is one step.",
+          "hold": 1.17
+        },
+        {
+          "say": "Why take only part? At first, many pictures could fit. A small step leaves room to change the guess.",
+          "hold": 1.17
+        },
+        {
+          "say": "We halve the noise level and feed in the new picture. At eleven, the new guess is four. Take away two. Now this pixel is nine.",
+          "hold": 1.12
+        },
+        {
+          "say": "Keep going. Seven steps in all. Can you see the ears now?",
+          "hold": 2.02
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "Change just one word",
+      "beats": [
+        {
+          "say": "Second, what does a word do? Back to the very same start.",
+          "hold": 1.12
+        },
+        {
+          "say": "At fourteen, cat gave a guess of six. With hat, it’s twenty two. Half is eleven, so the corner drops to three. Where will the bright squares go?",
+          "hold": 2.47
+        },
+        {
+          "say": "Into the middle. The word changed the noise guesses, so it changed the picture.",
+          "hold": 1.52
+        },
+        {
+          "say": "In training, we paired words with shapes. The model learned a different pattern for each word.",
+          "hold": 1.52
+        }
+      ]
+    },
+    {
+      "id": "copy",
+      "title": "When the same image returns",
+      "beats": [
+        {
+          "say": "Third, could it copy a training picture?",
+          "hold": 1.12
+        },
+        {
+          "say": "We chose these two because neither exactly matches any of the two thousand training pictures.",
+          "hold": 1.12
+        },
+        {
+          "say": "But watch what happens if a picture turns up many times in training.",
+          "hold": 1.45
+        },
+        {
+          "say": "Track this one picture. For this test, make five hundred cats. Take fifty smaller steps. Round only the final pixels to whole numbers.",
+          "hold": 1.12
+        },
+        {
+          "say": "How many match this particular picture in all eight squares? None.",
+          "hold": 1.45
+        },
+        {
+          "say": "We train again, with two thousand extra copies of that one picture. Try the same five hundred starts.",
+          "hold": 1.45
+        },
+        {
+          "say": "With the extra copies, one hundred eighty one match after rounding. That’s one case. It doesn’t tell us how often other models copy.",
+          "hold": 2.1
+        }
+      ]
+    },
+    {
+      "id": "cat",
+      "title": "The fifty steps that made the cat",
+      "beats": [
+        {
+          "say": "Back to the big cat. This model learned from cat pictures. It takes no words at all.",
+          "hold": 2.08
+        },
+        {
+          "say": "Here are the fifty steps of the run. Watch the bottom edge.",
+          "hold": 2.08
+        },
+        {
+          "say": "Light shapes with dark edges. The same process that draws eyes and fur can draw shapes like letters.",
+          "hold": 2.08
+        },
+        {
+          "say": "No one asked for a caption. The model made it as part of the image.",
+          "hold": 2.08
+        },
+        {
+          "say": "Did it copy a particular cat? We cannot tell from the picture alone.",
+          "hold": 2.08
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "The answer",
+      "beats": [
+        {
+          "say": "During training, add noise that you know. Teach the model to guess it.",
+          "hold": 1.34
+        },
+        {
+          "say": "To draw, start with noise. Use a fresh guess at each step. A word can steer those guesses.",
+          "hold": 1.34
+        },
+        {
+          "say": "A picture seen often in training can turn up again.",
+          "hold": 1.2
+        },
+        {
+          "say": "This cat looks real. Try reading the caption. The model drew those marks just like it drew the fur.",
+          "hold": 1.3
+        }
+      ]
+    }
+  ]
+}

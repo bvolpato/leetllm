@@ -1,0 +1,3 @@
+A reading asks when a pattern shows up. An intervention asks what happens when we change its contribution. In Gemma, one feature responded to both “Golden Gate Bridge” and “gold medal.” Setting its contribution to a chosen strength made Gemma repeat “retriever” in one answer. The edit had an effect. The feature’s meaning is still a hypothesis.
+
+The measurements come from LeetLLM’s archived Gemma experiment. Google DeepMind released [Gemma Scope 2](https://huggingface.co/google/gemma-scope-2-4b-it) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The dog is a cutout of [Golden Retriever Carlos](https://commons.wikimedia.org/wiki/File:Golden_Retriever_Carlos_(10581910556).jpg) by Dirk Vorderstraße, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).

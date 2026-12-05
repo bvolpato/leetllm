@@ -1,0 +1,168 @@
+{
+  "timeline": {
+    "intro": 0,
+    "pause": 0.1,
+    "gap": 0.3,
+    "tail": 4
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "title": "A strange answer",
+      "beats": [
+        {
+          "say": "After one repeated edit, an AI model keeps saying retriever. What changed inside? That's a question of mechanistic interpretability.",
+          "hold": 1.18
+        },
+        {
+          "say": "We want to understand how computations inside a model shape its answer.",
+          "hold": 1.18
+        },
+        {
+          "say": "The surprise is where our experiment began. We were looking for the Golden Gate Bridge.",
+          "hold": 1.18
+        },
+        {
+          "say": "We'll ask three questions. What can we read? What does it mean? What happens if we change it?",
+          "hold": 1.18
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "title": "What can we read?",
+      "beats": [
+        {
+          "say": "First, we gave a model called Gemma a sentence about driving across the Golden Gate Bridge.",
+          "hold": 1.18
+        },
+        {
+          "say": "Pause as Gemma reads the word Golden. About halfway through its calculations, we find a list of numbers.",
+          "hold": 1.18
+        },
+        {
+          "say": "This list is the model's state at that point. These are the first four values, rounded.",
+          "hold": 1.18
+        },
+        {
+          "say": "There are two thousand five hundred and sixty in all. A pattern can be spread across many of them.",
+          "hold": 1.18
+        },
+        {
+          "say": "And several patterns can overlap in the same numbers. That's why one number can be hard to interpret.",
+          "hold": 1.18
+        },
+        {
+          "say": "Researchers trained a separate tool called a sparse autoencoder. It tries to rebuild each list by adding together a few patterns from a much larger collection.",
+          "hold": 1.18
+        },
+        {
+          "say": "Each learned pattern is called a feature. Its strength tells the tool how much of the pattern to add.",
+          "hold": 1.18
+        },
+        {
+          "say": "We chose one that scored high on the bridge name. At Golden, its strength was five hundred thirty-two.",
+          "hold": 1.18
+        },
+        {
+          "say": "That's a reading. The tool took a copy of the numbers. Everything inside Gemma stayed the same.",
+          "hold": 1.18
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "title": "What does it mean?",
+      "beats": [
+        {
+          "say": "Second, what does the feature mean? Its name is our guess.",
+          "hold": 1.18
+        },
+        {
+          "say": "Try Golden Gate Bridge. Which sentence should score higher?",
+          "hold": 1.18
+        },
+        {
+          "say": "One describes the same bridge in San Francisco without naming it. The other says she won a gold medal at the Olympics.",
+          "hold": 1.18
+        },
+        {
+          "say": "Bridge or medal?",
+          "hold": 2.25
+        },
+        {
+          "say": "The bridge description scores zero, even at its highest.",
+          "hold": 1.18
+        },
+        {
+          "say": "The medal peaks at four hundred ninety. Almost as high as the name.",
+          "hold": 1.18
+        },
+        {
+          "say": "Look at what the two high readings share. Golden. Gold. At Golden, Gemma hasn't even read Gate Bridge yet. The feature may respond to gold in several settings.",
+          "hold": 1.18
+        },
+        {
+          "say": "But even a good label doesn't tell us what the feature can make Gemma say.",
+          "hold": 1.18
+        }
+      ]
+    },
+    {
+      "id": "change",
+      "title": "What if we change it?",
+      "beats": [
+        {
+          "say": "Third, let's change the numbers inside Gemma. That's an intervention.",
+          "hold": 1.18
+        },
+        {
+          "say": "We ask, what are you? With no change, the answer begins, I'm Gemma, a large language model.",
+          "hold": 1.18
+        },
+        {
+          "say": "We ask the exact same question again. In both runs Gemma always picks the most likely next piece of text.",
+          "hold": 1.18
+        },
+        {
+          "say": "Look at one number in the list. Gold shows this feature's share. Blue shows the rest.",
+          "hold": 1.18
+        },
+        {
+          "say": "We take out the gold part. We put it back with the feature's strength set to one thousand. The blue part stays. Because patterns overlap, other readings can change.",
+          "hold": 1.18
+        },
+        {
+          "say": "We do this across the list as Gemma reads and writes. We tried several settings and chose a thousand.",
+          "hold": 1.18
+        },
+        {
+          "say": "Now it says, I am a highly advanced open-based retriever, retriever, retriever.",
+          "hold": 1.18
+        },
+        {
+          "say": "A golden retriever is a dog. That connection is tempting. But look how the word keeps repeating.",
+          "hold": 1.18
+        },
+        {
+          "say": "We showed that this edit changed this answer. We haven't shown that Gemma thinks it's a dog.",
+          "hold": 1.18
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "title": "Two kinds of evidence",
+      "beats": [
+        {
+          "say": "Reading revealed a pattern shared by Golden and gold. Changing its contribution made Gemma repeat retriever.",
+          "hold": 1.55
+        },
+        {
+          "say": "A reading suggests a label. An intervention tests an effect.",
+          "hold": 1.18
+        }
+      ]
+    }
+  ]
+}

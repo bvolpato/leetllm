@@ -1,0 +1,236 @@
+{
+  "timeline": {
+    "intro": 0,
+    "pause": 0.1,
+    "gap": 0.3,
+    "tail": 4
+  },
+  "pronounce": {
+    "KV": "K V",
+    "Ji": "Jee",
+    "Alice saw a rabbit": "Alice, saw, a rabbit",
+    "Nine, not thirty": "Nine: not thirty"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "title": "The riddle",
+      "beats": [
+        {
+          "say": "A small AI model gets chapter one of Alice. We ask: what did the Rabbit take out of its pocket?",
+          "hold": 1.46
+        },
+        {
+          "say": "The first word comes after a long wait. The next come fast: a watch.",
+          "hold": 1.76
+        },
+        {
+          "say": "We ask again. The answer starts almost at once.",
+          "hold": 1.76
+        },
+        {
+          "say": "One letter changed: the first letter of the chapter, Alice with a small a. The long wait comes back. Why?",
+          "hold": 2.36
+        },
+        {
+          "say": "The reason is a memory that AI models like ChatGPT use: the KV cache.",
+          "hold": 1.76
+        },
+        {
+          "say": "Three questions. What does the model need for each new word? What does it keep? When can it not use what it kept?",
+          "hold": 1.7
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "title": "Question one: what it needs",
+      "beats": [
+        {
+          "say": "A model writes one token at a time: a word, or part of a word.",
+          "hold": 1.55
+        },
+        {
+          "say": "Take a tiny model. Its text: Alice saw a rabbit. The. Each token gets a ring: six, with the period. What comes next?",
+          "hold": 2.45
+        },
+        {
+          "say": "For each token, the model makes two lists of numbers: its key and its value.",
+          "hold": 1.95
+        },
+        {
+          "say": "Think of the key as a label. The value is what the model takes.",
+          "hold": 1.85
+        },
+        {
+          "say": "From the newest token, the model makes a query. Think of the query as a question: which tokens matter now?",
+          "hold": 2.65
+        },
+        {
+          "say": "The query goes to each key, as light. The better the match, the brighter the key. Rabbit matches best.",
+          "hold": 1.85
+        },
+        {
+          "say": "The light that comes back is almost only the value of rabbit. This query takes 96 percent from rabbit.",
+          "hold": 1.85
+        },
+        {
+          "say": "This is one query of many. Others take from other tokens. Together they lead to the next word: rabbit.",
+          "hold": 1.85
+        },
+        {
+          "say": "So for each new word, the model needs all keys and values.",
+          "hold": 2.25
+        }
+      ]
+    },
+    {
+      "id": "keep",
+      "title": "Question two: what it keeps",
+      "beats": [
+        {
+          "say": "We start with six tokens, each with a key and a value.",
+          "hold": 1.3
+        },
+        {
+          "say": "If the model keeps nothing, it makes them again: for six tokens, then seven, eight, nine.",
+          "hold": 1.0
+        },
+        {
+          "say": "All that work is lost each time. Thirty keys and thirty values, for four words.",
+          "hold": 1.5
+        },
+        {
+          "say": "Now the model keeps them, in a memory: the KV cache. K for key, V for value.",
+          "hold": 1.3
+        },
+        {
+          "say": "Now: for six tokens, then one, one, and one. Nine, not thirty. And the text is the same.",
+          "hold": 1.5
+        },
+        {
+          "say": "One ring falls in for each new token: one key and one value.",
+          "hold": 1.3
+        },
+        {
+          "say": "Back to Alice: keys and values for 2,743 tokens. That was the long wait. Each later token needed one.",
+          "hold": 1.5
+        },
+        {
+          "say": "Does the model really use what is stored?",
+          "hold": 0.9
+        },
+        {
+          "say": "Or does the text decide? A test.",
+          "hold": 1.0
+        },
+        {
+          "say": "We change one thing. The text says rabbit. In the KV cache, we put in the key and value of fox.",
+          "hold": 1.2
+        },
+        {
+          "say": "Your guess: rabbit, or fox?",
+          "hold": 2.2
+        },
+        {
+          "say": "The model wrote: fox.",
+          "hold": 1.4
+        },
+        {
+          "say": "With ten animals, ninety times, it always wrote the stored one. What is stored decides.",
+          "hold": 1.3
+        },
+        {
+          "say": "With only the value of fox, the model writes fox. So the value is what the model takes.",
+          "hold": 1.3
+        }
+      ]
+    },
+    {
+      "id": "again",
+      "title": "Question three: when it cannot use it",
+      "beats": [
+        {
+          "say": "When can it not use the KV cache? A key and a value come from the token and all before it. Never from later ones.",
+          "hold": 1.5
+        },
+        {
+          "say": "We change the last token. Not one number stored before it changes.",
+          "hold": 1.72
+        },
+        {
+          "say": "We change the first token of the text: Alice becomes Anna. Now most numbers of every token change.",
+          "hold": 1.72
+        },
+        {
+          "say": "The rule: same beginning, keep. Rabbit becomes fox: from the first change on, make again.",
+          "hold": 2.0
+        },
+        {
+          "say": "Back to the chapter. The same text: all keys and values are there. Only the last token asks again, with its query. The first word comes fast.",
+          "hold": 1.7
+        },
+        {
+          "say": "Now a small letter A, at the start.",
+          "hold": 1.12
+        },
+        {
+          "say": "Three tokens stay: the chat program puts them before our text.",
+          "hold": 1.35
+        },
+        {
+          "say": "All the other 2,740 must be made again, from the changed letter down. You see this as darkness. The long wait again.",
+          "hold": 1.7
+        },
+        {
+          "say": "What we take: same beginning, keep.",
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "title": "What it costs",
+      "beats": [
+        {
+          "say": "Keeping costs memory. Our chat has 12 kilobytes of text.",
+          "hold": 1.4
+        },
+        {
+          "say": "This model, larger than the tiny one, keeps about 57,000 numbers for one token. The KV cache of our chat needs 315 megabytes.",
+          "hold": 1.5
+        },
+        {
+          "say": "Each user with a different text needs its own KV cache. At most 250 such texts fit on an 80 gigabyte chip.",
+          "hold": 1.3
+        },
+        {
+          "say": "The KV cache is not learning. It is emptied later, and the model stays as it was.",
+          "hold": 1.3
+        },
+        {
+          "say": "Now we can answer the riddle.",
+          "hold": 1.1
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "The answer",
+      "beats": [
+        {
+          "say": "A new text: all keys and values are made. The long wait.",
+          "hold": 1.1
+        },
+        {
+          "say": "The next word, or the same text: the KV cache kept them. The short wait.",
+          "hold": 1.1
+        },
+        {
+          "say": "Change the beginning, and the model starts again. The long wait.",
+          "hold": 1.0
+        }
+      ]
+    }
+  ]
+}

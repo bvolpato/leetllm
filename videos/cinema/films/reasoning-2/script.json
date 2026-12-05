@@ -1,0 +1,108 @@
+{
+  "timeline": {
+    "intro": 0,
+    "pause": 0.1,
+    "gap": 0.3,
+    "tail": 5
+  },
+  "scenes": [
+    {
+      "id": "snow",
+      "title": "What carries over?",
+      "beats": [
+        {
+          "say": "Same snow. Same AI model. Two answers, thirty centimeters apart. Can one written step change the answer? That's our question about AI reasoning.",
+          "hold": 0.7
+        },
+        {
+          "say": "These are twelve selected days of new snow on Mount Rainier. Each bar shows one day's snowfall in centimeters. We want the sum of all twelve amounts.",
+          "hold": 2
+        },
+        {
+          "say": "First, what carries over from one step to the next? We gave a small language model just the numbers and asked it to add one number at a time.",
+          "hold": 0.7
+        },
+        {
+          "say": "We started the first line for it. Fifteen plus ten equals... The model wrote twenty five.",
+          "hold": 3
+        },
+        {
+          "say": "Watch that twenty five. It ends the first line, then starts the second. Add thirty three. The new running total is fifty eight.",
+          "hold": 2
+        },
+        {
+          "say": "A language model generates small pieces of text called tokens. Each piece it writes becomes part of the text available when it chooses the next one.",
+          "hold": 0.7
+        },
+        {
+          "say": "So the model can use its own writing as scratch paper. Generating these extra steps takes work while answering. That's called test time compute. The model gets no new training.",
+          "hold": 2
+        },
+        {
+          "say": "After six days, the total is one hundred twenty five. Day seven adds forty eight. What should the next total be?",
+          "hold": 5
+        },
+        {
+          "say": "One hundred seventy three. The model got it right. It kept adding and finished at two hundred eighty eight.",
+          "hold": 4
+        }
+      ]
+    },
+    {
+      "id": "edit",
+      "title": "Does the digit matter?",
+      "beats": [
+        {
+          "say": "Second, does that written digit matter? Let's go back to the line for day seven and keep the answer through one hundred seventy three. Leave out all the later lines.",
+          "hold": 2
+        },
+        {
+          "say": "We change the tens digit from seven to four. Now the line says one hundred forty three. We put that mistake there. All twelve original amounts are still in the question.",
+          "hold": 0.7
+        },
+        {
+          "say": "Same model. Same rule. Pick the most likely next token. Will it correct our mistake?",
+          "hold": 0.7
+        },
+        {
+          "say": "The next day adds eighteen. If the model uses our lower total, what number will it write?",
+          "hold": 5
+        },
+        {
+          "say": "One hundred sixty one. It starts with our altered number and adds eighteen correctly. The two totals are still thirty apart.",
+          "hold": 3
+        },
+        {
+          "say": "Both runs add the same amounts from here. Watch the gap as the totals grow.",
+          "hold": 5
+        },
+        {
+          "say": "Two hundred fifty eight. The written mistake carried all the way to the answer. That tells us the step mattered here. It doesn't reveal everything going on inside the model.",
+          "hold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "How can we check?",
+      "beats": [
+        {
+          "say": "Third, how can we check? Both last lines add up. Check only those, and you'd miss the mistake.",
+          "hold": 0.7
+        },
+        {
+          "say": "Start again from the original measurements. The first seven add up to one hundred seventy three. The last five add up to one hundred fifteen.",
+          "hold": 2
+        },
+        {
+          "say": "Together that's two hundred eighty eight. Compare day seven. Our check gives one hundred seventy three. The edited answer is already thirty short.",
+          "hold": 3
+        },
+        {
+          "say": "A written step can help a model carry a result forward. It can also carry a mistake forward. When the answer matters, check the steps against the starting facts.",
+          "hold": 0.7
+        }
+      ]
+    }
+  ]
+}

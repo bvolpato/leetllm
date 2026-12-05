@@ -1,0 +1,233 @@
+{
+  "timeline": {
+    "intro": 0,
+    "pause": 0.1,
+    "gap": 0.3,
+    "tail": 5
+  },
+  "pronounce": {
+    "strewnterry": "strewn terry",
+    "Shan": "Shahn",
+    "aroo": "a-roo"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "title": "The question",
+      "beats": [
+        {
+          "say": "A small AI model spelled strawberry like this: strewnterry. Its thinking mode was off, so it answered right away. It had one example.",
+          "hold": 0.8
+        },
+        {
+          "say": "Why? AI models like ChatGPT do not read letter by letter. They read tokens.",
+          "hold": 0.7
+        },
+        {
+          "say": "What are tokens, who makes them, and why can the same text need eleven times as many in another language?",
+          "hold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "title": "What is a token? Step one, cut",
+      "beats": [
+        {
+          "say": "Take this sentence: The kangaroo ate a strawberry.",
+          "hold": 0.4
+        },
+        {
+          "say": "Step one: cut. A program called the tokenizer cuts the text into seven pieces, before the model gets it.",
+          "hold": 0.7
+        },
+        {
+          "say": "Each piece is called a token. A token is a word, part of a word, or a symbol.",
+          "hold": 0.7
+        },
+        {
+          "say": "Strawberry is one token. Kangaroo is two tokens: kang, and aroo.",
+          "hold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "number",
+      "title": "Step two, number",
+      "beats": [
+        {
+          "say": "Step two: number. The tokenizer has a fixed list of tokens, called the vocabulary.",
+          "hold": 0.7
+        },
+        {
+          "say": "The place of a token in the vocabulary is its token ID. For strawberry, in this model, it is 72,600.",
+          "hold": 0.7
+        },
+        {
+          "say": "A token ID is only an address, like a house number: a higher number does not mean a bigger or better token.",
+          "hold": 0.7
+        },
+        {
+          "say": "Only the token IDs go into the model: seven numbers for our sentence.",
+          "hold": 0.7
+        },
+        {
+          "say": "In training, the model reads huge amounts of text as token IDs, and learns which ID comes next.",
+          "hold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "out",
+      "title": "Why it can write, and not spell",
+      "beats": [
+        {
+          "say": "The model answers with token IDs, too. The tokenizer turns them back into text.",
+          "hold": 0.7
+        },
+        {
+          "say": "So to write strawberry, the model only picks one number: 72,600.",
+          "hold": 0.7
+        },
+        {
+          "say": "But to spell it, the model needs the letters. And this number has no letters in it.",
+          "hold": 0.7
+        },
+        {
+          "say": "You can say a word and still misspell it. The model has the same problem. It can spell strawberry only from what its training text taught it.",
+          "hold": 0.7
+        },
+        {
+          "say": "Larger models learned more spellings, and are often right.",
+          "hold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "title": "The test",
+      "beats": [
+        {
+          "say": "Our small model got two hundred words to spell, in the same way. Each word was one token: only 73 right.",
+          "hold": 1.0
+        },
+        {
+          "say": "Then we put spaces between the letters. Now each letter was its own token, so the model only had to repeat the letters: all two hundred right.",
+          "hold": 1.3
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "title": "Why not words or letters?",
+      "beats": [
+        {
+          "say": "So why not always use one token for each letter? Then our sentence has 30 tokens, not seven: much more work.",
+          "hold": 0.7
+        },
+        {
+          "say": "And one token for each whole word? Then each new word would have no token ID.",
+          "hold": 0.7
+        },
+        {
+          "say": "So frequent words are one token, and other words are built from smaller tokens.",
+          "hold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "bpe",
+      "title": "Who makes the tokens?",
+      "beats": [
+        {
+          "say": "Who makes the tokens? A computer, by counting.",
+          "hold": 0.4
+        },
+        {
+          "say": "Take a tiny text: berry, berry, ferry, her, error. At the start, each letter is one token.",
+          "hold": 0.7
+        },
+        {
+          "say": "Count each pair of neighbors, side by side. E and R: five times. No other pair comes more often.",
+          "hold": 0.8
+        },
+        {
+          "say": "So join E and R. E R is now one token.",
+          "hold": 0.7
+        },
+        {
+          "say": "Count again and join again: E R R,",
+          "hold": 0.8
+        },
+        {
+          "say": "then E R R Y,",
+          "hold": 0.8
+        },
+        {
+          "say": "then berry: berry is one token.",
+          "hold": 0.9
+        },
+        {
+          "say": "The technical name is byte pair encoding: join the most frequent neighbors, again and again.",
+          "hold": 0.7
+        },
+        {
+          "say": "People choose how many joins to make: here, four.",
+          "hold": 0.7
+        },
+        {
+          "say": "Now the vocabulary is fixed: the alphabet, and our four joined tokens.",
+          "hold": 0.7
+        },
+        {
+          "say": "A new word, strawberry: the tokenizer starts with letters, and repeats the same joins. Six tokens: S, T, R, A, W, berry. So six token IDs.",
+          "hold": 1.0
+        },
+        {
+          "say": "For real tokenizers, computers count pairs in web pages, books, and much more. There, strawberry is frequent enough to be one token.",
+          "hold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "title": "Why should you care?",
+      "beats": [
+        {
+          "say": "And why should you care? AI companies often set prices and limits in tokens.",
+          "hold": 0.7
+        },
+        {
+          "say": "Here is the same short text in two languages. English: 33 tokens. Shan, a language of Myanmar: 376.",
+          "hold": 0.7
+        },
+        {
+          "say": "One likely reason: Shan was rare in the counted text, so few of its pairs were joined. Its words stay in many small tokens.",
+          "hold": 0.7
+        },
+        {
+          "say": "So check an AI model when it spells or counts letters. And expect some languages to cost more.",
+          "hold": 0.7
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "The answer",
+      "beats": [
+        {
+          "say": "So: text is cut into tokens, and only token IDs go into the model.",
+          "hold": 0.7
+        },
+        {
+          "say": "Why strewnterry? For strawberry, the model got one number and no letters. It spelled from memory, and made a mistake.",
+          "hold": 0.7
+        },
+        {
+          "say": "You read letters. AI models read tokens.",
+          "hold": 0.7
+        }
+      ]
+    }
+  ]
+}

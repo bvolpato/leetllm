@@ -1,0 +1,265 @@
+{
+  "timeline": {
+    "intro": 0,
+    "pause": 0.1,
+    "gap": 0.3,
+    "tail": 3
+  },
+  "pronounce": {},
+  "scenes": [
+    {
+      "id": "hook",
+      "title": "The riddle",
+      "beats": [
+        {
+          "say": "A small AI model gets a sentence: Everyone loves the comedian Robin.",
+          "hold": 1.0
+        },
+        {
+          "say": "The last word is Robin. What comes next? Hood? Williams?",
+          "hold": 1.5
+        },
+        {
+          "say": "The model writes: Williams. But stop half way and read it the same way. The guess is Hood. Robin Hood.",
+          "hold": 0.55
+        },
+        {
+          "say": "How does Hood become Williams? With a transformer: the letter T in ChatGPT.",
+          "hold": 0.45000000000000007
+        },
+        {
+          "say": "Think of a transformer as a tower. Each floor is called a layer.",
+          "hold": 0.45000000000000007
+        },
+        {
+          "say": "Three questions. How do words become numbers? What happens in each layer? How does the next word come out?",
+          "hold": 1.0
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "title": "Question one: how words become numbers",
+      "beats": [
+        {
+          "say": "Question one. The sentence is cut into pieces, called tokens. Here, each word is one token.",
+          "hold": 0.9
+        },
+        {
+          "say": "Each token has its own list of 768 numbers, learned in training from text. This number for Robin is 0.23.",
+          "hold": 0.55
+        },
+        {
+          "say": "These lights are the list: one light for each number. Such a list is called a vector.",
+          "hold": 0.55
+        },
+        {
+          "say": "Each place also has a list: first, second, third. It is added to the vector, number by number. So each vector says: which token, and where.",
+          "hold": 0.7500000000000001
+        },
+        {
+          "say": "Now we have five vectors, at the foot of the tower.",
+          "hold": 1.0
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "title": "Question two: what happens in each layer",
+      "beats": [
+        {
+          "say": "Question two. We follow the last vector, the vector of Robin: the next word comes after it.",
+          "hold": 0.7
+        },
+        {
+          "say": "We ask: if the model ended here, which word comes next?",
+          "hold": 0.5
+        },
+        {
+          "say": "The sign shows its guess; question three explains how.",
+          "hold": 0.35
+        },
+        {
+          "say": "On the ground, the guess is Robin. The vector holds only its own token and place. It needs the others.",
+          "hold": 0.65
+        },
+        {
+          "say": "All five vectors go up into layer one. First, attention: a token takes information from earlier tokens.",
+          "hold": 0.9
+        },
+        {
+          "say": "Robin takes information from each of them. The amber beam carries it from comedian to Robin.",
+          "hold": 0.7500000000000001
+        },
+        {
+          "say": "What Robin takes is added to its vector. A little of comedian is in it now. The guess is still Robin.",
+          "hold": 0.85
+        },
+        {
+          "say": "Second, the feed-forward network. It looks at no other token.",
+          "hold": 0.65
+        },
+        {
+          "say": "Think of 3,072 learned rules. Each checks a pattern. The better the vector fits it, the more of that rule’s change we add.",
+          "hold": 1.2
+        },
+        {
+          "say": "814 rules fit the vector of Robin. Together, they turn the sign: Hood.",
+          "hold": 1.4
+        },
+        {
+          "say": "Look at one light of the new vector. Its number is a sum of four: token, plus place, plus attention, plus feed-forward network.",
+          "hold": 1.2
+        },
+        {
+          "say": "All five new vectors go up into layer two. The same two steps, with other learned numbers.",
+          "hold": 1.0
+        },
+        {
+          "say": "Layer six, half way: still Hood.",
+          "hold": 0.9
+        },
+        {
+          "say": "The vectors go on up. Layer eleven: Williams. Layer twelve, the top: Williams.",
+          "hold": 1.3
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "title": "Two tests",
+      "beats": [
+        {
+          "say": "But why Williams, and not Hood? We tried about 330 sentences and show this one, in two tests.",
+          "hold": 0.55
+        },
+        {
+          "say": "Test one. We cut the beam from comedian to Robin, in all twelve layers. Every other link stays open. Later shares can change.",
+          "hold": 0.65
+        },
+        {
+          "say": "What does the top sign say now?",
+          "hold": 1.5
+        },
+        {
+          "say": "Hood.",
+          "hold": 1.2
+        },
+        {
+          "say": "Cut the beam from any other word: Williams.",
+          "hold": 1.0
+        },
+        {
+          "say": "Back to comedian, all twelve cut. Open only one layer: still Hood.",
+          "hold": 1.2
+        },
+        {
+          "say": "Restore that beam in any six layers: Williams.",
+          "hold": 1.2
+        },
+        {
+          "say": "So attention brings comedian to Robin, layer after layer.",
+          "hold": 0.55
+        },
+        {
+          "say": "Test two. The beams stay. We switch off the feed-forward network for Robin, in all twelve layers.",
+          "hold": 0.9
+        },
+        {
+          "say": "The sign says: we.",
+          "hold": 1.4
+        },
+        {
+          "say": "So here, Williams needs both.",
+          "hold": 1.0
+        }
+      ]
+    },
+    {
+      "id": "token",
+      "title": "Question three: how the next word comes out",
+      "beats": [
+        {
+          "say": "Question three. The vector of Robin goes up to the roof. There, the model rescales it.",
+          "hold": 0.9500000000000001
+        },
+        {
+          "say": "The model compares it with a list for each possible token: the lists of question one.",
+          "hold": 0.65
+        },
+        {
+          "say": "Multiply number by number, add up: one score for each token.",
+          "hold": 1.3
+        },
+        {
+          "say": "The scores become shares of 100 percent: the higher, the larger.",
+          "hold": 0.55
+        },
+        {
+          "say": "A probability tells us how likely a token is to come next.",
+          "hold": 0.55
+        },
+        {
+          "say": "Williams has the largest probability: 75 percent.",
+          "hold": 0.55
+        },
+        {
+          "say": "We applied the same last step early. Half way, Hood had 99.5 percent.",
+          "hold": 1.2
+        },
+        {
+          "say": "Here, the token with the largest probability is chosen, and added to the text.",
+          "hold": 1.4
+        },
+        {
+          "say": "Then everything starts again, and again: Robin Williams, but he's also a great actor.",
+          "hold": 1.0499999999999998
+        },
+        {
+          "say": "And with outlaw in place of comedian?",
+          "hold": 0.85
+        },
+        {
+          "say": "Everyone loves the outlaw Robin Hood, but he's also a bad guy.",
+          "hold": 1.35
+        },
+        {
+          "say": "So the text is not ready at the start. It is made one token at a time.",
+          "hold": 1.0499999999999998
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "title": "How large",
+      "beats": [
+        {
+          "say": "A large transformer can have more than 100 layers.",
+          "hold": 1.0
+        },
+        {
+          "say": "Likely is not the same as true.",
+          "hold": 1.0
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "The answer",
+      "beats": [
+        {
+          "say": "Each token gets a vector. Attention and the feed-forward network change it. Here, at the top, the token with the largest probability is chosen.",
+          "hold": 0.9
+        },
+        {
+          "say": "Robin takes in comedian, layer by layer. The network works on that.",
+          "hold": 1.0
+        },
+        {
+          "say": "For every new token, one climb through the transformer.",
+          "hold": 0.6
+        }
+      ]
+    }
+  ]
+}

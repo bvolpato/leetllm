@@ -1,0 +1,1 @@
+A harbor report describes a blue tower and a designer who wants a gold one on a postcard. Follow the word “gold” into two fictional AI summaries. Decide which answer each line supports and what the report leaves open.

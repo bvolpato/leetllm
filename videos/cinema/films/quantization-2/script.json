@@ -1,0 +1,209 @@
+{
+  "timeline": {
+    "intro": 0,
+    "gap": 0.3,
+    "pause": 0.1,
+    "tail": 4
+  },
+  "pronounce": {},
+  "scenes": [
+    {
+      "id": "hook",
+      "title": "Eight legs or four?",
+      "beats": [
+        {
+          "say": "Count the legs. How many does a spider have?",
+          "hold": 2.65
+        },
+        {
+          "say": "We ask a small AI model. Eight. Now we round the numbers inside it. This is called quantization.",
+          "hold": 1.45
+        },
+        {
+          "say": "We ask the same question. Four legs, it says. Look again. The spider still has eight.",
+          "hold": 1.45
+        },
+        {
+          "say": "How do we read a rounded weight back? How much space does rounding save? And how can we keep more detail?",
+          "hold": 1.45
+        }
+      ]
+    },
+    {
+      "id": "ruler",
+      "title": "What fits in four bits?",
+      "beats": [
+        {
+          "say": "Those numbers inside the model are called weights. They help choose the next token. A token is a piece of text, like a word or part of a word.",
+          "hold": 1.49
+        },
+        {
+          "say": "Where can we put all those weights? Say we have only four switches for each one.",
+          "hold": 1.49
+        },
+        {
+          "say": "Each switch can be off or on. That is one bit.",
+          "hold": 1.49
+        },
+        {
+          "say": "One switch gives two choices. Two switches give four. Three give eight. How many do four switches give?",
+          "hold": 1.49
+        },
+        {
+          "say": "Sixteen. So we can mark sixteen places on a ruler. Each place gets a code.",
+          "hold": 1.49
+        },
+        {
+          "say": "Here is our own small example. The marks are one tenth apart. We call that distance the scale.",
+          "hold": 1.49
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "title": "Round it and read it back",
+      "beats": [
+        {
+          "say": "One of our weights is 0.36. Which mark is closer? 0.3, or 0.4?",
+          "hold": 1.45
+        },
+        {
+          "say": "It is closer to 0.4. So we move it to that mark.",
+          "hold": 1.45
+        },
+        {
+          "say": "Four steps from zero. We keep the code for four.",
+          "hold": 1.45
+        },
+        {
+          "say": "Now read it back. Four times the scale, 0.1, gives 0.4.",
+          "hold": 1.45
+        },
+        {
+          "say": "We lost a little. We wanted 0.36. We got 0.4. The error is 0.04.",
+          "hold": 1.45
+        },
+        {
+          "say": "Suppose we lost the ruler. We have the code for four. Can we tell how big the weight was?",
+          "hold": 1.45
+        },
+        {
+          "say": "No. Four steps of a different size give a different number. We have to keep the scale too.",
+          "hold": 1.45
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "title": "What takes less space?",
+      "beats": [
+        {
+          "say": "Here is why people do it. Imagine eight billion weights, each stored in sixteen bits.",
+          "hold": 0.8
+        },
+        {
+          "say": "Eight bits make one byte. Two bytes per weight. That is sixteen gigabytes.",
+          "hold": 0.8
+        },
+        {
+          "say": "At four bits each, two weights fit in one byte. The codes take just four gigabytes.",
+          "hold": 0.8
+        },
+        {
+          "say": "Same number of weights. We used fewer bits for each one. The scales take some extra space.",
+          "hold": 0.8
+        },
+        {
+          "say": "Less memory can make the difference between a model that fits on your computer and one that does not.",
+          "hold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "group",
+      "title": "One large weight",
+      "beats": [
+        {
+          "say": "But look what one large weight can do. Our ruler goes down to minus 0.8.",
+          "hold": 1.45
+        },
+        {
+          "say": "Suppose it must reach minus eight. Still sixteen marks. Now they are one whole unit apart.",
+          "hold": 1.45
+        },
+        {
+          "say": "Where does 0.36 go this time?",
+          "hold": 1.45
+        },
+        {
+          "say": "To zero. Many small numbers can disappear into that one mark.",
+          "hold": 1.45
+        },
+        {
+          "say": "Let one group of weights use a wide ruler. Give the others a finer one. We have to store more scales.",
+          "hold": 1.45
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "title": "Two tests in the same model",
+      "beats": [
+        {
+          "say": "We tested this in the small model from the start. One of its tables holds more than three million weights.",
+          "hold": 2.14
+        },
+        {
+          "say": "Here are the first two hundred and fifty six. A light goes out when a weight becomes zero.",
+          "hold": 2.14
+        },
+        {
+          "say": "Four bits, one scale for the whole table. Across that table, about ninety eight percent go to zero.",
+          "hold": 2.14
+        },
+        {
+          "say": "Start again with the original weights. Still four bits. Now we use one scale per group of thirty two. About twelve percent go to zero.",
+          "hold": 2.14
+        },
+        {
+          "say": "A separate test. Start from the originals each time. Round all the big tables in groups of thirty two. Ask about the spider.",
+          "hold": 2.14
+        },
+        {
+          "say": "Four bits per code. On this question, still eight legs.",
+          "hold": 2.14
+        },
+        {
+          "say": "Three bits. Only eight marks on each ruler. Now the answer is four legs.",
+          "hold": 2.14
+        },
+        {
+          "say": "Here we always take the most likely next piece of text. Rounding can change which one comes first.",
+          "hold": 2.14
+        },
+        {
+          "say": "Try four bits again. Ask about an adult spider. The original still says eight. The rounded model now says six.",
+          "hold": 1.8
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "The trade-off",
+      "beats": [
+        {
+          "say": "Here we pick the nearest mark. Store the code. Keep the scale too. To read the weight back, multiply.",
+          "hold": 1.51
+        },
+        {
+          "say": "Fewer bits save space. Smaller groups can keep more detail.",
+          "hold": 1.51
+        },
+        {
+          "say": "Test the questions you care about. At three bits, the answer lost four legs. The spider kept all eight.",
+          "hold": 1.51
+        }
+      ]
+    }
+  ]
+}
