@@ -5,6 +5,8 @@ import {
   renameSync,
   existsSync,
   mkdirSync,
+  readdirSync,
+  rmSync,
   unlinkSync,
 } from 'node:fs';
 import assert from 'node:assert/strict';
@@ -186,51 +188,55 @@ for (const name of process.argv.slice(2)) {
       ].join('\n');
     })
     .join('\n');
-  mkdirSync(path.join(out, gallery), { recursive: true });
+  const galleryDir = path.join(out, gallery);
+  mkdirSync(galleryDir, { recursive: true });
   write(base + '.vtt', 'WEBVTT\n\n' + vtt + '\n');
   const meta = base + '.ffmeta';
   write(meta, ';FFMETADATA1\ntitle=LeetLLM · ' + title + ' (' + quality + ')\n' + metadata + '\n');
   const tmp = base + '.part.mp4';
-  cmd('ffmpeg', [
-    '-v',
-    'error',
-    '-y',
-    '-i',
-    movie,
-    '-i',
-    base + '.vtt',
-    '-i',
-    meta,
-    '-map',
-    '0:v:0',
-    '-map',
-    '0:a:0',
-    '-map',
-    '1:s:0',
-    '-map_metadata',
-    '2',
-    '-map_chapters',
-    '2',
-    '-c:v',
-    'copy',
-    '-c:a',
-    'copy',
-    '-c:s',
-    'mov_text',
-    '-metadata:s:s:0',
-    'language=eng',
-    '-metadata:s:s:0',
-    'handler_name=English',
-    '-disposition:s:0',
-    '0',
-    ...fix,
-    '-movie_timescale',
-    repair ? '48000' : '1000',
-    '-movflags',
-    '+faststart',
-    tmp,
-  ]);
-  unlinkSync(meta);
+  try {
+    cmd('ffmpeg', [
+      '-v',
+      'error',
+      '-y',
+      '-i',
+      movie,
+      '-i',
+      base + '.vtt',
+      '-i',
+      meta,
+      '-map',
+      '0:v:0',
+      '-map',
+      '0:a:0',
+      '-map',
+      '1:s:0',
+      '-map_metadata',
+      '2',
+      '-map_chapters',
+      '2',
+      '-c:v',
+      'copy',
+      '-c:a',
+      'copy',
+      '-c:s',
+      'mov_text',
+      '-metadata:s:s:0',
+      'language=eng',
+      '-metadata:s:s:0',
+      'handler_name=English',
+      '-disposition:s:0',
+      '0',
+      ...fix,
+      '-movie_timescale',
+      repair ? '48000' : '1000',
+      '-movflags',
+      '+faststart',
+      tmp,
+    ]);
+  } finally {
+    rmSync(meta, { force: true });
+  }
   const p = probe(tmp);
   if (repair) {
     const original = times(movie),
@@ -290,9 +296,12 @@ for (const name of process.argv.slice(2)) {
     '2',
     base + '.jpg',
   ]);
+  for (const old of readdirSync(galleryDir)) {
+    if (old.endsWith('.png')) unlinkSync(path.join(galleryDir, old));
+  }
   for (const ch of chapters) {
     const t = ((ch.start + ch.end) / 2000).toFixed(3);
-    const file = path.join(out, gallery, 'film_t' + t.padStart(7, '0') + '.png');
+    const file = path.join(galleryDir, 'film_t' + t.padStart(7, '0') + '.png');
     cmd('ffmpeg', ['-v', 'error', '-y', '-ss', t, '-i', tmp, '-frames:v', '1', file]);
   }
   renameSync(tmp, base + '.mp4');

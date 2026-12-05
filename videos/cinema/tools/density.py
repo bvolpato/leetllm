@@ -11,14 +11,33 @@ if len(sys.argv) < 2:
     sys.exit(__doc__)
 film = sys.argv[1]
 base = STUDIO / 'films' / film
-script = json.load(open(base / 'script.json')); timing = json.load(open(base / 'timing.json'))
-terms = json.load(open(base / 'terms.json')) if (base / 'terms.json').exists() else []
-total = sum(s.get('duration', 0) for s in timing.get('scenes', [])) or None
+script = json.loads((base / 'script.json').read_text(encoding='utf-8'))
+timing = json.loads((base / 'timing.json').read_text(encoding='utf-8'))
+terms = json.loads((base / 'terms.json').read_text(encoding='utf-8')) if (base / 'terms.json').exists() else []
+
+
+def total_seconds(data):
+    scenes = data.get('scenes', [])
+    if not scenes:
+        return None
+    if all(s.get('duration') is not None for s in scenes):
+        return sum(s['duration'] for s in scenes) or None
+    now = data.get('lead', 0.6)
+    gap = data.get('gap', 0.4)
+    for s in scenes:
+        if s.get('start') is not None:
+            now = s['start']
+        for b in s.get('beats', []):
+            now += b.get('duration', 0) + b.get('hold', 0)
+        now += gap
+    return (now + data.get('tail', 0)) or None
+
+
+total = total_seconds(timing)
 bad = []; words_all = 0; numbers_all = 0; n = 0; seen = {}
 NUM = re.compile(r'\b(\d[\d,.]*|one half|half|hundred|thousand|million|billion|percent)\b', re.I)
 for s in script['scenes']:
     w = sum(len(b['say'].split()) for b in s['beats']); words_all += w
-    scene = next((t for t in timing.get('scenes', []) if t.get('id') == s['id']), {})
     hold = sum(b.get('hold', 0) for b in s['beats'])
     numbers = sum(len([m for m in NUM.findall(b['say']) if m[:1].isdigit()]) for b in s['beats']); numbers_all += numbers
     print(f"{s['id']:10} {w:4} words, {numbers:3} numbers, rests {hold:.1f} s")

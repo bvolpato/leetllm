@@ -17,11 +17,14 @@ const endMs = Math.round((last * 1000) / fps);
 const lines = rows.filter((r) => r.start >= startMs && r.end <= endMs);
 const spoken = scenes
   .filter((s) => ['attention', 'feed', 'repeat'].includes(s.id))
-  .flatMap((s) => s.beats.map((b) => b.say));
+  .flatMap((s) => s.beats.map((b) => b.say.trim()));
 assert.equal(lines.map((c) => c.text.replaceAll('\n', ' ')).join(' '), spoken.join(' '));
 
 const stamp = (ms) => new Date(ms - startMs).toISOString().slice(11, 23);
-const captions = lines.map((r) => stamp(r.start) + ' --> ' + stamp(r.end) + '\n' + r.text);
+const escapeVtt = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+const captions = lines.map(
+  (r) => stamp(r.start) + ' --> ' + stamp(r.end) + '\n' + escapeVtt(r.text),
+);
 writeFileSync(clip + '.vtt', 'WEBVTT\n\n' + captions.join('\n\n') + '\n');
 const seconds = (last - first) / fps;
 const tmp = clip + '.part.mp4';

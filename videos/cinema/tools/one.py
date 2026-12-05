@@ -18,31 +18,39 @@ if len(sys.argv) < 2:
     sys.exit(__doc__)
 tickets = FARM / 'gpu.lock.wait'; tickets.mkdir(parents=True, exist_ok=True)
 start = time.time(); mine = tickets / f'{start:.3f}-{os.getpid()}'; mine.touch()
-lock = open(FARM / 'gpu.lock', 'w')
+lock = open(FARM / 'gpu.lock', 'a')
 def first():
     for t in sorted(tickets.iterdir()):
-        pid = int(t.name.split('-')[1])
+        parts = t.name.split('-')
+        if len(parts) < 2 or not parts[1].isdigit():
+            continue
+        pid = int(parts[1])
         try:
             os.kill(pid, 0)
         except ProcessLookupError:
             t.unlink(missing_ok=True); continue
+        except PermissionError:
+            pass
         return pid == os.getpid()
     return True
 try:
-    while True:
-        if first():
-            try:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB); break
-            except BlockingIOError:
-                pass
-        time.sleep(1)
+    try:
+        while True:
+            if first():
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB); break
+                except BlockingIOError:
+                    pass
+            time.sleep(1)
+    finally:
+        mine.unlink(missing_ok=True)
+    waited = time.time() - start
+    if waited > 5:
+        print(f'one.py: waited {waited:.0f} s for the turn', file=sys.stderr)
+    try:
+        code = subprocess.call(['nice', '-n', '10', *sys.argv[1:]])
+    finally:
+        fcntl.flock(lock, fcntl.LOCK_UN)
 finally:
-    mine.unlink(missing_ok=True)
-waited = time.time() - start
-if waited > 5:
-    print(f'one.py: waited {waited:.0f} s for the turn', file=sys.stderr)
-try:
-    code = subprocess.call(['nice', '-n', '10', *sys.argv[1:]])
-finally:
-    fcntl.flock(lock, fcntl.LOCK_UN)
+    lock.close()
 sys.exit(code)

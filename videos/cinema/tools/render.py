@@ -60,16 +60,21 @@ def odd(path):
 class Lock:
     """One render at a time. Who waits longest is next: each one that waits has a ticket, a file with the time and its process."""
     def __init__(self, path):
-        self.file = open(path, 'w')
+        self.file = open(path, 'a')
         self.tickets = Path(str(path) + '.wait'); self.tickets.mkdir(exist_ok=True)
 
     def first(self):
         for ticket in sorted(self.tickets.iterdir()):
-            pid = int(ticket.name.split('-')[1])
+            parts = ticket.name.split('-')
+            if len(parts) < 2 or not parts[1].isdigit():
+                continue
+            pid = int(parts[1])
             try:
                 os.kill(pid, 0)
             except ProcessLookupError:
                 ticket.unlink(missing_ok=True); continue
+            except PermissionError:
+                pass
             return pid == os.getpid()
         return True
 
@@ -161,6 +166,8 @@ def main():
     with wave.open(str(work / 'narration.wav')) as w:
         whole = w.getnframes() / w.getframerate()
     first, last = (float(x) for x in a.range.split(':')) if a.range else (0, whole)
+    if first < 0 or last <= first:
+        sys.exit(f'invalid range {first:g}:{last:g}')
     total = round(last * fps) - round(first * fps)
     step = round(a.part * fps)
     edges = list(range(round(first * fps), round(last * fps), step)) + [round(last * fps)]
@@ -170,7 +177,8 @@ def main():
     cli = library / 'dist/cli.js'
     # A look at the whole film first: a film where one shot lies over all others is not drawn.
     pre = parts / 'pre'
-    if not pre.exists() and last - first > 60:
+    if not (pre / '.ok').exists() and last - first > 60:
+        shutil.rmtree(pre, ignore_errors=True)
         times = [first + (k + 0.5) * (last - first) / 16 for k in range(16)]
         with lock:
             subprocess.run(['node', str(cli), 'film', 'film.ts', '--look', 'midnight', '--quality', 'draft', '--out', str(pre), '--frame', ','.join(f'{t:.3f}' for t in times), '--width', '480'], cwd=work, capture_output=True, text=True, timeout=1500)
@@ -179,14 +187,16 @@ def main():
         say(f'a look at {len(shots)} moments: {same} are like the one before')
         if len(shots) < 16 or same > 9:
             sys.exit('the film does not change, or a moment cannot be drawn: look at ' + str(pre))
+        (pre / '.ok').touch()
     for n, (i, j) in enumerate(zip(edges, edges[1:])):
         out = parts / f'p{i:06d}.mp4'
         if out.exists() and probe(out) == j - i:
             continue
         for attempt in range(4):
             tmp = parts / 'tmp'; tmp.mkdir(exist_ok=True)
+            part_jobs = 1 if attempt >= 2 else a.jobs
             cmd = ['nice', '-n', '10', 'node', str(cli), 'film', 'film.ts', '--look', 'midnight', '--quality', quality, '--fps', str(fps), '--width', str(width), '--backend', 'cpu',
-                   '--range', f'{i / fps:.6f}:{j / fps:.6f}', '--name', f'p{i:06d}', '--out', str(tmp)] + (['--jobs', str(a.jobs)] if a.jobs > 1 else [])
+                   '--range', f'{i / fps:.6f}:{j / fps:.6f}', '--name', f'p{i:06d}', '--out', str(tmp)] + (['--jobs', str(part_jobs)] if part_jobs > 1 else [])
             with lock:
                 start = time.time()
                 try:
@@ -197,7 +207,6 @@ def main():
             count = probe(made) if made.exists() else 0
             if run.returncode or count != j - i:
                 say(f'part {n + 1}: exit {run.returncode}, {count} of {j - i} frames'); print((run.stdout + run.stderr)[-1500:], flush=True)
-                if attempt == 1: cmd_jobs = a.jobs; a.jobs = 1
                 continue
             strange = odd(made)
             if strange and attempt < 3:

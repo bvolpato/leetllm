@@ -235,6 +235,7 @@ function openFilm(){
  get('facts').querySelector('summary').textContent=film===lesson?'Math and notes':'About this experiment'
  get('watch').hidden=film.name!=='preview'
  get('photos').parentElement.hidden=!film.stills.length
+ get('photos').parentElement.querySelector('summary').textContent=film.height+'p stills'
  document.title=film.title+' · LeetLLM Cinema'
  Array.from(get('library').children).forEach((b,k)=>b.setAttribute('aria-current',String(topics[k]===topic(film))))
  v.pause()
@@ -247,7 +248,7 @@ function openFilm(){
  get('subs').href=film.name+'.vtt'
  get('name').textContent=film.title
  get('quality').textContent=film.quality+' · '+film.height+'p · '+film.fps+' fps'
- get('facts').hidden=!(film.notes||film.detail)
+ get('facts').hidden=!(film.notes||film.detail||film.subsets||film.steps||film.birthdays)
  get('facts').open=false
  get('layers').hidden=!film.subsets
  if(film.subsets)tally()
@@ -280,7 +281,7 @@ function openFilm(){
    get('back').onclick=()=>{v.currentTime=task.chapter/1000;v.play().catch(()=>{});v.scrollIntoView({block:'center'})}
  }
  const library=get('library'),current=library.querySelector('[aria-current=true]')
- if(current.offsetTop<library.scrollTop || current.offsetTop+current.offsetHeight>library.scrollTop+library.clientHeight)library.scrollTop=current.offsetTop-library.clientHeight/2
+ if(current&&(current.offsetTop<library.scrollTop || current.offsetTop+current.offsetHeight>library.scrollTop+library.clientHeight))library.scrollTop=current.offsetTop-library.clientHeight/2
  get('transcript').replaceChildren(...film.rows.map(row=>{
    const b=tag('button')
    b.append(tag('time',clock(row.start)),document.createTextNode(row.text))
@@ -311,7 +312,11 @@ openFilm()
 if(active===lesson){
  const id=new URLSearchParams(location.search).get('chapter')
  const chapter=lesson.chapters.find(c=>c.id===id)
- if(chapter)v.currentTime=chapter.start/1000
+ if(chapter){
+  const jump=()=>{if(active!==lesson)return;v.currentTime=chapter.start/1000;highlight()}
+  if(v.readyState>=1)jump()
+  else{v.addEventListener('loadedmetadata',jump,{once:true});jump()}
+ }
 }
 </script>
 </html>

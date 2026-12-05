@@ -21,6 +21,10 @@ slug, movie = sys.argv[1], sys.argv[2]
 out = CACHE / 'viewers' / slug
 out.mkdir(parents=True, exist_ok=True)
 frames = out / 'frames'; frames.mkdir(exist_ok=True)
+for old in frames.glob('*.jpg'):
+    old.unlink()
+for old in out.glob('sheet-*.jpg'):
+    old.unlink()
 STEP = 1.5
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', movie, '-vf', f'fps=1/{STEP},scale=640:360:flags=area', str(frames / '%04d.jpg'), '-q:v', '3'], check=True)
 pics = sorted(frames.glob('*.jpg'))

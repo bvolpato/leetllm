@@ -201,9 +201,12 @@ for (const [i, c] of cuts.entries()) {
     i + '.mov',
   );
 }
+const escapeVtt = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 const vtt =
   'WEBVTT\n\n' +
-  rows.map((r) => stamp(r.start) + ' --> ' + stamp(r.end) + '\n' + r.text).join('\n\n') +
+  rows
+    .map((r) => stamp(r.start) + ' --> ' + stamp(r.end) + '\n' + escapeVtt(r.text))
+    .join('\n\n') +
   '\n';
 const metadata = chapters
   .map((c) =>
