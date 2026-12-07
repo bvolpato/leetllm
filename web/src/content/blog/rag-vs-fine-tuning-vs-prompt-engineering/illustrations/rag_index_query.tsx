@@ -144,13 +144,40 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Nodes
-    drawNode(nV24.x, nV24.y, nV24.w, nV24.h, 'Docs v2.4', 'archived fp16 note', c.textSecondary, true)
+    drawNode(
+        nV24.x,
+        nV24.y,
+        nV24.w,
+        nV24.h,
+        'Docs v2.4',
+        'archived fp16 note',
+        c.textSecondary,
+        true,
+    )
     drawNode(nV25.x, nV25.y, nV25.w, nV25.h, 'Docs v2.5', 'active fp8 default', green)
     drawNode(nVer.x, nVer.y, nVer.w, nVer.h, 'Version Filter', 'version = v2.5', warm)
     drawNode(nAcl.x, nAcl.y, nAcl.w, nAcl.h, 'Caller ACL', 'repo permissions', blue)
     drawNode(nCtx.x, nCtx.y, nCtx.w, nCtx.h, 'Context Window', 'clean evidence', green)
-    drawNode(nDropV24.x, nDropV24.y, nDropV24.w, nDropV24.h, 'v2.4 dropped', 'archived excluded', red, true)
-    drawNode(nDropAcl.x, nDropAcl.y, nDropAcl.w, nDropAcl.h, 'Private dropped', 'no caller access', red, true)
+    drawNode(
+        nDropV24.x,
+        nDropV24.y,
+        nDropV24.w,
+        nDropV24.h,
+        'v2.4 dropped',
+        'archived excluded',
+        red,
+        true,
+    )
+    drawNode(
+        nDropAcl.x,
+        nDropAcl.y,
+        nDropAcl.w,
+        nDropAcl.h,
+        'Private dropped',
+        'no caller access',
+        red,
+        true,
+    )
 
     return f.render()
 }

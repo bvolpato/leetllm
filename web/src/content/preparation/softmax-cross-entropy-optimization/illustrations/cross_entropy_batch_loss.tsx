@@ -21,10 +21,7 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // ── Main curve plot: L = -ln(p) ─────────────────────────────────────────
-    const plot = fig.plot(
-        { x: 82, y: 66, width: 682, height: 222 },
-        { x: [0, 1], y: [0, 3.2] },
-    )
+    const plot = fig.plot({ x: 82, y: 66, width: 682, height: 222 }, { x: [0, 1], y: [0, 3.2] })
     plot.axes({
         xTicks: [0, 0.25, 0.5, 0.75, 1.0],
         yTicks: [0, 1, 2, 3],

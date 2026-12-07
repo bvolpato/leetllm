@@ -170,12 +170,17 @@ export function create(theme: ThemeMode = 'dark') {
             width: 60,
         })
     }
-    fig.text((leftX + rightX) / 2, axisY + 42, 'Elapsed time from acoustic speech end (identical stage durations)', {
-        size: 12,
-        color: muted,
-        align: 'center',
-        width: 480,
-    })
+    fig.text(
+        (leftX + rightX) / 2,
+        axisY + 42,
+        'Elapsed time from acoustic speech end (identical stage durations)',
+        {
+            size: 12,
+            color: muted,
+            align: 'center',
+            width: 480,
+        },
+    )
 
     return fig.render()
 }

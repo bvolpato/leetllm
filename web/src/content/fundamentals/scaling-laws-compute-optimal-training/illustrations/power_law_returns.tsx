@@ -28,15 +28,7 @@ export function create(theme: ThemeMode = 'dark') {
         xTicks: compute,
         yTicks: [2.8, 2.9, 3.0],
         xFormat: (v) =>
-            v === 1
-                ? '1×'
-                : v < 5
-                  ? '3.16×'
-                  : v === 10
-                    ? '10×'
-                    : v < 50
-                      ? '31.6×'
-                      : '100×',
+            v === 1 ? '1×' : v < 5 ? '3.16×' : v === 10 ? '10×' : v < 50 ? '31.6×' : '100×',
         yFormat: (v) => v.toFixed(1),
         xLabel: 'Compute multiplier C (log scale)',
         yLabel: 'Cross-entropy loss L(C)',

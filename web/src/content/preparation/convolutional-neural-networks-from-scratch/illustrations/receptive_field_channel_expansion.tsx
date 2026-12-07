@@ -10,9 +10,23 @@ export const height = 516
 const stages = [
     { operation: 'input', channels: 3, side: 224, field: 1, jump: 1, tone: 'green' as ToneName },
     { operation: 'conv 3×3', channels: 16, side: 222, field: 3, jump: 1, tone: 'cyan' as ToneName },
-    { operation: 'conv 3×3', channels: 32, side: 220, field: 5, jump: 1, tone: 'purple' as ToneName },
+    {
+        operation: 'conv 3×3',
+        channels: 32,
+        side: 220,
+        field: 5,
+        jump: 1,
+        tone: 'purple' as ToneName,
+    },
     { operation: 'pool 2×2', channels: 32, side: 110, field: 6, jump: 2, tone: 'warm' as ToneName },
-    { operation: 'conv 3×3', channels: 64, side: 108, field: 10, jump: 2, tone: 'blue' as ToneName },
+    {
+        operation: 'conv 3×3',
+        channels: 64,
+        side: 108,
+        field: 10,
+        jump: 2,
+        tone: 'blue' as ToneName,
+    },
 ]
 
 let checkedSide = stages[0]!.side
@@ -191,9 +205,7 @@ export function create(theme: ThemeMode = 'dark') {
     ] as const
 
     const yBase = 442
-    const boxes = volumes.map((v, i) =>
-        drawIsoBlock(v.x, yBase, v.face, v.depth, ringColors[i]!),
-    )
+    const boxes = volumes.map((v, i) => drawIsoBlock(v.x, yBase, v.face, v.depth, ringColors[i]!))
 
     // Stage labels above and tensor shapes below
     stages.forEach((st, i) => {

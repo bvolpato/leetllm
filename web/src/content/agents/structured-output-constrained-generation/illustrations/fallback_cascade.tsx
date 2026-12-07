@@ -49,9 +49,7 @@ const illustration = defineIllustration((c) => {
                     },
                     {
                         id: 'stop',
-                        label: (
-                            <div style={{ whiteSpace: 'nowrap' }}>refusal / filter</div>
-                        ),
+                        label: <div style={{ whiteSpace: 'nowrap' }}>refusal / filter</div>,
                         detail: 'halt retries safely',
                         tone: 'critical',
                     },

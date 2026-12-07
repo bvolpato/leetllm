@@ -15,7 +15,12 @@ export function create(theme: ThemeMode = 'dark') {
     const red = fig.tone('red')
     const warm = fig.tone('warm')
 
-    fig.text(122, 20, 'Strict JSON Schema', { size: 15.5, weight: 700, color: blue, align: 'center' })
+    fig.text(122, 20, 'Strict JSON Schema', {
+        size: 15.5,
+        weight: 700,
+        color: blue,
+        align: 'center',
+    })
     fig.rect(14, 42, 218, 272, {
         fill: tint(blue, c.bg, theme === 'light' ? 0.07 : 0.12),
         stroke: blue,
@@ -36,7 +41,12 @@ export function create(theme: ThemeMode = 'dark') {
         fig.text(28, r.y + 20, r.v, { size: 15, mono: true, color: c.textSecondary })
     }
 
-    fig.text(508, 20, 'Five Validation Inputs & Outcomes', { size: 15.5, weight: 700, color: c.textPrimary, align: 'center' })
+    fig.text(508, 20, 'Five Validation Inputs & Outcomes', {
+        size: 15.5,
+        weight: 700,
+        color: c.textPrimary,
+        align: 'center',
+    })
 
     const cases = [
         { input: 'include_gates = true', ok: true, rule: 'bool' },
@@ -51,7 +61,11 @@ export function create(theme: ThemeMode = 'dark') {
         const cy = y + 22
         const tone = item.ok ? green : red
 
-        fig.arrow(234, Math.min(290, Math.max(70, cy)), 272, cy, { color: tone, width: 1.6, head: 6 })
+        fig.arrow(234, Math.min(290, Math.max(70, cy)), 272, cy, {
+            color: tone,
+            width: 1.6,
+            head: 6,
+        })
 
         fig.rect(276, y, 220, 44, {
             fill: tint(c.borderSubtle, c.bg, theme === 'light' ? 0.3 : 0.28),
@@ -69,7 +83,12 @@ export function create(theme: ThemeMode = 'dark') {
             strokeWidth: 1.5,
             radius: 6,
         })
-        fig.text(575, cy, item.ok ? 'Accept' : 'Reject', { size: 15, weight: 700, color: tone, align: 'center' })
+        fig.text(575, cy, item.ok ? 'Accept' : 'Reject', {
+            size: 15,
+            weight: 700,
+            color: tone,
+            align: 'center',
+        })
         fig.text(628, cy, item.rule, { size: 15, color: c.textSecondary })
     })
 
@@ -80,7 +99,12 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.4,
         radius: 7,
     })
-    fig.text(201, 377, '1. Schema valid', { size: 15.5, weight: 700, color: green, align: 'center' })
+    fig.text(201, 377, '1. Schema valid', {
+        size: 15.5,
+        weight: 700,
+        color: green,
+        align: 'center',
+    })
     fig.arrow(292, 377, 352, 377, { color: warm, width: 1.8, head: 6.5 })
     fig.rect(356, 358, 294, 38, {
         fill: tint(warm, c.bg, theme === 'light' ? 0.12 : 0.18),
@@ -88,7 +112,12 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.5,
         radius: 7,
     })
-    fig.text(503, 377, '2. Host still checks role', { size: 15.5, weight: 700, color: warm, align: 'center' })
+    fig.text(503, 377, '2. Host still checks role', {
+        size: 15.5,
+        weight: 700,
+        color: warm,
+        align: 'center',
+    })
 
     return fig.render()
 }

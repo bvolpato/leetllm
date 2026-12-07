@@ -194,15 +194,22 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Dimension braces below
     const codeEnd = stripX + 8 * blockW + 7 * blockGap
-    fig.brace(stripX, stripY + stripH + 6, codeEnd, stripY + stripH + 6, '8 × 8 B = 64 code bytes (128 × 4-bit)', {
-        side: 1,
-        depth: 8,
-        color: blue,
-        labelColor: blue,
-        labelSize: 13,
-        labelGap: 14,
-        weight: 600,
-    })
+    fig.brace(
+        stripX,
+        stripY + stripH + 6,
+        codeEnd,
+        stripY + stripH + 6,
+        '8 × 8 B = 64 code bytes (128 × 4-bit)',
+        {
+            side: 1,
+            depth: 8,
+            color: blue,
+            labelColor: blue,
+            labelSize: 13,
+            labelGap: 14,
+            weight: 600,
+        },
+    )
     fig.brace(scaleX, stripY + stripH + 6, scaleX + scaleW, stripY + stripH + 6, '1 scale', {
         side: 1,
         depth: 8,

@@ -22,7 +22,12 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.4,
         radius: 8,
     })
-    fig.text(223, 38, 'Timestep t → FiLM / AdaGN', { size: 15.5, weight: 700, color: warm, align: 'center' })
+    fig.text(223, 38, 'Timestep t → FiLM / AdaGN', {
+        size: 15.5,
+        weight: 700,
+        color: warm,
+        align: 'center',
+    })
 
     fig.rect(400, 14, 274, 48, {
         fill: tint(purple, c.bg, theme === 'light' ? 0.1 : 0.16),
@@ -30,18 +35,57 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.4,
         radius: 8,
     })
-    fig.text(537, 38, 'Text c → Cross-Attn K, V', { size: 15.5, weight: 700, color: purple, align: 'center' })
+    fig.text(537, 38, 'Text c → Cross-Attn K, V', {
+        size: 15.5,
+        weight: 700,
+        color: purple,
+        align: 'center',
+    })
 
     fig.arrow(223, 62, 223, 88, { color: warm, width: 1.4, dash: '3 3', head: 5.5 })
     fig.arrow(537, 62, 537, 88, { color: purple, width: 1.4, dash: '3 3', head: 5.5 })
 
     fig.math(118, 92, 'z_t \\to \\textbf{Encoder}', { size: 15.5, color: blue, align: 'center' })
-    fig.math(642, 92, '\\textbf{Decoder} \\to \\hat{\\epsilon}', { size: 15.5, color: green, align: 'center' })
+    fig.math(642, 92, '\\textbf{Decoder} \\to \\hat{\\epsilon}', {
+        size: 15.5,
+        color: green,
+        align: 'center',
+    })
 
     const levels = [
-        { y: 112, h: 62, encX: 16, decX: 556, w: 188, res: '64×64 · 320d', enc: 'Down 1', dec: 'Up 1', skip: 'Skip 64×64' },
-        { y: 202, h: 62, encX: 54, decX: 534, w: 172, res: '32×32 · 640d', enc: 'Down 2', dec: 'Up 2', skip: 'Skip 32×32' },
-        { y: 292, h: 58, encX: 92, decX: 512, w: 156, res: '16×16 · 1280d', enc: 'Down 3', dec: 'Up 3', skip: '' },
+        {
+            y: 112,
+            h: 62,
+            encX: 16,
+            decX: 556,
+            w: 188,
+            res: '64×64 · 320d',
+            enc: 'Down 1',
+            dec: 'Up 1',
+            skip: 'Skip 64×64',
+        },
+        {
+            y: 202,
+            h: 62,
+            encX: 54,
+            decX: 534,
+            w: 172,
+            res: '32×32 · 640d',
+            enc: 'Down 2',
+            dec: 'Up 2',
+            skip: 'Skip 32×32',
+        },
+        {
+            y: 292,
+            h: 58,
+            encX: 92,
+            decX: 512,
+            w: 156,
+            res: '16×16 · 1280d',
+            enc: 'Down 3',
+            dec: 'Up 3',
+            skip: '',
+        },
     ]
 
     levels.forEach((lv, i) => {
@@ -51,8 +95,18 @@ export function create(theme: ThemeMode = 'dark') {
             strokeWidth: 1.6,
             radius: 8,
         })
-        fig.text(lv.encX + lv.w / 2, lv.y + 20, lv.enc, { size: 15.5, weight: 700, color: blue, align: 'center' })
-        fig.text(lv.encX + lv.w / 2, lv.y + 44, lv.res, { size: 15, mono: true, color: c.textPrimary, align: 'center' })
+        fig.text(lv.encX + lv.w / 2, lv.y + 20, lv.enc, {
+            size: 15.5,
+            weight: 700,
+            color: blue,
+            align: 'center',
+        })
+        fig.text(lv.encX + lv.w / 2, lv.y + 44, lv.res, {
+            size: 15,
+            mono: true,
+            color: c.textPrimary,
+            align: 'center',
+        })
 
         fig.rect(lv.decX, lv.y, lv.w, lv.h, {
             fill: tint(green, c.bg, theme === 'light' ? 0.09 + i * 0.03 : 0.14 + i * 0.04),
@@ -60,8 +114,18 @@ export function create(theme: ThemeMode = 'dark') {
             strokeWidth: 1.6,
             radius: 8,
         })
-        fig.text(lv.decX + lv.w / 2, lv.y + 20, lv.dec, { size: 15.5, weight: 700, color: green, align: 'center' })
-        fig.text(lv.decX + lv.w / 2, lv.y + 44, lv.res, { size: 15, mono: true, color: c.textPrimary, align: 'center' })
+        fig.text(lv.decX + lv.w / 2, lv.y + 20, lv.dec, {
+            size: 15.5,
+            weight: 700,
+            color: green,
+            align: 'center',
+        })
+        fig.text(lv.decX + lv.w / 2, lv.y + 44, lv.res, {
+            size: 15,
+            mono: true,
+            color: c.textPrimary,
+            align: 'center',
+        })
 
         if (lv.skip) {
             const skipY = lv.y + lv.h / 2
@@ -74,7 +138,12 @@ export function create(theme: ThemeMode = 'dark') {
                 strokeWidth: 1,
                 radius: 12,
             })
-            fig.text((x1 + x2) / 2, skipY, lv.skip, { size: 15, weight: 700, color: purple, align: 'center' })
+            fig.text((x1 + x2) / 2, skipY, lv.skip, {
+                size: 15,
+                weight: 700,
+                color: purple,
+                align: 'center',
+            })
         }
 
         if (i < 2) {
@@ -103,8 +172,17 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 2,
         radius: 10,
     })
-    fig.text(bnX + bnW / 2, bnY + 21, 'Bottleneck (16×16)', { size: 15.5, weight: 700, color: warm, align: 'center' })
-    fig.text(bnX + bnW / 2, bnY + 45, 'Global Self + Cross-Attn', { size: 15, color: c.textPrimary, align: 'center' })
+    fig.text(bnX + bnW / 2, bnY + 21, 'Bottleneck (16×16)', {
+        size: 15.5,
+        weight: 700,
+        color: warm,
+        align: 'center',
+    })
+    fig.text(bnX + bnW / 2, bnY + 45, 'Global Self + Cross-Attn', {
+        size: 15,
+        color: c.textPrimary,
+        align: 'center',
+    })
 
     fig.arrow(170, 350, bnX - 2, bnY + 31, { color: blue, width: 1.8, head: 6 })
     fig.arrow(bnX + bnW + 2, bnY + 31, 590, 350, { color: warm, width: 1.8, head: 6 })

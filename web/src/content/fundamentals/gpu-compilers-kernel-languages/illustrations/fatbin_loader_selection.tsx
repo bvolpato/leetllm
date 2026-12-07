@@ -89,10 +89,15 @@ export function create(theme: ThemeMode = 'dark') {
     box(colL, 308, 220, nh, 'Module load fails', 'CUDA_ERROR_NO_BINARY_FOR_GPU', red)
 
     // Summary note under left flow
-    fig.text(24, 388, 'Fast path hits cubin directly; PTX fallback preserves forward compatibility.', {
-        size: 12,
-        color: c.textSecondary,
-    })
+    fig.text(
+        24,
+        388,
+        'Fast path hits cubin directly; PTX fallback preserves forward compatibility.',
+        {
+            size: 12,
+            color: c.textSecondary,
+        },
+    )
 
     // === Vertical hairline divider ===
     fig.line(482, 20, 482, height - 20, { color: c.borderSubtle, width: 1 })

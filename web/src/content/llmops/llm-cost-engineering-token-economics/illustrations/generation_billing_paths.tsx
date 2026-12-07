@@ -86,10 +86,7 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textPrimary,
     })
 
-    const plot = fig.plot(
-        { x: 444, y: 58, width: 318, height: 304 },
-        { x: [0, 5], y: [0, 13.6] },
-    )
+    const plot = fig.plot({ x: 444, y: 58, width: 318, height: 304 }, { x: [0, 5], y: [0, 13.6] })
     plot.axes({
         yTicks: [0, 4, 8, 12],
         yFormat: (v) => `$${v}`,

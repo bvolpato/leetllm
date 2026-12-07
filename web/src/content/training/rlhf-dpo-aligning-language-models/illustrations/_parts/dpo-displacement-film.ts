@@ -58,7 +58,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
 
             const [mainArea, footerArea] = kit.area.rows([3.0, 0.9], 24)
             const [leftCol, rightCol] = mainArea!.columns([1.45, 1.0], 48)
-            const title = kit.heading('DPO likelihood displacement: margin climbs while chosen falls')
+            const title = kit.heading(
+                'DPO likelihood displacement: margin climbs while chosen falls',
+            )
 
             // Left plot: log-ratio trajectories across states 0..3
             const pLeft = leftCol!.left + 96
@@ -177,14 +179,16 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 nodes.push(
                     dot(13, 'green').at(cx, cyC),
                     dot(13, 'red').at(cx, cyR),
-                    text(
-                        `Chosen: ${curC >= 0 ? '+' : '−'}${Math.abs(curC).toFixed(2)}`,
-                        { font: 'mono', size: 24, color: 'green' },
-                    ).moveTo([pLeft + 170, mainArea!.top + 60]),
-                    text(
-                        `Rejected: −${Math.abs(curR).toFixed(2)}`,
-                        { font: 'mono', size: 24, color: 'red' },
-                    ).moveTo([pLeft + 470, mainArea!.top + 60]),
+                    text(`Chosen: ${curC >= 0 ? '+' : '−'}${Math.abs(curC).toFixed(2)}`, {
+                        font: 'mono',
+                        size: 24,
+                        color: 'green',
+                    }).moveTo([pLeft + 170, mainArea!.top + 60]),
+                    text(`Rejected: −${Math.abs(curR).toFixed(2)}`, {
+                        font: 'mono',
+                        size: 24,
+                        color: 'red',
+                    }).moveTo([pLeft + 470, mainArea!.top + 60]),
                 )
 
                 // Right margin bars growing as each state is reached
@@ -230,10 +234,13 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 column(
                     [
                         text('State 0 → 1: Healthy early DPO step', { size: 30, color: 'green' }),
-                        text('Chosen rises above reference (+0.30) while rejected drops (−0.40), margin = 0.70.', {
-                            size: 25,
-                            color: 'dim',
-                        }),
+                        text(
+                            'Chosen rises above reference (+0.30) while rejected drops (−0.40), margin = 0.70.',
+                            {
+                                size: 25,
+                                color: 'dim',
+                            },
+                        ),
                     ],
                     { gap: 10, align: 'center' },
                 ),
@@ -248,10 +255,13 @@ export function createFilm(theme: ThemeMode = 'dark') {
                             size: 30,
                             color: 'red',
                         }),
-                        text('Chosen falls below reference (−0.60), yet DPO loss keeps improving because rejected falls faster (−2.10).', {
-                            size: 25,
-                            color: 'ink',
-                        }),
+                        text(
+                            'Chosen falls below reference (−0.60), yet DPO loss keeps improving because rejected falls faster (−2.10).',
+                            {
+                                size: 25,
+                                color: 'ink',
+                            },
+                        ),
                     ],
                     { gap: 10, align: 'center' },
                 ),
@@ -266,10 +276,13 @@ export function createFilm(theme: ThemeMode = 'dark') {
                             '\\Delta = \\log\\frac{\\pi_\\theta(y_w)}{\\pi_{\\text{ref}}(y_w)} - \\log\\frac{\\pi_\\theta(y_l)}{\\pi_{\\text{ref}}(y_l)} = (-0.60) - (-2.10) = +1.50',
                             { size: 28, color: 'purple' },
                         ),
-                        text('Monitor log π_θ(y_w) directly alongside margin so chosen likelihood does not silently decay.', {
-                            size: 24,
-                            color: 'dim',
-                        }),
+                        text(
+                            'Monitor log π_θ(y_w) directly alongside margin so chosen likelihood does not silently decay.',
+                            {
+                                size: 24,
+                                color: 'dim',
+                            },
+                        ),
                     ],
                     { gap: 10, align: 'center' },
                 ),

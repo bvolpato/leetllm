@@ -78,7 +78,12 @@ export function create(theme: ThemeMode = 'dark') {
             })
             fig.text(x + ch.w / 2, y + 16, ch.text, {
                 size: 13,
-                color: ch.kind === 'flip' ? red : ch.kind === 'match' ? c.textPrimary : c.textSecondary,
+                color:
+                    ch.kind === 'flip'
+                        ? red
+                        : ch.kind === 'match'
+                          ? c.textPrimary
+                          : c.textSecondary,
                 align: 'center',
                 weight: ch.kind === 'other' ? 500 : 700,
             })

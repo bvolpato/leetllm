@@ -92,8 +92,19 @@ const illustration = defineIllustration((c) => {
                     <Column gap={12}>
                         <Column gap={5}>
                             <Row justify="space-between" align="center" width={388}>
-                                <TextLabel c={c} text="Step 3 prompt (no eviction yet)" fontSize={12} fontWeight={700} />
-                                <TextLabel c={c} text="3/3 live slots" fontSize={11} color={c.textMuted} mono />
+                                <TextLabel
+                                    c={c}
+                                    text="Step 3 prompt (no eviction yet)"
+                                    fontSize={12}
+                                    fontWeight={700}
+                                />
+                                <TextLabel
+                                    c={c}
+                                    text="3/3 live slots"
+                                    fontSize={11}
+                                    color={c.textMuted}
+                                    mono
+                                />
                             </Row>
                             <StackedBar
                                 c={c}
@@ -101,8 +112,18 @@ const illustration = defineIllustration((c) => {
                                 height={32}
                                 showLegend={false}
                                 segments={[
-                                    { label: 'Pinned Prefix', value: 26, color: cPrefix, valueLabel: 'Prefix' },
-                                    { label: 'Live t1..t3', value: 48, color: cLive, valueLabel: 't1 | t2 | t3' },
+                                    {
+                                        label: 'Pinned Prefix',
+                                        value: 26,
+                                        color: cPrefix,
+                                        valueLabel: 'Prefix',
+                                    },
+                                    {
+                                        label: 'Live t1..t3',
+                                        value: 48,
+                                        color: cLive,
+                                        valueLabel: 't1 | t2 | t3',
+                                    },
                                     { label: 'Free', value: 26, color: cHeadroom, valueLabel: '' },
                                 ]}
                             />
@@ -110,8 +131,19 @@ const illustration = defineIllustration((c) => {
 
                         <Column gap={5}>
                             <Row justify="space-between" align="center" width={388}>
-                                <TextLabel c={c} text="Step 5 prompt (t1, t2 evicted)" fontSize={12} fontWeight={700} />
-                                <TextLabel c={c} text="bounded tokens" fontSize={11} color={c.textMuted} mono />
+                                <TextLabel
+                                    c={c}
+                                    text="Step 5 prompt (t1, t2 evicted)"
+                                    fontSize={12}
+                                    fontWeight={700}
+                                />
+                                <TextLabel
+                                    c={c}
+                                    text="bounded tokens"
+                                    fontSize={11}
+                                    color={c.textMuted}
+                                    mono
+                                />
                             </Row>
                             <StackedBar
                                 c={c}
@@ -119,16 +151,36 @@ const illustration = defineIllustration((c) => {
                                 height={32}
                                 showLegend={false}
                                 segments={[
-                                    { label: 'Pinned Prefix', value: 26, color: cPrefix, valueLabel: 'Prefix' },
-                                    { label: 'Summary', value: 18, color: cSummary, valueLabel: 'Sum' },
-                                    { label: 'Live t3..t5', value: 48, color: cLive, valueLabel: 't3 | t4 | t5' },
+                                    {
+                                        label: 'Pinned Prefix',
+                                        value: 26,
+                                        color: cPrefix,
+                                        valueLabel: 'Prefix',
+                                    },
+                                    {
+                                        label: 'Summary',
+                                        value: 18,
+                                        color: cSummary,
+                                        valueLabel: 'Sum',
+                                    },
+                                    {
+                                        label: 'Live t3..t5',
+                                        value: 48,
+                                        color: cLive,
+                                        valueLabel: 't3 | t4 | t5',
+                                    },
                                     { label: 'Free', value: 8, color: cHeadroom, valueLabel: '' },
                                 ]}
                             />
                         </Column>
 
                         <Row gap={8} align="center" justify="space-between" width={388}>
-                            <BadgePill c={c} text="KV Prefix Hit Zone (26%)" tone="green" fontSize={11} />
+                            <BadgePill
+                                c={c}
+                                text="KV Prefix Hit Zone (26%)"
+                                tone="green"
+                                fontSize={11}
+                            />
                             <TextLabel
                                 c={c}
                                 text="| Re-prefill boundary"
@@ -140,9 +192,24 @@ const illustration = defineIllustration((c) => {
                         </Row>
 
                         <Row gap={12} wrap>
-                            <TextLabel c={c} text="Prefix: system + repo + goal" fontSize={12} color={getReadableToneColor('green', c)} />
-                            <TextLabel c={c} text="Sum: [t1] attn.py:84" fontSize={12} color={getReadableToneColor('purple', c)} />
-                            <TextLabel c={c} text="Live k=3: t3, t4, t5" fontSize={12} color={getReadableToneColor('blue', c)} />
+                            <TextLabel
+                                c={c}
+                                text="Prefix: system + repo + goal"
+                                fontSize={12}
+                                color={getReadableToneColor('green', c)}
+                            />
+                            <TextLabel
+                                c={c}
+                                text="Sum: [t1] attn.py:84"
+                                fontSize={12}
+                                color={getReadableToneColor('purple', c)}
+                            />
+                            <TextLabel
+                                c={c}
+                                text="Live k=3: t3, t4, t5"
+                                fontSize={12}
+                                color={getReadableToneColor('blue', c)}
+                            />
                         </Row>
                     </Column>
                 </Card>

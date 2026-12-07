@@ -96,8 +96,7 @@ export function create(theme: ThemeMode = 'dark') {
                 radius: 6,
             })
 
-            const ink =
-                count === 0 ? c.textMuted : getReadableTextColor(fill, c, c.bg)
+            const ink = count === 0 ? c.textMuted : getReadableTextColor(fill, c, c.bg)
             fig.text(x + cellW / 2, y + cellH / 2, String(count), {
                 size: 20,
                 weight: count === 0 ? 400 : 700,
@@ -149,7 +148,14 @@ export function create(theme: ThemeMode = 'dark') {
     const metrics = [
         { cx: 0.5, label: 'Observed', tex: 'p_o = 6/8', value: 0.75, text: '0.750', color: blue },
         { cx: 1.5, label: 'Chance', tex: 'p_e = 23/64', value: 0.359, text: '0.359', color: muted },
-        { cx: 2.5, label: 'Kappa', tex: '\\kappa = 25/41', value: 0.61, text: '0.610', color: green },
+        {
+            cx: 2.5,
+            label: 'Kappa',
+            tex: '\\kappa = 25/41',
+            value: 0.61,
+            text: '0.610',
+            color: green,
+        },
     ]
     const barW = 54
     for (const m of metrics) {

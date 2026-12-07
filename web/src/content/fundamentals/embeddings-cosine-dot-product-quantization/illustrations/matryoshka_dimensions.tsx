@@ -122,7 +122,10 @@ export function create(theme: ThemeMode = 'dark') {
         weight: 700,
     })
 
-    const geo = fig.plot({ x: 294, y: 74, width: 170, height: 170 }, { x: [-0.18, 1.28], y: [-0.18, 1.28] })
+    const geo = fig.plot(
+        { x: 294, y: 74, width: 170, height: 170 },
+        { x: [-0.18, 1.28], y: [-0.18, 1.28] },
+    )
     geo.axes({
         xTicks: [0, 1],
         yTicks: [0, 1],
@@ -189,9 +192,19 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Mini legend
-    fig.rect(rx + 4, 46, 12, 12, { fill: tint(c.textMuted, c.bg, 0.25), stroke: c.textSecondary, strokeWidth: 1.2, radius: 2 })
+    fig.rect(rx + 4, 46, 12, 12, {
+        fill: tint(c.textMuted, c.bg, 0.25),
+        stroke: c.textSecondary,
+        strokeWidth: 1.2,
+        radius: 2,
+    })
     fig.text(rx + 22, 52, '2D prefix', { size: 14, color: c.textSecondary, weight: 600 })
-    fig.rect(rx + 120, 46, 12, 12, { fill: tint(green, c.bg, isDark ? 0.42 : 0.28), stroke: green, strokeWidth: 1.5, radius: 2 })
+    fig.rect(rx + 120, 46, 12, 12, {
+        fill: tint(green, c.bg, isDark ? 0.42 : 0.28),
+        stroke: green,
+        strokeWidth: 1.5,
+        radius: 2,
+    })
     fig.text(rx + 138, 52, 'Full 4D', { size: 14, color: green, weight: 700 })
 
     const barPlot = fig.plot({ x: rx, y: 74, width: rw, height: 224 }, { x: [0, 1.66], y: [0, 3] })

@@ -116,11 +116,56 @@ export function create(theme: ThemeMode = 'dark') {
     fig.math(613, bMid - 18, String.raw`\times 2e`, { size: 13, color: warm, align: 'center' })
     fig.math(433, bMid - 18, String.raw`\times 1`, { size: 13, color: purple, align: 'center' })
 
-    node(col1, bTop, 178, 72, blue, String.raw`\tfrac{\partial L}{\partial w_p} = 4`, String.raw`2 \times x_p`, true)
-    node(col1, bBot, 178, 72, cyan, String.raw`\tfrac{\partial L}{\partial w_q} = 2`, String.raw`2 \times x_q`, true)
-    node(col2, bMid, 128, 76, purple, String.raw`\tfrac{\partial L}{\partial \hat{y}} = 2`, String.raw`2 \times 1`, true)
-    node(col3, bMid, 128, 76, warm, String.raw`\tfrac{\partial L}{\partial e} = 2`, String.raw`1 \times 2e`, true)
-    node(col4, bMid, 120, 76, critical, String.raw`\tfrac{\partial L}{\partial L} = 1`, String.raw`\text{loss seed}`, true)
+    node(
+        col1,
+        bTop,
+        178,
+        72,
+        blue,
+        String.raw`\tfrac{\partial L}{\partial w_p} = 4`,
+        String.raw`2 \times x_p`,
+        true,
+    )
+    node(
+        col1,
+        bBot,
+        178,
+        72,
+        cyan,
+        String.raw`\tfrac{\partial L}{\partial w_q} = 2`,
+        String.raw`2 \times x_q`,
+        true,
+    )
+    node(
+        col2,
+        bMid,
+        128,
+        76,
+        purple,
+        String.raw`\tfrac{\partial L}{\partial \hat{y}} = 2`,
+        String.raw`2 \times 1`,
+        true,
+    )
+    node(
+        col3,
+        bMid,
+        128,
+        76,
+        warm,
+        String.raw`\tfrac{\partial L}{\partial e} = 2`,
+        String.raw`1 \times 2e`,
+        true,
+    )
+    node(
+        col4,
+        bMid,
+        120,
+        76,
+        critical,
+        String.raw`\tfrac{\partial L}{\partial L} = 1`,
+        String.raw`\text{loss seed}`,
+        true,
+    )
 
     return fig.render()
 }

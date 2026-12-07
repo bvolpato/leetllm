@@ -155,14 +155,21 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Brace showing failure collapse
-    fig.brace(startX, gY + spanH + 8, owX + owW, gY + spanH + 8, 'Commits to rainb → whole word fails', {
-        side: 1,
-        depth: 9,
-        color: red,
-        labelColor: red,
-        labelSize: 13,
-        weight: 600,
-    })
+    fig.brace(
+        startX,
+        gY + spanH + 8,
+        owX + owW,
+        gY + spanH + 8,
+        'Commits to rainb → whole word fails',
+        {
+            side: 1,
+            depth: 9,
+            color: red,
+            labelColor: red,
+            labelSize: 13,
+            weight: 600,
+        },
+    )
 
     // ─── TRACK 2: Valid split in vocab (never explored) ───
     const vY = 266
@@ -232,14 +239,21 @@ export function create(theme: ThemeMode = 'dark') {
         weight: 700,
     })
 
-    fig.brace(startX, vY + spanH + 8, bowX + bowW, vY + spanH + 8, 'Exact cover in vocabulary, unreachable greedily', {
-        side: 1,
-        depth: 9,
-        color: green,
-        labelColor: green,
-        labelSize: 13,
-        weight: 600,
-    })
+    fig.brace(
+        startX,
+        vY + spanH + 8,
+        bowX + bowW,
+        vY + spanH + 8,
+        'Exact cover in vocabulary, unreachable greedily',
+        {
+            side: 1,
+            depth: 9,
+            color: green,
+            labelColor: green,
+            labelSize: 13,
+            weight: 600,
+        },
+    )
 
     return fig.render()
 }

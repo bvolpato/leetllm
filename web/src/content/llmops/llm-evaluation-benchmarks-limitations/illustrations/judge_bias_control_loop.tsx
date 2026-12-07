@@ -105,16 +105,7 @@ export function create(theme: ThemeMode = 'dark') {
         align: 'left',
     })
 
-    drawBox(
-        440,
-        308,
-        296,
-        86,
-        'Stable: Concise',
-        'Calibrate accuracy vs humans',
-        green,
-        true,
-    )
+    drawBox(440, 308, 296, 86, 'Stable: Concise', 'Calibrate accuracy vs humans', green, true)
 
     return fig.render()
 }

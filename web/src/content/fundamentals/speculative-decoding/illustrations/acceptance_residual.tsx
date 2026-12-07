@@ -177,12 +177,10 @@ export function create(theme: ThemeMode = 'dark') {
         '\\min(q,p) + Z\\,r = [0.40, 0.30, 0.10] + 0.20\\,[0, 1, 0] = [0.40, 0.50, 0.10] = p',
         { size: 16, color: c.textPrimary },
     )
-    fig.text(
-        24,
-        sepY + 88,
-        'Naive resample on rejection shifts target to [0.48, 0.40, 0.12]',
-        { size: 14.5, color: c.textSecondary },
-    )
+    fig.text(24, sepY + 88, 'Naive resample on rejection shifts target to [0.48, 0.40, 0.12]', {
+        size: 14.5,
+        color: c.textSecondary,
+    })
 
     return fig.render()
 }

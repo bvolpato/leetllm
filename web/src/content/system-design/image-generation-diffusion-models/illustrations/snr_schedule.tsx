@@ -73,7 +73,11 @@ export function create(theme: ThemeMode = 'dark') {
         noiPts.push([t, Math.sqrt(1 - ab)])
     }
 
-    plot.fillArea(sigPts, { fill: green, fillOpacity: theme === 'light' ? 0.09 : 0.1, smooth: true })
+    plot.fillArea(sigPts, {
+        fill: green,
+        fillOpacity: theme === 'light' ? 0.09 : 0.1,
+        smooth: true,
+    })
     plot.fillArea(noiPts, { fill: red, fillOpacity: theme === 'light' ? 0.08 : 0.09, smooth: true })
     plot.smoothCurve(sigPts, { color: green, width: 2.8 })
     plot.smoothCurve(noiPts, { color: red, width: 2.8 })
@@ -87,14 +91,19 @@ export function create(theme: ThemeMode = 'dark') {
         dash: '4 4',
     })
     plot.point(crossT, crossY, { color: warm, r: 5.5 })
-    fig.callout([plot.px(crossT), plot.py(crossY) - 8], [plot.px(500), plot.py(0.96)], 'SNR = 1.0 (ᾱ = 0.5)', {
-        color: warm,
-        labelColor: warm,
-        size: 15.5,
-        weight: 700,
-        align: 'center',
-        bend: 0,
-    })
+    fig.callout(
+        [plot.px(crossT), plot.py(crossY) - 8],
+        [plot.px(500), plot.py(0.96)],
+        'SNR = 1.0 (ᾱ = 0.5)',
+        {
+            color: warm,
+            labelColor: warm,
+            size: 15.5,
+            weight: 700,
+            align: 'center',
+            bend: 0,
+        },
+    )
 
     // Direct curve labels well separated from crossover
     fig.math(plot.px(120), plot.py(0.84), '\\text{Signal }\\sqrt{\\bar{\\alpha}_t}', {

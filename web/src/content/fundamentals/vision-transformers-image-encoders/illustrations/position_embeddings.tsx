@@ -287,15 +287,22 @@ export function create(theme: ThemeMode = 'dark') {
     }
 
     // Curly braces below left 3 cols and right 3 cols
-    fig.brace(rX, rY + 2 * rc + rg + 6, rX + 3 * rc + 2 * rg, rY + 2 * rc + rg + 6, 'y\\cdot\\theta', {
-        side: 1,
-        depth: 8,
-        color: blue,
-        labelColor: blue,
-        tex: true,
-        labelSize: 14,
-        labelGap: 14,
-    })
+    fig.brace(
+        rX,
+        rY + 2 * rc + rg + 6,
+        rX + 3 * rc + 2 * rg,
+        rY + 2 * rc + rg + 6,
+        'y\\cdot\\theta',
+        {
+            side: 1,
+            depth: 8,
+            color: blue,
+            labelColor: blue,
+            tex: true,
+            labelSize: 14,
+            labelGap: 14,
+        },
+    )
     fig.brace(
         rX + 3 * (rc + rg),
         rY + 2 * rc + rg + 6,

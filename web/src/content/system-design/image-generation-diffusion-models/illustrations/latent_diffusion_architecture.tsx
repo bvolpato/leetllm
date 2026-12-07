@@ -16,20 +16,43 @@ export function create(theme: ThemeMode = 'dark') {
     const warm = fig.tone('warm')
     const red = fig.tone('red')
 
-    const box = (x: number, y: number, w: number, h: number, tone: string, title: string, sub: string) => {
+    const box = (
+        x: number,
+        y: number,
+        w: number,
+        h: number,
+        tone: string,
+        title: string,
+        sub: string,
+    ) => {
         fig.rect(x, y, w, h, {
             fill: tint(tone, c.bg, theme === 'light' ? 0.08 : 0.14),
             stroke: tint(tone, c.bg, 0.65),
             strokeWidth: 1.5,
             radius: 8,
         })
-        fig.text(x + w / 2, y + 22, title, { size: 15.5, weight: 700, color: tone, align: 'center' })
-        fig.text(x + w / 2, y + 48, sub, { size: 15, mono: true, color: c.textPrimary, align: 'center' })
+        fig.text(x + w / 2, y + 22, title, {
+            size: 15.5,
+            weight: 700,
+            color: tone,
+            align: 'center',
+        })
+        fig.text(x + w / 2, y + 48, sub, {
+            size: 15,
+            mono: true,
+            color: c.textPrimary,
+            align: 'center',
+        })
     }
 
     fig.text(102, 20, '1. Compress', { size: 15.5, weight: 700, color: purple, align: 'center' })
     fig.text(324, 20, '2. Forward Noise', { size: 15.5, weight: 700, color: warm, align: 'center' })
-    fig.text(586, 20, '3. Denoise & Loss', { size: 15.5, weight: 700, color: blue, align: 'center' })
+    fig.text(586, 20, '3. Denoise & Loss', {
+        size: 15.5,
+        weight: 700,
+        color: blue,
+        align: 'center',
+    })
 
     // Stage 1
     box(14, 46, 176, 68, blue, 'RGB Image x', '512×512×3')
@@ -75,7 +98,12 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 2,
         radius: 9,
     })
-    fig.text(580, 170, 'Denoiser (U-Net/DiT)', { size: 15.5, weight: 700, color: blue, align: 'center' })
+    fig.text(580, 170, 'Denoiser (U-Net/DiT)', {
+        size: 15.5,
+        weight: 700,
+        color: blue,
+        align: 'center',
+    })
     fig.math(580, 202, '\\hat{\\epsilon} = \\epsilon_\\theta(z_t, t, c)', {
         size: 16,
         color: c.textPrimary,

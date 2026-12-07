@@ -194,12 +194,11 @@ export function create(theme: ThemeMode = 'dark') {
     }
 
     // Bottom formula under bands
-    fig.math(
-        180,
-        396,
-        String.raw`P(\text{cand}) = 1 - (1 - s^4)^8 \approx 67.5\%\;(s=0.60)`,
-        { size: 14, color: muted, align: 'center' },
-    )
+    fig.math(180, 396, String.raw`P(\text{cand}) = 1 - (1 - s^4)^8 \approx 67.5\%\;(s=0.60)`, {
+        size: 14,
+        color: muted,
+        align: 'center',
+    })
 
     // Arrow from LSH collisions to verification stage
     fig.arrow(348, 180, 382, 180, { color: cyan, width: 2.2, head: 8 })
@@ -319,7 +318,12 @@ export function create(theme: ThemeMode = 'dark') {
         width: 2,
     })
     fig.text(cBoxX + 47, gTop + 89, 'C', { size: 15, weight: 700, color: green, align: 'center' })
-    fig.text(cBoxX + 47, gTop + 108, 'KEEP', { size: 14, weight: 700, color: green, align: 'center' })
+    fig.text(cBoxX + 47, gTop + 108, 'KEEP', {
+        size: 14,
+        weight: 700,
+        color: green,
+        align: 'center',
+    })
 
     fig.text(rx, 396, 'Keep A + C (67% unique yield).', {
         size: 14,

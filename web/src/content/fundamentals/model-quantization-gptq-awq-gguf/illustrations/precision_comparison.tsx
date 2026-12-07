@@ -210,18 +210,13 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Crisp callout highlighting the 15x spike at 2-bit (arrow sweeps right, text sits cleanly left!)
-    fig.callout(
-        [plot.px(2.15), plot.py(0.7)],
-        [plot.px(1.52), plot.py(0.84)],
-        '15× jump',
-        {
-            color: toneColors[2],
-            size: 14,
-            weight: 700,
-            align: 'right',
-            bend: -0.15,
-        },
-    )
+    fig.callout([plot.px(2.15), plot.py(0.7)], [plot.px(1.52), plot.py(0.84)], '15× jump', {
+        color: toneColors[2],
+        size: 14,
+        weight: 700,
+        align: 'right',
+        bend: -0.15,
+    })
 
     fig.text(602, 360, 'x₀ = [2, 1, −1, 0.2]', {
         size: 14,

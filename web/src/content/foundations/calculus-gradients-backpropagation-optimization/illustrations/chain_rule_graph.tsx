@@ -48,12 +48,17 @@ export function create(theme: ThemeMode = 'dark') {
         fig.math(cx, cy + 16, tex, { size: 13.5, color: c.textSecondary, align: 'center' })
     }
 
-    fig.text(width / 2, 22, 'Reverse-mode gradient splits across both branches and sums at shared weight w', {
-        size: 14,
-        weight: 600,
-        color: c.textSecondary,
-        align: 'center',
-    })
+    fig.text(
+        width / 2,
+        22,
+        'Reverse-mode gradient splits across both branches and sums at shared weight w',
+        {
+            size: 14,
+            weight: 600,
+            color: c.textSecondary,
+            align: 'center',
+        },
+    )
 
     // Non-overlapping horizontal layout (width 780):
     // Shared w: [12..148] (cx=80, w=136)
@@ -102,7 +107,15 @@ export function create(theme: ThemeMode = 'dark') {
     // Nodes
     node(703, midY, 130, 78, critical, 'Loss', String.raw`L=1,\;\tfrac{\partial L}{\partial L}=1`)
     node(558, midY, 100, 78, warm, 'Error · e=1', String.raw`2e = 2`)
-    node(423, midY, 110, 78, purple, 'Prediction', String.raw`\hat{y}=6,\;\tfrac{\partial L}{\partial \hat{y}}=2`)
+    node(
+        423,
+        midY,
+        110,
+        78,
+        purple,
+        'Prediction',
+        String.raw`\hat{y}=6,\;\tfrac{\partial L}{\partial \hat{y}}=2`,
+    )
     node(
         259,
         topY,

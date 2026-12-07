@@ -45,15 +45,47 @@ export function create(theme: ThemeMode = 'dark') {
         labelSize: 12,
     })
 
-    leftPlot.fillArea(probPts, { fill: purple, fillOpacity: theme === 'light' ? 0.1 : 0.14, smooth: true })
+    leftPlot.fillArea(probPts, {
+        fill: purple,
+        fillOpacity: theme === 'light' ? 0.1 : 0.14,
+        smooth: true,
+    })
     leftPlot.smoothCurve(probPts, { color: purple, width: 2.5 })
 
     // Exact 4 reference points with crisp direct labels (no table!)
     const refs = [
-        { tau: 0.05, label: 'τ=0.05: 0.999999', color: warm, lx: 0.44, ly: 0.98, align: 'left' as const },
-        { tau: 0.1, label: 'τ=0.10: 0.999089', color: warm, lx: 0.44, ly: 0.85, align: 'left' as const },
-        { tau: 0.5, label: 'τ=0.50: 0.8022', color: blue, lx: 0.45, ly: 0.56, align: 'right' as const },
-        { tau: 1.0, label: 'τ=1.00: 0.6682', color: blue, lx: 0.92, ly: 0.4, align: 'right' as const },
+        {
+            tau: 0.05,
+            label: 'τ=0.05: 0.999999',
+            color: warm,
+            lx: 0.44,
+            ly: 0.98,
+            align: 'left' as const,
+        },
+        {
+            tau: 0.1,
+            label: 'τ=0.10: 0.999089',
+            color: warm,
+            lx: 0.44,
+            ly: 0.85,
+            align: 'left' as const,
+        },
+        {
+            tau: 0.5,
+            label: 'τ=0.50: 0.8022',
+            color: blue,
+            lx: 0.45,
+            ly: 0.56,
+            align: 'right' as const,
+        },
+        {
+            tau: 1.0,
+            label: 'τ=1.00: 0.6682',
+            color: blue,
+            lx: 0.92,
+            ly: 0.4,
+            align: 'right' as const,
+        },
     ]
     for (const r of refs) {
         const y = posProb(r.tau)
@@ -82,10 +114,15 @@ export function create(theme: ThemeMode = 'dark') {
         weight: 600,
         color: c.textPrimary,
     })
-    fig.math(436, 46, '\\left|\\frac{\\partial \\mathcal{L}}{\\partial s_+}\\right| = \\frac{1 - P(\\text{pos})}{\\tau}', {
-        size: 14,
-        color: red,
-    })
+    fig.math(
+        436,
+        46,
+        '\\left|\\frac{\\partial \\mathcal{L}}{\\partial s_+}\\right| = \\frac{1 - P(\\text{pos})}{\\tau}',
+        {
+            size: 14,
+            color: red,
+        },
+    )
 
     const rightPlot = fig.plot(
         { x: 436, y: 82, width: 300, height: 248 },
@@ -100,7 +137,11 @@ export function create(theme: ThemeMode = 'dark') {
         labelSize: 12,
     })
 
-    rightPlot.fillArea(gradPts, { fill: red, fillOpacity: theme === 'light' ? 0.11 : 0.15, smooth: true })
+    rightPlot.fillArea(gradPts, {
+        fill: red,
+        fillOpacity: theme === 'light' ? 0.11 : 0.15,
+        smooth: true,
+    })
     rightPlot.smoothCurve(gradPts, { color: red, width: 2.5 })
 
     // Highlight saturation shutoff at low tau vs active gradient peak

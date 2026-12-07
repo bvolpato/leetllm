@@ -36,7 +36,8 @@ export function create(theme: ThemeMode = 'dark') {
             })
             return
         }
-        const col = state === 'train' ? blue : state === 'eval' ? blue : state === 'leak' ? red : green
+        const col =
+            state === 'train' ? blue : state === 'eval' ? blue : state === 'leak' ? red : green
         const fillAmt = isDark ? 0.46 : 0.3
         fig.rect(x, y, cellW, cellH, {
             fill: tint(col, c.bg, fillAmt),
@@ -93,8 +94,16 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     const leftRows = [
-        { name: 'Train', states: ['train', 'train', 'leak', 'empty', 'empty'] as const, labels: ['T', 'T', '!', '', ''] },
-        { name: 'Eval', states: ['empty', 'empty', 'leak', 'eval', 'eval'] as const, labels: ['', '', '!', 'E', 'E'] },
+        {
+            name: 'Train',
+            states: ['train', 'train', 'leak', 'empty', 'empty'] as const,
+            labels: ['T', 'T', '!', '', ''],
+        },
+        {
+            name: 'Eval',
+            states: ['empty', 'empty', 'leak', 'eval', 'eval'] as const,
+            labels: ['', '', '!', 'E', 'E'],
+        },
     ]
     leftRows.forEach((row, i) => {
         const ry = ly + i * (cellH + gap)

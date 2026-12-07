@@ -149,7 +149,10 @@ export function create(theme: ThemeMode = 'dark') {
     // ─── BOTTOM: Total path cost bars (-ln P, shortest wins) ───
     const bx = 176
     const bw = 420
-    const costPlot = fig.plot({ x: bx, y: 278, width: bw, height: 108 }, { x: [0, 10.5], y: [0, 3] })
+    const costPlot = fig.plot(
+        { x: bx, y: 278, width: bw, height: 108 },
+        { x: [0, 10.5], y: [0, 3] },
+    )
 
     fig.text(bx, 264, 'Summed path cost  −∑ ln P(piece)   (lower wins)', {
         size: 14,

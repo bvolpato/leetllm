@@ -41,7 +41,11 @@ export function create(theme: ThemeMode = 'dark') {
         const y = gy + row * (ch + gGap)
         const active = i < 20
         fig.rect(x, y, cw, ch, {
-            fill: tint(active ? green : c.textMuted, c.bg, isLight ? (active ? 0.2 : 0.09) : active ? 0.32 : 0.16),
+            fill: tint(
+                active ? green : c.textMuted,
+                c.bg,
+                isLight ? (active ? 0.2 : 0.09) : active ? 0.32 : 0.16,
+            ),
             stroke: active ? green : c.borderSubtle,
             strokeWidth: active ? 1.4 : 1,
             radius: 4,
@@ -82,7 +86,11 @@ export function create(theme: ThemeMode = 'dark') {
         const x = 24 + i * (tw + tGap)
         const last = i === trace.length - 1
         fig.rect(x, ty, tw, 48, {
-            fill: tint(last ? green : purple, c.bg, isLight ? (last ? 0.22 : 0.12) : last ? 0.36 : 0.22),
+            fill: tint(
+                last ? green : purple,
+                c.bg,
+                isLight ? (last ? 0.22 : 0.12) : last ? 0.36 : 0.22,
+            ),
             stroke: last ? green : purple,
             strokeWidth: last ? 1.7 : 1.3,
             radius: 5,
@@ -139,7 +147,12 @@ export function create(theme: ThemeMode = 'dark') {
         radius: 6,
     })
     fig.text(rx + 57, 83, 'Lane 4', { size: 13, weight: 700, color: blue, align: 'center' })
-    fig.text(rx + 57, 101, 'val = 1', { size: 11.5, color: c.textSecondary, align: 'center', mono: true })
+    fig.text(rx + 57, 101, 'val = 1', {
+        size: 11.5,
+        color: c.textSecondary,
+        align: 'center',
+        mono: true,
+    })
 
     fig.rect(rx + 190, 66, 114, 48, {
         fill: tint(red, c.bg, isLight ? 0.18 : 0.3),
@@ -151,7 +164,13 @@ export function create(theme: ThemeMode = 'dark') {
     fig.text(rx + 247, 101, 'exited!', { size: 11.5, color: red, align: 'center', mono: true })
 
     fig.arrow(rx + 186, 90, rx + 118, 90, { color: red, width: 2.2, head: 6 })
-    fig.text(rx + 152, 76, 'shfl(16)', { size: 11, weight: 700, color: red, align: 'center', mono: true })
+    fig.text(rx + 152, 76, 'shfl(16)', {
+        size: 11,
+        weight: 700,
+        color: red,
+        align: 'center',
+        mono: true,
+    })
 
     fig.rect(rx, 130, rw, 36, {
         fill: tint(red, c.bg, isLight ? 0.12 : 0.22),
@@ -186,7 +205,13 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.4,
         radius: 6,
     })
-    fig.text(rx + 61, 287, 'src = 32', { size: 13, weight: 700, color: c.textPrimary, align: 'center', mono: true })
+    fig.text(rx + 61, 287, 'src = 32', {
+        size: 13,
+        weight: 700,
+        color: c.textPrimary,
+        align: 'center',
+        mono: true,
+    })
     fig.text(rx + 61, 305, 'out of warp', { size: 11.5, color: c.textSecondary, align: 'center' })
 
     fig.arrow(rx + 126, 294, rx + 178, 294, { color: warm, width: 2, head: 6 })
@@ -197,7 +222,13 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.5,
         radius: 6,
     })
-    fig.text(rx + 243, 287, 'src >= 32', { size: 13, weight: 700, color: warm, align: 'center', mono: true })
+    fig.text(rx + 243, 287, 'src >= 32', {
+        size: 13,
+        weight: 700,
+        color: warm,
+        align: 'center',
+        mono: true,
+    })
     fig.text(rx + 243, 305, 'self-copy ignored', { size: 11.5, color: warm, align: 'center' })
 
     fig.text(rx, 344, 'Lane 16 discards its own clamped copy;', {

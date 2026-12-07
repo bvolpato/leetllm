@@ -121,7 +121,13 @@ const illustration = defineIllustration((c) => {
                                 fontWeight={700}
                                 color={getReadableToneColor('green', c)}
                             />
-                            <BadgePill c={c} text="3.0s (2.0x faster)" tone="green" filled fontSize={11} />
+                            <BadgePill
+                                c={c}
+                                text="3.0s (2.0x faster)"
+                                tone="green"
+                                filled
+                                fontSize={11}
+                            />
                         </Row>
                         {ganttRow('diff_agent', 0, 2, cDiff, '2.0s')}
                         {ganttRow('test_agent', 0, 3, cTest, '3.0s critical path')}
@@ -129,7 +135,13 @@ const illustration = defineIllustration((c) => {
                     </Column>
 
                     <Row gap={10} align="center" width={labelW + 10 + trackW}>
-                        <TextLabel c={c} text="Wall time" fontSize={11} color={c.textMuted} width={labelW} />
+                        <TextLabel
+                            c={c}
+                            text="Wall time"
+                            fontSize={11}
+                            color={c.textMuted}
+                            width={labelW}
+                        />
                         <Row justify="space-between" width={trackW}>
                             {['0s', '1s', '2s', '3s', '4s', '5s', '6s'].map((tick) => (
                                 <TextLabel

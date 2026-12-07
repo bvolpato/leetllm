@@ -115,7 +115,14 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     const bars = [
-        { name: 'GPT-3 (175B)', ratio: 1.7, label: '1.7:1', sub: 'undertrained', color: warm, row: 2.35 },
+        {
+            name: 'GPT-3 (175B)',
+            ratio: 1.7,
+            label: '1.7:1',
+            sub: 'undertrained',
+            color: warm,
+            row: 2.35,
+        },
         {
             name: 'Chinchilla (70B)',
             ratio: 20,

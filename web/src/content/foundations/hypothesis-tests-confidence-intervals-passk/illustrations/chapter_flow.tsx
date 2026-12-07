@@ -38,9 +38,25 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Column headers
     fig.text(28, 52, 'Task', { size: 12, weight: 700, color: c.textSecondary })
-    fig.text(colAX + 28, 52, 'Model A', { size: 12, weight: 700, color: c.textSecondary, align: 'center' })
-    fig.text(colBX + 28, 52, 'Model B', { size: 12, weight: 700, color: c.textSecondary, align: 'center' })
-    fig.text(colDX + 26, 52, 'B − A', { size: 12, weight: 700, color: c.textSecondary, align: 'center', mono: true })
+    fig.text(colAX + 28, 52, 'Model A', {
+        size: 12,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+    })
+    fig.text(colBX + 28, 52, 'Model B', {
+        size: 12,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+    })
+    fig.text(colDX + 26, 52, 'B − A', {
+        size: 12,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+        mono: true,
+    })
 
     TASKS.forEach((task, idx) => {
         const y = topY + idx * (rowH + rowGap)
@@ -137,10 +153,7 @@ export function create(theme: ThemeMode = 'dark') {
         weight: 700,
     })
 
-    const plot = fig.plot(
-        { x: 556, y: 66, width: 256, height: 220 },
-        { x: [0.3, 3.7], y: [0, 6] },
-    )
+    const plot = fig.plot({ x: 556, y: 66, width: 256, height: 220 }, { x: [0.3, 3.7], y: [0, 6] })
     plot.axes({
         yTicks: [0, 2, 4, 6],
         yLabel: 'Tasks',

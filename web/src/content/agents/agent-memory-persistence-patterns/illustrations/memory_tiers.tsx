@@ -37,10 +37,42 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     const pts = [
-        { x: 0.9, y: 2, label: 'Procedural (KB)', color: purple, dx: 10, dy: -16, align: 'left' as const },
-        { x: 2.8, y: 9, label: 'Working (tokens)', color: blue, dx: 12, dy: -4, align: 'left' as const },
-        { x: 5.0, y: 23, label: 'Episodic (MB)', color: cyan, dx: 12, dy: -2, align: 'left' as const },
-        { x: 7.4, y: 50, label: 'Semantic (GB)', color: green, dx: -12, dy: -2, align: 'right' as const },
+        {
+            x: 0.9,
+            y: 2,
+            label: 'Procedural (KB)',
+            color: purple,
+            dx: 10,
+            dy: -16,
+            align: 'left' as const,
+        },
+        {
+            x: 2.8,
+            y: 9,
+            label: 'Working (tokens)',
+            color: blue,
+            dx: 12,
+            dy: -4,
+            align: 'left' as const,
+        },
+        {
+            x: 5.0,
+            y: 23,
+            label: 'Episodic (MB)',
+            color: cyan,
+            dx: 12,
+            dy: -2,
+            align: 'left' as const,
+        },
+        {
+            x: 7.4,
+            y: 50,
+            label: 'Semantic (GB)',
+            color: green,
+            dx: -12,
+            dy: -2,
+            align: 'right' as const,
+        },
     ]
     leftPlot.smoothCurve(
         pts.map((p) => [p.x, p.y] as const),
@@ -76,7 +108,11 @@ export function create(theme: ThemeMode = 'dark') {
     ]
     for (const tk of durTicks) {
         const py = rightPlot.py(tk.y)
-        fig.line(rightArea.x, py, rightPlot.right, py, { color: c.borderSubtle, width: 1, dash: '3 4' })
+        fig.line(rightArea.x, py, rightPlot.right, py, {
+            color: c.borderSubtle,
+            width: 1,
+            dash: '3 4',
+        })
         fig.text(rightArea.x - 10, py, tk.label, {
             size: 12.5,
             mono: true,
@@ -84,7 +120,10 @@ export function create(theme: ThemeMode = 'dark') {
             align: 'right',
         })
     }
-    fig.line(rightArea.x, rightPlot.bottom, rightPlot.right, rightPlot.bottom, { color: c.textMuted, width: 1.2 })
+    fig.line(rightArea.x, rightPlot.bottom, rightPlot.right, rightPlot.bottom, {
+        color: c.textMuted,
+        width: 1.2,
+    })
 
     const durBars = [
         { label: 'Work', tag: 'Volatile', val: 0.35, color: blue },
@@ -99,12 +138,25 @@ export function create(theme: ThemeMode = 'dark') {
         const topY = rightPlot.py(b.val)
         fig.rect(cx - barW / 2, topY, barW, rightPlot.bottom - topY, { fill: b.color, radius: 5 })
         fig.text(cx, topY - 12, b.tag, { size: 12.5, weight: 700, color: b.color, align: 'center' })
-        fig.text(cx, rightPlot.bottom + 18, b.label, { size: 13, weight: 600, color: c.textPrimary, align: 'center' })
+        fig.text(cx, rightPlot.bottom + 18, b.label, {
+            size: 13,
+            weight: 600,
+            color: c.textPrimary,
+            align: 'center',
+        })
     })
 
     // Bottom clean notes
-    fig.text(295, 396, 'Working + KV Cache: volatile prefix reuse', { size: 12.5, color: blue, align: 'center' })
-    fig.text(722, 396, 'External Recall: filtered by ACL, version & TTL', { size: 12.5, color: green, align: 'center' })
+    fig.text(295, 396, 'Working + KV Cache: volatile prefix reuse', {
+        size: 12.5,
+        color: blue,
+        align: 'center',
+    })
+    fig.text(722, 396, 'External Recall: filtered by ACL, version & TTL', {
+        size: 12.5,
+        color: green,
+        align: 'center',
+    })
 
     return fig.render()
 }

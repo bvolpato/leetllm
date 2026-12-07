@@ -27,7 +27,11 @@ export function create(theme: ThemeMode = 'dark') {
         dashed = false,
     ) => {
         fig.rect(cx - w / 2, cy - h / 2, w, h, {
-            fill: tint(tone, c.bg, theme === 'light' ? (emphasis ? 0.14 : 0.08) : emphasis ? 0.22 : 0.13),
+            fill: tint(
+                tone,
+                c.bg,
+                theme === 'light' ? (emphasis ? 0.14 : 0.08) : emphasis ? 0.22 : 0.13,
+            ),
             stroke: tone,
             strokeWidth: emphasis ? 2.2 : 1.4,
             radius: 9,

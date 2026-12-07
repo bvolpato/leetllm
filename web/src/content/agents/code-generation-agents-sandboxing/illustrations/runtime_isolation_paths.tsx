@@ -123,7 +123,11 @@ export function create(theme: ThemeMode = 'dark') {
     // Bottom spectrum arrow
     fig.arrow(104, 384, 876, 384, { color: c.textMuted, width: 1.5, head: 6 })
     fig.text(104, 372, 'Broader kernel surface', { size: 12, color: red })
-    fig.text(876, 372, 'Stronger / narrower isolation boundary', { size: 12, color: green, align: 'right' })
+    fig.text(876, 372, 'Stronger / narrower isolation boundary', {
+        size: 12,
+        color: green,
+        align: 'right',
+    })
 
     return fig.render()
 }

@@ -50,9 +50,23 @@ export function create(theme: ThemeMode = 'dark') {
     const winY = 136
     const winH = 70
     const segments = [
-        { x: 24, w: 236, label: 'Immutable Prefix', sub: 'Byte 0 · KV cached', color: blue, dashed: false },
+        {
+            x: 24,
+            w: 236,
+            label: 'Immutable Prefix',
+            sub: 'Byte 0 · KV cached',
+            color: blue,
+            dashed: false,
+        },
         { x: 266, w: 158, label: 'Session State', sub: 'Per-turn', color: purple, dashed: false },
-        { x: 430, w: 168, label: 'Retrieved Docs', sub: 'Filtered chunks', color: green, dashed: false },
+        {
+            x: 430,
+            w: 168,
+            label: 'Retrieved Docs',
+            sub: 'Filtered chunks',
+            color: green,
+            dashed: false,
+        },
         { x: 604, w: 94, label: 'Query', sub: 'Task', color: warm, dashed: false },
         { x: 704, w: 72, label: 'Slack', sub: 'Output', color: c.textMuted, dashed: true },
     ]
@@ -81,7 +95,9 @@ export function create(theme: ThemeMode = 'dark') {
 
     for (const seg of segments) {
         fig.rect(seg.x, winY, seg.w, winH, {
-            fill: seg.dashed ? tint(c.textMuted, c.bg, 0.06) : tint(seg.color, c.bg, theme === 'light' ? 0.17 : 0.22),
+            fill: seg.dashed
+                ? tint(c.textMuted, c.bg, 0.06)
+                : tint(seg.color, c.bg, theme === 'light' ? 0.17 : 0.22),
             stroke: seg.color,
             strokeWidth: seg.dashed ? 1.25 : 1.75,
             radius: 7,

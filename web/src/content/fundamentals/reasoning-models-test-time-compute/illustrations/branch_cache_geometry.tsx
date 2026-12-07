@@ -219,12 +219,17 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Compact bottom summary line
-    fig.text(width / 2, 404, '40 pages (8 copies + 8 tails)  →  12 pages (1 shared prompt + 8 private tails)', {
-        size: 13.5,
-        color: c.textSecondary,
-        align: 'center',
-        mono: true,
-    })
+    fig.text(
+        width / 2,
+        404,
+        '40 pages (8 copies + 8 tails)  →  12 pages (1 shared prompt + 8 private tails)',
+        {
+            size: 13.5,
+            color: c.textSecondary,
+            align: 'center',
+            mono: true,
+        },
+    )
 
     return fig.render()
 }

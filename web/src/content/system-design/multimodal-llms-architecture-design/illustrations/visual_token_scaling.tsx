@@ -59,7 +59,13 @@ export function create(theme: ThemeMode = 'dark') {
         { label: '448px still', sub: '32×32', tokens: 1024, note: '1,024', tone: green },
         { label: '672px still', sub: '48×48', tokens: 2304, note: '2,304', tone: blue },
         { label: '5× 336px tiles', sub: '5 × 576', tokens: 2880, note: '2,880', tone: warm },
-        { label: '60s video (2 fps)', sub: '120 × 256', tokens: 30720, note: '30,720 (7.5×)', tone: red },
+        {
+            label: '60s video (2 fps)',
+            sub: '120 × 256',
+            tokens: 30720,
+            note: '30,720 (7.5×)',
+            tone: red,
+        },
     ]
 
     const rowStart = 76
@@ -67,7 +73,16 @@ export function create(theme: ThemeMode = 'dark') {
 
     const geometry = [
         // Axis baseline
-        VectorSegment({ x1: barX, y1: 318, x2: barX + barMaxW, y2: 318, color: muted, strokeWidth: 1.5, showStartDot: false, showEndDot: false }),
+        VectorSegment({
+            x1: barX,
+            y1: 318,
+            x2: barX + barMaxW,
+            y2: 318,
+            color: muted,
+            strokeWidth: 1.5,
+            showStartDot: false,
+            showEndDot: false,
+        }),
         ...[0, 4096, 16000, 32000].map((t) =>
             VectorSegment({
                 key: `tk-${t}`,
@@ -133,7 +148,19 @@ export function create(theme: ThemeMode = 'dark') {
             const y = rowStart + i * rowStep
             return [
                 lbl(c, row.label, 30, y + 2, 168, 22, 16, c.textPrimary, 700),
-                lbl(c, row.note, barX + barMaxW + 14, y + 2, 158, 22, 16, row.tone, 800, 'left', true),
+                lbl(
+                    c,
+                    row.note,
+                    barX + barMaxW + 14,
+                    y + 2,
+                    158,
+                    22,
+                    16,
+                    row.tone,
+                    800,
+                    'left',
+                    true,
+                ),
             ]
         }),
 
@@ -146,7 +173,13 @@ export function create(theme: ThemeMode = 'dark') {
 
     const svg = createElement(
         'svg',
-        { width, height, viewBox: `0 0 ${width} ${height}`, role: 'presentation', 'aria-hidden': true },
+        {
+            width,
+            height,
+            viewBox: `0 0 ${width} ${height}`,
+            role: 'presentation',
+            'aria-hidden': true,
+        },
         ...geometry,
     )
     return Board({

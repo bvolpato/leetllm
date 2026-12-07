@@ -161,7 +161,14 @@ export function create(theme: ThemeMode = 'dark') {
     // Aligned decay dots + numeric badges directly under each cell center
     const decayNodes = [
         { cx: cellCenters[2], val: '0.333', pct: '100%', color: blue, textCol: blue, r: 7 },
-        { cx: cellCenters[1], val: '0.112', pct: '33.6%', color: amberMark, textCol: amberText, r: 5.5 },
+        {
+            cx: cellCenters[1],
+            val: '0.112',
+            pct: '33.6%',
+            color: amberMark,
+            textCol: amberText,
+            r: 5.5,
+        },
         { cx: cellCenters[0], val: '0.031', pct: '9.4%', color: red, textCol: red, r: 4.5 },
     ] as const
 

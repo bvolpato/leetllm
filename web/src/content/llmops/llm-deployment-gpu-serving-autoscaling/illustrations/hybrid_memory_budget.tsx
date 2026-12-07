@@ -100,10 +100,7 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textPrimary,
     })
 
-    const plot = fig.plot(
-        { x: 64, y: 188, width: 666, height: 214 },
-        { x: [0, 2], y: [0, 90] },
-    )
+    const plot = fig.plot({ x: 64, y: 188, width: 666, height: 214 }, { x: [0, 2], y: [0, 90] })
     plot.axes({
         yTicks: [0, 20, 40, 60, 80],
         yFormat: (v) => `${v} GB`,

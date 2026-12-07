@@ -29,10 +29,7 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textPrimary,
     })
 
-    const plot = fig.plot(
-        { x: 122, y: 58, width: 586, height: 222 },
-        { x: [85, 100], y: [0, 3] },
-    )
+    const plot = fig.plot({ x: 122, y: 58, width: 586, height: 222 }, { x: [85, 100], y: [0, 3] })
 
     // Subtle shaded PASS region [95%, 100%]
     fig.rect(plot.px(95), plot.area.y, plot.px(100) - plot.px(95), plot.area.height, {

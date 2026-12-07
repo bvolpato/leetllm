@@ -102,8 +102,7 @@ export function create(theme: ThemeMode = 'dark') {
                     : state === 'FAIL'
                       ? red
                       : c.borderSubtle
-            const textColor =
-                state === 'PASS' ? green : state === 'FAIL' ? red : c.textMuted
+            const textColor = state === 'PASS' ? green : state === 'FAIL' ? red : c.textMuted
 
             fig.rect(x, ry, cellW, cellH, {
                 fill,
@@ -156,10 +155,7 @@ export function create(theme: ThemeMode = 'dark') {
         const oy = 74 + idx * 62
         const color = o.tone === 'neutral' ? c.textSecondary : fig.tone(o.tone)
         fig.rect(rx, oy, rw, 52, {
-            fill:
-                o.tone === 'neutral'
-                    ? tint(c.border, c.bg, 0.25)
-                    : withColorAlpha(color, 0.1),
+            fill: o.tone === 'neutral' ? tint(c.border, c.bg, 0.25) : withColorAlpha(color, 0.1),
             stroke: o.tone === 'neutral' ? c.border : withColorAlpha(color, 0.65),
             strokeWidth: 1.35,
             radius: 7,
@@ -217,11 +213,17 @@ export function create(theme: ThemeMode = 'dark') {
             align: 'center',
         })
         if (idx < chain.length - 1) {
-            fig.arrow(sx + boxW + 3, chainY + boxH / 2, sx + boxW + arrowGap - 3, chainY + boxH / 2, {
-                color: c.textMuted,
-                width: 1.6,
-                head: 6,
-            })
+            fig.arrow(
+                sx + boxW + 3,
+                chainY + boxH / 2,
+                sx + boxW + arrowGap - 3,
+                chainY + boxH / 2,
+                {
+                    color: c.textMuted,
+                    width: 1.6,
+                    head: 6,
+                },
+            )
         }
     })
 

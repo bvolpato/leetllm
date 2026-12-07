@@ -28,7 +28,7 @@ const START: readonly [number, number] = [-3.2, 0.85]
 const CURVATURE_W2 = 25
 const TOTAL_STEPS = 22
 const SGD_LR = 0.076
-const ADAM_LR = 0.20
+const ADAM_LR = 0.2
 const BETA1 = 0.8
 const BETA2 = 0.999
 const EPS = 1e-8
@@ -330,7 +330,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 return nodes
             }
 
-            const sgdLayer = dynamic(() => buildTrail(sgdPath, sgdStep.value, sgdAlpha.value, 'red'))
+            const sgdLayer = dynamic(() =>
+                buildTrail(sgdPath, sgdStep.value, sgdAlpha.value, 'red'),
+            )
             const adamLayer = dynamic(() =>
                 buildTrail(adamPath, adamStep.value, adamAlpha.value, 'teal'),
             )
@@ -607,13 +609,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
 
             // ── Chapter 3: Adam rescales each coordinate ───────────────────────
             s.chapter('Adam rescales each coordinate')
-            s.play(
-                sgdPanelAlpha.to(0),
-                adamPanelAlpha.to(1),
-                adamAlpha.to(1),
-                sgdAlpha.to(0.32),
-                { duration: 0.8 },
-            )
+            s.play(sgdPanelAlpha.to(0), adamPanelAlpha.to(1), adamAlpha.to(1), sgdAlpha.to(0.32), {
+                duration: 0.8,
+            })
             s.caption(
                 'Adam tracks the squared gradient v_t per coordinate. Dividing by sqrt(v_hat) damps steep w2 and boosts flat w1.',
                 6.0,

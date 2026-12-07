@@ -75,11 +75,16 @@ export function create(theme: ThemeMode = 'dark') {
     fig.line(20, 114, width - 20, 114, { color: c.borderSubtle, width: 1, dash: '4 4' })
 
     // ─── BAND 2: GRADSCALER MAGNITUDE GAUGE (true norm = 2, S = 65536, max_norm = 1) ───
-    fig.text(20, 136, '2. GradScaler shifts tiny FP16 gradients above underflow, then unscales before clipping', {
-        size: 14.5,
-        weight: 700,
-        color: c.textPrimary,
-    })
+    fig.text(
+        20,
+        136,
+        '2. GradScaler shifts tiny FP16 gradients above underflow, then unscales before clipping',
+        {
+            size: 14.5,
+            weight: 700,
+            color: c.textPrimary,
+        },
+    )
 
     // Visual magnitude bars (log10-like visual scale) showing norm 131072 -> 2 -> 1
     const gaugeY = 164

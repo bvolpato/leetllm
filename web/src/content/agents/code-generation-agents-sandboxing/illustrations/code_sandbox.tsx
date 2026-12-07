@@ -24,7 +24,12 @@ export function create(theme: ThemeMode = 'dark') {
             radius: 8,
         })
         fig.text(x + w / 2, 42, title, { size: 14.5, weight: 700, color: tone, align: 'center' })
-        fig.text(x + w / 2, 63, sub, { size: 12.5, mono: true, color: c.textPrimary, align: 'center' })
+        fig.text(x + w / 2, 63, sub, {
+            size: 12.5,
+            mono: true,
+            color: c.textPrimary,
+            align: 'center',
+        })
     }
 
     topStep(32, 240, 'Manifest M', 'base + code + tests', blue)
@@ -36,15 +41,45 @@ export function create(theme: ThemeMode = 'dark') {
     fig.line(32, 102, 868, 102, { color: c.borderSubtle, width: 1.1, dash: '4 4' })
 
     // Bottom: Avalanche Hash Comparison across 4 candidates
-    fig.text(160, 126, 'Candidate Input', { size: 13.5, weight: 700, color: c.textSecondary, align: 'center' })
-    fig.text(448, 126, 'Recomputed SHA-256', { size: 13.5, weight: 700, color: c.textSecondary, align: 'center' })
-    fig.text(742, 126, 'Promotion Check', { size: 13.5, weight: 700, color: c.textSecondary, align: 'center' })
+    fig.text(160, 126, 'Candidate Input', {
+        size: 13.5,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+    })
+    fig.text(448, 126, 'Recomputed SHA-256', {
+        size: 13.5,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+    })
+    fig.text(742, 126, 'Promotion Check', {
+        size: 13.5,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+    })
 
     const rows = [
         { name: '1. Unchanged M', diff: 'none', hash: '9a4f…c2  (= H(M))', ok: true },
-        { name: '2. New base-v2', diff: 'base image changed', hash: '7e11…8b  (≠ H(M))', ok: false },
-        { name: '3. Edited parser.py', diff: 'return [] injected', hash: '3c80…f4  (≠ H(M))', ok: false },
-        { name: '4. New tests-v2', diff: 'test suite swapped', hash: 'd52a…19  (≠ H(M))', ok: false },
+        {
+            name: '2. New base-v2',
+            diff: 'base image changed',
+            hash: '7e11…8b  (≠ H(M))',
+            ok: false,
+        },
+        {
+            name: '3. Edited parser.py',
+            diff: 'return [] injected',
+            hash: '3c80…f4  (≠ H(M))',
+            ok: false,
+        },
+        {
+            name: '4. New tests-v2',
+            diff: 'test suite swapped',
+            hash: 'd52a…19  (≠ H(M))',
+            ok: false,
+        },
     ]
 
     rows.forEach((r, idx) => {
@@ -69,7 +104,13 @@ export function create(theme: ThemeMode = 'dark') {
             strokeWidth: 1.4,
             radius: 7,
         })
-        fig.text(450, cy, r.hash, { size: 13, mono: true, weight: 700, color: tone, align: 'center' })
+        fig.text(450, cy, r.hash, {
+            size: 13,
+            mono: true,
+            weight: 700,
+            color: tone,
+            align: 'center',
+        })
 
         fig.arrow(562, cy, 616, cy, { color: tone, width: 1.7, head: 6 })
 

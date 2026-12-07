@@ -148,11 +148,16 @@ export function create(theme: ThemeMode = 'dark') {
     drawBankGrid(348, rowBaseY, 'XOR (k ^ r)', '3,2,1,0 (1x)', green, fullXor)
 
     // Footnote below grids showing physical row-1 permutation
-    fig.text(264, 344, 'Row 1 physical order under XOR: 1, 0, 3, 2  ·  32 unique banks across warp', {
-        size: 12,
-        color: c.textSecondary,
-        align: 'center',
-    })
+    fig.text(
+        264,
+        344,
+        'Row 1 physical order under XOR: 1, 0, 3, 2  ·  32 unique banks across warp',
+        {
+            size: 12,
+            color: c.textSecondary,
+            align: 'center',
+        },
+    )
 
     // Subtle vertical separator
     fig.line(494, 92, 494, 404, { color: c.borderSubtle, width: 1 })

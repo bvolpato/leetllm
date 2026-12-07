@@ -24,21 +24,14 @@ export function create(theme: ThemeMode = 'dark') {
     const plot = fig.plot({ x: 94, y: 48, width: 616, height: 316 }, { x: [0, 5], y: [-15, 55] })
 
     // Qualified region: x >= 2.0 and y >= 10 ms
-    fig.rect(
-        plot.px(2.0),
-        plot.py(55),
-        plot.px(5) - plot.px(2.0),
-        plot.py(10) - plot.py(55),
-        { fill: tint(green, c.bg, 0.14), radius: 4 },
-    )
+    fig.rect(plot.px(2.0), plot.py(55), plot.px(5) - plot.px(2.0), plot.py(10) - plot.py(55), {
+        fill: tint(green, c.bg, 0.14),
+        radius: 4,
+    })
     // Regression region: y < 0
-    fig.rect(
-        plot.px(0),
-        plot.py(0),
-        plot.px(5) - plot.px(0),
-        plot.py(-15) - plot.py(0),
-        { fill: tint(red, c.bg, 0.09) },
-    )
+    fig.rect(plot.px(0), plot.py(0), plot.px(5) - plot.px(0), plot.py(-15) - plot.py(0), {
+        fill: tint(red, c.bg, 0.09),
+    })
 
     // Axes and subtle grid
     plot.axes({

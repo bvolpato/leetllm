@@ -39,7 +39,14 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     const passBars = [
-        { cx: 0.5, label: 'fast-small', sub: 'Misses floor', value: 0.91, text: '0.91', color: red },
+        {
+            cx: 0.5,
+            label: 'fast-small',
+            sub: 'Misses floor',
+            value: 0.91,
+            text: '0.91',
+            color: red,
+        },
         { cx: 1.5, label: 'balanced', sub: 'Meets all', value: 0.99, text: '0.99', color: green },
         {
             cx: 2.5,

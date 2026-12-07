@@ -16,7 +16,15 @@ export function create(theme: ThemeMode = 'dark') {
     const cyan = fig.tone('cyan')
     const muted = c.textSecondary
 
-    const box = (x: number, y: number, w: number, h: number, title: string, sub: string, tone: string) => {
+    const box = (
+        x: number,
+        y: number,
+        w: number,
+        h: number,
+        title: string,
+        sub: string,
+        tone: string,
+    ) => {
         fig.rect(x, y, w, h, {
             fill: tint(tone, c.bg, 0.13),
             stroke: tone,
@@ -107,7 +115,15 @@ export function create(theme: ThemeMode = 'dark') {
     const r2H = 66
     box(24, r2Y, 118, r2H, 'Audio In', 'direct frames', warm)
     fig.arrow(142, r2Y + 33, 224, r2Y + 33, { color: green, width: 2.25, head: 6 })
-    box(228, r2Y, 384, r2H, 'Native Speech-to-Speech Model', 'Direct audio generation (fewer handoffs)', green)
+    box(
+        228,
+        r2Y,
+        384,
+        r2H,
+        'Native Speech-to-Speech Model',
+        'Direct audio generation (fewer handoffs)',
+        green,
+    )
     fig.arrow(612, r2Y + 33, 694, r2Y + 33, { color: green, width: 2.25, head: 6 })
     box(698, r2Y, 118, r2H, 'Audio Out', 'direct playout', cyan)
 
@@ -130,10 +146,15 @@ export function create(theme: ThemeMode = 'dark') {
     // --- Bottom Shared Requirements Strip ---
     fig.line(24, 354, 816, 354, { color: c.borderSubtle, width: 1 })
     fig.text(24, 376, 'Required in both:', { size: 13, weight: 700, color: warm })
-    fig.text(168, 376, 'Turn detection + Local VAD mute (<100 ms)  ·  Barge-in cancel  ·  Confirmed playout cursor', {
-        size: 13,
-        color: c.textSecondary,
-    })
+    fig.text(
+        168,
+        376,
+        'Turn detection + Local VAD mute (<100 ms)  ·  Barge-in cancel  ·  Confirmed playout cursor',
+        {
+            size: 13,
+            color: c.textSecondary,
+        },
+    )
 
     return fig.render()
 }

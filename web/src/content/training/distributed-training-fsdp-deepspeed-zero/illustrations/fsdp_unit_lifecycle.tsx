@@ -55,12 +55,66 @@ export function create(theme: ThemeMode = 'dark') {
     const yForGb = (gb: number) => baseY - gb * gbPx
 
     const events = [
-        { name: 'Rest', phase: 'fwd', shard: 1, bf16: 0, grad: 0, freed: false, total: '1 GB', tone: green },
-        { name: 'Fwd AG', phase: 'fwd', shard: 1, bf16: 2, grad: 0, freed: false, total: '3 GB', tone: blue },
-        { name: 'Reshard', phase: 'fwd', shard: 1, bf16: 0, grad: 0, freed: true, total: '1 GB', tone: blue },
-        { name: 'Bwd AG', phase: 'bwd', shard: 1, bf16: 2, grad: 0, freed: false, total: '3 GB', tone: purple },
-        { name: 'Red-Scat', phase: 'bwd', shard: 1, bf16: 0, grad: 1, freed: false, total: '2 GB', tone: warm },
-        { name: 'AdamW', phase: 'opt', shard: 1, bf16: 0, grad: 0, freed: false, total: '1 GB', tone: green },
+        {
+            name: 'Rest',
+            phase: 'fwd',
+            shard: 1,
+            bf16: 0,
+            grad: 0,
+            freed: false,
+            total: '1 GB',
+            tone: green,
+        },
+        {
+            name: 'Fwd AG',
+            phase: 'fwd',
+            shard: 1,
+            bf16: 2,
+            grad: 0,
+            freed: false,
+            total: '3 GB',
+            tone: blue,
+        },
+        {
+            name: 'Reshard',
+            phase: 'fwd',
+            shard: 1,
+            bf16: 0,
+            grad: 0,
+            freed: true,
+            total: '1 GB',
+            tone: blue,
+        },
+        {
+            name: 'Bwd AG',
+            phase: 'bwd',
+            shard: 1,
+            bf16: 2,
+            grad: 0,
+            freed: false,
+            total: '3 GB',
+            tone: purple,
+        },
+        {
+            name: 'Red-Scat',
+            phase: 'bwd',
+            shard: 1,
+            bf16: 0,
+            grad: 1,
+            freed: false,
+            total: '2 GB',
+            tone: warm,
+        },
+        {
+            name: 'AdamW',
+            phase: 'opt',
+            shard: 1,
+            bf16: 0,
+            grad: 0,
+            freed: false,
+            total: '1 GB',
+            tone: green,
+        },
     ]
 
     const colW = (plotRight - plotLeft) / events.length
@@ -106,9 +160,42 @@ export function create(theme: ThemeMode = 'dark') {
         }),
 
         // Legend swatches
-        SvgFrame({ c, key: 'leg-p', x: 24, y: 20, width: 20, height: 20, rx: 4, fill: withColorAlpha(green, 0.35), stroke: green, strokeWidth: 1.6 }),
-        SvgFrame({ c, key: 'leg-w', x: 266, y: 20, width: 20, height: 20, rx: 4, fill: withColorAlpha(blue, 0.3), stroke: blue, strokeWidth: 1.6 }),
-        SvgFrame({ c, key: 'leg-g', x: 518, y: 20, width: 20, height: 20, rx: 4, fill: withColorAlpha(warm, 0.32), stroke: warm, strokeWidth: 1.6 }),
+        SvgFrame({
+            c,
+            key: 'leg-p',
+            x: 24,
+            y: 20,
+            width: 20,
+            height: 20,
+            rx: 4,
+            fill: withColorAlpha(green, 0.35),
+            stroke: green,
+            strokeWidth: 1.6,
+        }),
+        SvgFrame({
+            c,
+            key: 'leg-w',
+            x: 266,
+            y: 20,
+            width: 20,
+            height: 20,
+            rx: 4,
+            fill: withColorAlpha(blue, 0.3),
+            stroke: blue,
+            strokeWidth: 1.6,
+        }),
+        SvgFrame({
+            c,
+            key: 'leg-g',
+            x: 518,
+            y: 20,
+            width: 20,
+            height: 20,
+            rx: 4,
+            fill: withColorAlpha(warm, 0.32),
+            stroke: warm,
+            strokeWidth: 1.6,
+        }),
 
         // Horizontal gridlines at 0, 1, 2, 3 GB
         ...[0, 1, 2, 3].map((gb) =>
@@ -124,7 +211,16 @@ export function create(theme: ThemeMode = 'dark') {
             }),
         ),
         // Y axis
-        VectorSegment({ x1: plotLeft, y1: yForGb(3) - 18, x2: plotLeft, y2: baseY, color: muted, strokeWidth: 1.8, showStartDot: false, showEndDot: false }),
+        VectorSegment({
+            x1: plotLeft,
+            y1: yForGb(3) - 18,
+            x2: plotLeft,
+            y2: baseY,
+            color: muted,
+            strokeWidth: 1.8,
+            showStartDot: false,
+            showEndDot: false,
+        }),
 
         // Event stacked bars
         ...events.flatMap((ev, i) => {
@@ -206,12 +302,35 @@ export function create(theme: ThemeMode = 'dark') {
 
         // Phase headers
         lbl(c, '1 · Forward', plotLeft + 6, 70, colW * 3 - 12, 22, 16, blue, 800, 'center'),
-        lbl(c, '2 · Backward', plotLeft + colW * 3 + 6, 70, colW * 2 - 12, 22, 16, purple, 800, 'center'),
+        lbl(
+            c,
+            '2 · Backward',
+            plotLeft + colW * 3 + 6,
+            70,
+            colW * 2 - 12,
+            22,
+            16,
+            purple,
+            800,
+            'center',
+        ),
         lbl(c, '3 · Step', plotLeft + colW * 5 + 6, 70, colW - 12, 22, 16, green, 800, 'center'),
 
         // Y-axis ticks
         ...[0, 1, 2, 3].map((gb) =>
-            lbl(c, `${gb} GB`, 14, yForGb(gb) - 11, 64, 22, 16, gb === 1 ? green : muted, 700, 'right', true),
+            lbl(
+                c,
+                `${gb} GB`,
+                14,
+                yForGb(gb) - 11,
+                64,
+                22,
+                16,
+                gb === 1 ? green : muted,
+                700,
+                'right',
+                true,
+            ),
         ),
 
         // Per-event labels
@@ -226,24 +345,57 @@ export function create(theme: ThemeMode = 'dark') {
             ]
             if (ev.bf16 > 0) {
                 const topColor = ev.phase === 'fwd' ? blue : purple
-                arr.push(lbl(c, 'W (2G)', cx - 36, yForGb(2) - 11, 72, 22, 16, topColor, 700, 'center', true))
+                arr.push(
+                    lbl(
+                        c,
+                        'W (2G)',
+                        cx - 36,
+                        yForGb(2) - 11,
+                        72,
+                        22,
+                        16,
+                        topColor,
+                        700,
+                        'center',
+                        true,
+                    ),
+                )
             }
             if (ev.freed) {
                 arr.push(lbl(c, 'freed', cx - 36, yForGb(2) - 11, 72, 22, 16, muted, 600, 'center'))
             }
             if (ev.grad > 0) {
-                arr.push(lbl(c, 'dWᵣ', cx - 32, yForGb(1.5) - 11, 64, 22, 16, warm, 800, 'center', true))
+                arr.push(
+                    lbl(c, 'dWᵣ', cx - 32, yForGb(1.5) - 11, 64, 22, 16, warm, 800, 'center', true),
+                )
             }
             return arr
         }),
 
         // Bottom concise axis label
-        lbl(c, '1B unit across 4 ranks · reshard_after_forward = True', plotLeft, 434, plotRight - plotLeft, 22, 16, muted, 600, 'center'),
+        lbl(
+            c,
+            '1B unit across 4 ranks · reshard_after_forward = True',
+            plotLeft,
+            434,
+            plotRight - plotLeft,
+            22,
+            16,
+            muted,
+            600,
+            'center',
+        ),
     ]
 
     const svg = createElement(
         'svg',
-        { width, height, viewBox: `0 0 ${width} ${height}`, role: 'presentation', 'aria-hidden': true },
+        {
+            width,
+            height,
+            viewBox: `0 0 ${width} ${height}`,
+            role: 'presentation',
+            'aria-hidden': true,
+        },
         ...geometry,
     )
     return Board({

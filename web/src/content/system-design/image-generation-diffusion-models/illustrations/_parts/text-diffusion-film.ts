@@ -1,12 +1,4 @@
-import {
-    assertEqual,
-    dynamic,
-    film,
-    rect,
-    sceneKit,
-    text,
-    type Node,
-} from 'vizmatic/stage'
+import { assertEqual, dynamic, film, rect, sceneKit, text, type Node } from 'vizmatic/stage'
 import type { ThemeMode } from 'vizmatic'
 
 export function createFilm(theme: ThemeMode = 'dark') {

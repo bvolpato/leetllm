@@ -63,10 +63,7 @@ export function create(theme: ThemeMode = 'dark') {
     const fig = new Figure(theme, width, height)
     const { c } = fig
 
-    const plot = fig.plot(
-        { x: 64, y: 36, width: 676, height: 336 },
-        { x: [0, 10], y: [0, 5.4] },
-    )
+    const plot = fig.plot({ x: 64, y: 36, width: 676, height: 336 }, { x: [0, 10], y: [0, 5.4] })
     plot.axes({
         xTicks: [0, 2, 4, 6, 8, 10],
         yTicks: [0, 1, 2, 3, 4, 5],

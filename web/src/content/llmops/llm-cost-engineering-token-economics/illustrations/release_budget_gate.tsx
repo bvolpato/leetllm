@@ -27,10 +27,7 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Left panel: Monthly spend scenarios against horizontal dashed $750 cap
-    const barPlot = fig.plot(
-        { x: 68, y: 58, width: 312, height: 314 },
-        { x: [0, 4], y: [0, 1000] },
-    )
+    const barPlot = fig.plot({ x: 68, y: 58, width: 312, height: 314 }, { x: [0, 4], y: [0, 1000] })
     barPlot.axes({
         yTicks: [0, 250, 500, 750, 1000],
         yFormat: (v) => `$${v}`,

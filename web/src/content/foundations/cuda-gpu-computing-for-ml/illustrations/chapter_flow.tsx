@@ -22,8 +22,20 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     const blocks = [
-        { name: 'Block 0 (blockIdx = 0)', y: 66, tokens: ['T0', 'T1', 'T2', 'T3'], base: 0, color: green },
-        { name: 'Block 1 (blockIdx = 1)', y: 170, tokens: ['T4', 'T5', 'T6', 'T7'], base: 4, color: blue },
+        {
+            name: 'Block 0 (blockIdx = 0)',
+            y: 66,
+            tokens: ['T0', 'T1', 'T2', 'T3'],
+            base: 0,
+            color: green,
+        },
+        {
+            name: 'Block 1 (blockIdx = 1)',
+            y: 170,
+            tokens: ['T4', 'T5', 'T6', 'T7'],
+            base: 4,
+            color: blue,
+        },
     ]
 
     for (const b of blocks) {

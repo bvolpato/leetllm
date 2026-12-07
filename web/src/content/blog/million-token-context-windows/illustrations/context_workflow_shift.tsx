@@ -203,15 +203,22 @@ export function create(theme: ThemeMode = 'dark') {
         align: 'center',
     })
 
-    fig.brace(startX, trackY + trackH + 10, endX, trackY + trackH + 10, 'Measured TTFT (requires full dependency slice to explain)', {
-        side: 1,
-        depth: 9,
-        color: c.textMuted,
-        labelColor: c.textSecondary,
-        labelSize: 13,
-        labelGap: 14,
-        weight: 500,
-    })
+    fig.brace(
+        startX,
+        trackY + trackH + 10,
+        endX,
+        trackY + trackH + 10,
+        'Measured TTFT (requires full dependency slice to explain)',
+        {
+            side: 1,
+            depth: 9,
+            color: c.textMuted,
+            labelColor: c.textSecondary,
+            labelSize: 13,
+            labelGap: 14,
+            weight: 500,
+        },
+    )
 
     return fig.render()
 }

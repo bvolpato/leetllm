@@ -28,7 +28,14 @@ const EVENTS: readonly EventItem[] = [
         allowed: false,
     },
     { x: 638, time: '11:05', name: 'human_edit_sec', side: 'below', tier: 0, allowed: false },
-    { x: 778, time: 'Jul 15', name: 'delayed label review', side: 'above', tier: 0, allowed: false },
+    {
+        x: 778,
+        time: 'Jul 15',
+        name: 'delayed label review',
+        side: 'above',
+        tier: 0,
+        allowed: false,
+    },
 ]
 
 export function create(theme: ThemeMode = 'dark') {

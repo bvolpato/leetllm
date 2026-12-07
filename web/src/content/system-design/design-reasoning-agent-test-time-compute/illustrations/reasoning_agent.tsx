@@ -253,13 +253,18 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Bottom frameless takeaway line
     fig.line(24, 350, 816, 350, { color: c.borderSubtle, width: 1 })
-    fig.text(420, 372, 'Route by difficulty first so easy queries stay 1x  ·  Every lane rejoins one shared verifier', {
-        size: 13,
-        weight: 600,
-        color: muted,
-        align: 'center',
-        width: 760,
-    })
+    fig.text(
+        420,
+        372,
+        'Route by difficulty first so easy queries stay 1x  ·  Every lane rejoins one shared verifier',
+        {
+            size: 13,
+            weight: 600,
+            color: muted,
+            align: 'center',
+            width: 760,
+        },
+    )
 
     return fig.render()
 }

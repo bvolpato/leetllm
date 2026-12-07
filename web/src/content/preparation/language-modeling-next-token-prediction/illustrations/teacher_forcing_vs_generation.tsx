@@ -107,18 +107,22 @@ export function create(theme: ThemeMode = 'dark') {
         [0.85, 0.85, 0.85, 0],
         [0.85, 0.85, 0.85, 0.85],
     ]
-    fig.heatGrid(maskData, { x: 96, y: 248, width: 316, height: 132 }, {
-        causal: true,
-        domain: [0, 1],
-        rowLabels: shortIn,
-        colLabels: ['j=0', 'j=1', 'j=2', 'j=3'],
-        labelSize: 15,
-        showValues: true,
-        format: () => '0',
-        valueSize: 16,
-        gap: 4,
-        radius: 5,
-    })
+    fig.heatGrid(
+        maskData,
+        { x: 96, y: 248, width: 316, height: 132 },
+        {
+            causal: true,
+            domain: [0, 1],
+            rowLabels: shortIn,
+            colLabels: ['j=0', 'j=1', 'j=2', 'j=3'],
+            labelSize: 15,
+            showValues: true,
+            format: () => '0',
+            valueSize: 16,
+            gap: 4,
+            radius: 5,
+        },
+    )
 
     // Bottom aligned target probabilities & mean loss
     const probText = trueProbabilities.map((p) => p.toFixed(3)).join('  ')
@@ -154,7 +158,14 @@ export function create(theme: ThemeMode = 'dark') {
         { step: '1', ctx: '<bos>', pick: 'func', ctxW: 78, pickCol: green, pickText: green },
         { step: '2', ctx: '<bos> func', pick: 'ret', ctxW: 126, pickCol: green, pickText: green },
         { step: '3', ctx: '… func ret', pick: 'val', ctxW: 132, pickCol: green, pickText: green },
-        { step: '4', ctx: '… ret val', pick: '<eos>', ctxW: 126, pickCol: amberMark, pickText: amberText },
+        {
+            step: '4',
+            ctx: '… ret val',
+            pick: '<eos>',
+            ctxW: 126,
+            pickCol: amberMark,
+            pickText: amberText,
+        },
     ] as const
 
     const ctxLeft = 514

@@ -50,10 +50,7 @@ export function create(theme: ThemeMode = 'dark') {
     // Left: MSE contours + descent trajectory
     fig.text(68, 22, 'MSE contours & descent path (κ ≈ 70)', { size: 15, weight: 700 })
 
-    const left = fig.plot(
-        { x: 68, y: 58, width: 344, height: 294 },
-        { x: [-10, 125], y: [-5, 55] },
-    )
+    const left = fig.plot({ x: 68, y: 58, width: 344, height: 294 }, { x: [-10, 125], y: [-5, 55] })
     left.axes({
         xTicks: [0, 50, 100],
         yTicks: [0, 20, 40],
@@ -94,14 +91,19 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     left.point(100, 20, { color: red, r: 6 })
-    fig.callout([left.px(100) - 5, left.py(20) + 5], [left.px(86), left.py(4)], 'Optimum (100, 20)', {
-        color: red,
-        labelColor: red,
-        align: 'right',
-        size: 13,
-        weight: 700,
-        bend: 0.14,
-    })
+    fig.callout(
+        [left.px(100) - 5, left.py(20) + 5],
+        [left.px(86), left.py(4)],
+        'Optimum (100, 20)',
+        {
+            color: red,
+            labelColor: red,
+            align: 'right',
+            size: 13,
+            weight: 700,
+            bend: 0.14,
+        },
+    )
     fig.callout([left.px(16), left.py(52)], [left.px(52), left.py(47)], 'Step 1: (16, 52)', {
         color: blue,
         labelColor: blue,
@@ -148,24 +150,34 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Step 1 and Step 100 markers
     right.point(1, path[1]![2], { color: blue, r: 4.5 })
-    fig.callout([right.px(1) + 5, right.py(path[1]![2])], [right.px(130), right.py(4200)], 'Step 1: 2,195', {
-        color: blue,
-        labelColor: blue,
-        align: 'left',
-        size: 12,
-        weight: 600,
-        bend: -0.15,
-    })
+    fig.callout(
+        [right.px(1) + 5, right.py(path[1]![2])],
+        [right.px(130), right.py(4200)],
+        'Step 1: 2,195',
+        {
+            color: blue,
+            labelColor: blue,
+            align: 'left',
+            size: 12,
+            weight: 600,
+            bend: -0.15,
+        },
+    )
 
     right.point(100, path[100]![2], { color: blue, r: 4.5 })
-    fig.callout([right.px(100) + 5, right.py(path[100]![2]) - 4], [right.px(230), right.py(180)], 'Step 100: 49.1', {
-        color: c.textSecondary,
-        labelColor: c.textPrimary,
-        align: 'left',
-        size: 12,
-        weight: 600,
-        bend: -0.14,
-    })
+    fig.callout(
+        [right.px(100) + 5, right.py(path[100]![2]) - 4],
+        [right.px(230), right.py(180)],
+        'Step 100: 49.1',
+        {
+            color: c.textSecondary,
+            labelColor: c.textPrimary,
+            align: 'left',
+            size: 12,
+            weight: 600,
+            bend: -0.14,
+        },
+    )
 
     return fig.render()
 }

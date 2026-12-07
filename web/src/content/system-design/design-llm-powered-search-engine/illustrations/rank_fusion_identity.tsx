@@ -86,10 +86,7 @@ export function create(theme: ThemeMode = 'dark') {
     fig.arrow(310, 198, 344, 198, { color: c.textMuted, width: 1.6, head: 6 })
 
     // Right panel: Calibrated stacked RRF score plot (0 to 0.04)
-    const plot = fig.plot(
-        { x: 470, y: 108, width: 332, height: 196 },
-        { x: [0, 0.04], y: [0, 3] },
-    )
+    const plot = fig.plot({ x: 470, y: 108, width: 332, height: 196 }, { x: [0, 0.04], y: [0, 3] })
     fig.text(470, 74, 'Fused RRF Score (k = 60)', { size: 14, color: c.textPrimary, weight: 700 })
 
     plot.axes({
@@ -200,7 +197,12 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Compact legend at bottom
-    fig.rect(470, 362, 12, 12, { fill: fill(blue, 0.28), stroke: blue, strokeWidth: 1.2, radius: 2 })
+    fig.rect(470, 362, 12, 12, {
+        fill: fill(blue, 0.28),
+        stroke: blue,
+        strokeWidth: 1.2,
+        radius: 2,
+    })
     fig.text(488, 368, 'Lexical term', { size: 12.5, color: c.textSecondary })
     fig.rect(598, 362, 12, 12, {
         fill: fill(green, 0.28),

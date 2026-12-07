@@ -122,7 +122,10 @@ export function create(theme: ThemeMode = 'dark') {
 
     // ── Right: Variational Autoencoder ──────────────────────────────────────
     fig.text(424, 24, 'Variational Autoencoder', { size: 21, weight: 750, color: green })
-    fig.text(424, 52, 'KL pulls posterior q(z|x) into N(0, I)', { size: 17, color: c.textSecondary })
+    fig.text(424, 52, 'KL pulls posterior q(z|x) into N(0, I)', {
+        size: 17,
+        color: c.textSecondary,
+    })
 
     const right = fig.plot(
         { x: 464, y: 86, width: 306, height: 306 },

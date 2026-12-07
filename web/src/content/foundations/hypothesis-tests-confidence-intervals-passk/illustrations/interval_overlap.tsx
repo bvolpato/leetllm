@@ -41,10 +41,15 @@ export function create(theme: ThemeMode = 'dark') {
     const isLight = theme === 'light'
 
     // Top: Exact bootstrap distribution on shared x-axis [-27.5, +40]
-    fig.text(72, 22, 'Exact 40-task paired bootstrap distribution (27 ties · 8 B wins · 5 A wins)', {
-        size: 14,
-        weight: 700,
-    })
+    fig.text(
+        72,
+        22,
+        'Exact 40-task paired bootstrap distribution (27 ties · 8 B wins · 5 A wins)',
+        {
+            size: 14,
+            weight: 700,
+        },
+    )
 
     const plot = fig.plot(
         { x: 74, y: 54, width: 734, height: 224 },
@@ -118,14 +123,19 @@ export function create(theme: ThemeMode = 'dark') {
         color: blue,
         align: 'left',
     })
-    fig.callout([plot.px(-5), plot.py(0.042)], [plot.px(-11), plot.py(0.095)], '24% of resamples <= 0', {
-        color: warm,
-        labelColor: warm,
-        align: 'right',
-        size: 12,
-        weight: 700,
-        bend: 0.16,
-    })
+    fig.callout(
+        [plot.px(-5), plot.py(0.042)],
+        [plot.px(-11), plot.py(0.095)],
+        '24% of resamples <= 0',
+        {
+            color: warm,
+            labelColor: warm,
+            align: 'right',
+            size: 12,
+            weight: 700,
+            bend: 0.16,
+        },
+    )
 
     // Bottom: Aligned 95% Bootstrap CI Bar on the exact same x-axis
     fig.text(74, ciY - 22, '95% percentile CI (aligned)', {
@@ -165,12 +175,17 @@ export function create(theme: ThemeMode = 'dark') {
         mono: true,
     })
 
-    fig.text(plot.area.x + plot.area.width / 2, 412, 'Paired B − A lift (percentage points)  ·  0 inside CI -> inconclusive', {
-        size: 13,
-        weight: 600,
-        color: c.textSecondary,
-        align: 'center',
-    })
+    fig.text(
+        plot.area.x + plot.area.width / 2,
+        412,
+        'Paired B − A lift (percentage points)  ·  0 inside CI -> inconclusive',
+        {
+            size: 13,
+            weight: 600,
+            color: c.textSecondary,
+            align: 'center',
+        },
+    )
 
     return fig.render()
 }

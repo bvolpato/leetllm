@@ -59,7 +59,11 @@ export function create(theme: ThemeMode = 'dark') {
         fig.rect(x, y, colW, slotH, {
             fill: empty
                 ? tint(c.textMuted, c.bg, 0.05)
-                : tint(tone, c.bg, theme === 'light' ? (dashed ? 0.1 : 0.24) : dashed ? 0.16 : 0.36),
+                : tint(
+                      tone,
+                      c.bg,
+                      theme === 'light' ? (dashed ? 0.1 : 0.24) : dashed ? 0.16 : 0.36,
+                  ),
             stroke: empty ? c.borderLight : tone,
             strokeWidth: dashed ? 1.5 : 1.75,
             radius: 7,
@@ -190,11 +194,16 @@ export function create(theme: ThemeMode = 'dark') {
         mono: true,
     })
 
-    fig.text(380, 366, 'Lower-priority victim releases its block so urgent finishes without deadlock', {
-        size: 13,
-        color: c.textSecondary,
-        align: 'center',
-    })
+    fig.text(
+        380,
+        366,
+        'Lower-priority victim releases its block so urgent finishes without deadlock',
+        {
+            size: 13,
+            color: c.textSecondary,
+            align: 'center',
+        },
+    )
 
     return fig.render()
 }

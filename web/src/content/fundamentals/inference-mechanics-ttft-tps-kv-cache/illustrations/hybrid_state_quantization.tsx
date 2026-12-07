@@ -106,7 +106,14 @@ export function create(theme: ThemeMode = 'dark') {
         mono: true,
     })
 
-    const drawCapBar = (y: number, label: string, val: number, max: number, text: string, tone: string) => {
+    const drawCapBar = (
+        y: number,
+        label: string,
+        val: number,
+        max: number,
+        text: string,
+        tone: string,
+    ) => {
         fig.text(24, y + 13, label, { size: 14.5, weight: 600, color: c.textPrimary })
         fig.rect(barX, y, barW, 26, {
             fill: tint(c.textMuted, c.bg, isLight ? 0.08 : 0.14),

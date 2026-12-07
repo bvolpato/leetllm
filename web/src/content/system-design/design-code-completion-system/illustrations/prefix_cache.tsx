@@ -61,7 +61,10 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Calibrated 0..100 ms bar axis
-    const barPlot = fig.plot({ x: 28, y: 112, width: 416, height: 192 }, { x: [0, 100], y: [0, 10] })
+    const barPlot = fig.plot(
+        { x: 28, y: 112, width: 416, height: 192 },
+        { x: [0, 100], y: [0, 10] },
+    )
 
     // Subtle vertical grid lines
     for (const t of [0, 25, 50, 75, 100]) {

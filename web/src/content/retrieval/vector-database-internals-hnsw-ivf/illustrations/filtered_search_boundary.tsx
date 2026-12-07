@@ -31,26 +31,22 @@ const POINTS: readonly VecPoint[] = [
 const QUERY = { x: 5.0, y: 5.0 }
 
 // Explicit pixel offsets (dx, dy, align) verified clear of dots, rings, arrows, and borders
-const LEFT_LABELS: Record<
-    string,
-    { dx: number; dy: number; align: 'left' | 'center' | 'right' }
-> = {
-    'eu-1': { dx: 12, dy: -16, align: 'left' },
-    'us-1': { dx: -13, dy: -14, align: 'right' },
-    'us-2': { dx: 14, dy: 12, align: 'left' },
-    'eu-2': { dx: 0, dy: -18, align: 'center' },
-    'eu-3': { dx: 0, dy: -18, align: 'center' },
-}
+const LEFT_LABELS: Record<string, { dx: number; dy: number; align: 'left' | 'center' | 'right' }> =
+    {
+        'eu-1': { dx: 12, dy: -16, align: 'left' },
+        'us-1': { dx: -13, dy: -14, align: 'right' },
+        'us-2': { dx: 14, dy: 12, align: 'left' },
+        'eu-2': { dx: 0, dy: -18, align: 'center' },
+        'eu-3': { dx: 0, dy: -18, align: 'center' },
+    }
 
-const RIGHT_LABELS: Record<
-    string,
-    { dx: number; dy: number; align: 'left' | 'center' | 'right' }
-> = {
-    'eu-1': { dx: 15, dy: 14, align: 'left' },
-    'eu-2': { dx: 0, dy: -23, align: 'center' },
-    'eu-3': { dx: 0, dy: -23, align: 'center' },
-    'eu-4': { dx: 0, dy: 20, align: 'center' },
-}
+const RIGHT_LABELS: Record<string, { dx: number; dy: number; align: 'left' | 'center' | 'right' }> =
+    {
+        'eu-1': { dx: 15, dy: 14, align: 'left' },
+        'eu-2': { dx: 0, dy: -23, align: 'center' },
+        'eu-3': { dx: 0, dy: -23, align: 'center' },
+        'eu-4': { dx: 0, dy: 20, align: 'center' },
+    }
 
 export function create(theme: ThemeMode = 'dark') {
     const fig = new Figure(theme, width, height)
@@ -71,10 +67,9 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Query diamond legend mark
     const qLx = 266
-    fig.path(
-        `M${qLx} ${legY - 6}L${qLx + 6} ${legY}L${qLx} ${legY + 6}L${qLx - 6} ${legY}Z`,
-        { fill: cyan },
-    )
+    fig.path(`M${qLx} ${legY - 6}L${qLx + 6} ${legY}L${qLx} ${legY + 6}L${qLx - 6} ${legY}Z`, {
+        fill: cyan,
+    })
     fig.text(qLx + 12, legY, 'Query q', { size: 13, color: c.textSecondary })
 
     // Eligible EU circle
@@ -195,10 +190,11 @@ export function create(theme: ThemeMode = 'dark') {
     }
 
     // Left Query Diamond + label
-    fig.path(
-        `M${lqx} ${lqy - 8}L${lqx + 8} ${lqy}L${lqx} ${lqy + 8}L${lqx - 8} ${lqy}Z`,
-        { fill: cyan, color: c.bg, width: 1.5 },
-    )
+    fig.path(`M${lqx} ${lqy - 8}L${lqx + 8} ${lqy}L${lqx} ${lqy + 8}L${lqx - 8} ${lqy}Z`, {
+        fill: cyan,
+        color: c.bg,
+        width: 1.5,
+    })
     fig.text(lqx - 14, lqy + 16, 'q', {
         size: 14,
         mono: true,
@@ -267,10 +263,11 @@ export function create(theme: ThemeMode = 'dark') {
     }
 
     // Right Query Diamond + label
-    fig.path(
-        `M${rqx} ${rqy - 8}L${rqx + 8} ${rqy}L${rqx} ${rqy + 8}L${rqx - 8} ${rqy}Z`,
-        { fill: cyan, color: c.bg, width: 1.5 },
-    )
+    fig.path(`M${rqx} ${rqy - 8}L${rqx + 8} ${rqy}L${rqx} ${rqy + 8}L${rqx - 8} ${rqy}Z`, {
+        fill: cyan,
+        color: c.bg,
+        width: 1.5,
+    })
     fig.text(rqx - 14, rqy + 16, 'q', {
         size: 14,
         mono: true,

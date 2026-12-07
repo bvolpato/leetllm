@@ -23,10 +23,7 @@ export function create(theme: ThemeMode = 'dark') {
     const flatPts = ks.map((k) => [k, flatAt(k)] as const)
     const risingPts = ks.map((k) => [k, risingAt(k)] as const)
 
-    const plot = fig.plot(
-        { x: 64, y: 34, width: 384, height: 242 },
-        { x: [0, 10], y: [0, 2.75] },
-    )
+    const plot = fig.plot({ x: 64, y: 34, width: 384, height: 242 }, { x: [0, 10], y: [0, 2.75] })
     plot.axes({
         xTicks: [0, 2, 4, 6, 8, 10],
         yTicks: [0, 0.5, 1.0, 1.5, 2.0, 2.5],
@@ -163,14 +160,21 @@ export function create(theme: ThemeMode = 'dark') {
         mono: true,
     })
 
-    fig.brace(barX, barY + barH + 8, barX + barW, barY + barH + 8, '1 + 0.8 + 0.64 + 0.512 + 0.410 + 0.328 = 3.689', {
-        side: 1,
-        depth: 9,
-        color: c.textMuted,
-        labelColor: c.textSecondary,
-        labelSize: 14.5,
-        labelGap: 16,
-    })
+    fig.brace(
+        barX,
+        barY + barH + 8,
+        barX + barW,
+        barY + barH + 8,
+        '1 + 0.8 + 0.64 + 0.512 + 0.410 + 0.328 = 3.689',
+        {
+            side: 1,
+            depth: 9,
+            color: c.textMuted,
+            labelColor: c.textSecondary,
+            labelSize: 14.5,
+            labelGap: 16,
+        },
+    )
 
     return fig.render()
 }

@@ -57,14 +57,21 @@ export function create(theme: ThemeMode = 'dark') {
         mono: true,
     })
 
-    fig.brace(barX, barY + barH + 8, barX + barW, barY + barH + 8, 'Active-stream ITL jumps to 200 + 35 = 235 ms', {
-        side: 1,
-        depth: 8,
-        color: warm,
-        labelColor: warm,
-        labelSize: 14.5,
-        labelGap: 16,
-    })
+    fig.brace(
+        barX,
+        barY + barH + 8,
+        barX + barW,
+        barY + barH + 8,
+        'Active-stream ITL jumps to 200 + 35 = 235 ms',
+        {
+            side: 1,
+            depth: 8,
+            color: warm,
+            labelColor: warm,
+            labelSize: 14.5,
+            labelGap: 16,
+        },
+    )
 
     // === Band 2: New request TTFT path (distinct from active ITL) ===
     const sep1 = 154

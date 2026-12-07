@@ -71,17 +71,11 @@ export function create(theme: ThemeMode = 'dark') {
     const gap = 5
     const quadGap = 10
 
-    const pos4 = (idx: number, size: number) =>
-        idx * (size + gap) + (idx >= 2 ? quadGap - gap : 0)
+    const pos4 = (idx: number, size: number) => idx * (size + gap) + (idx >= 2 ? quadGap - gap : 0)
     const grid4W = 4 * cellW + 2 * gap + quadGap
     const grid4H = 4 * cellH + 2 * gap + quadGap
 
-    const drawQuadGrid4 = (
-        x0: number,
-        y0: number,
-        values: number[][],
-        isGradient: boolean,
-    ) => {
+    const drawQuadGrid4 = (x0: number, y0: number, values: number[][], isGradient: boolean) => {
         // Draw subtle quadrant outlines behind cells
         const qw = 2 * cellW + gap + 6
         const qh = 2 * cellH + gap + 6
@@ -109,11 +103,7 @@ export function create(theme: ThemeMode = 'dark') {
                 const ink = toneText(qTone)
                 const isWinner = winnerLocations.some(([wr, wc]) => wr === r && wc === col)
                 const val = values[r]![col]!
-                const label = isGradient
-                    ? val === 0
-                        ? '0'
-                        : val.toFixed(1)
-                    : val.toFixed(2)
+                const label = isGradient ? (val === 0 ? '0' : val.toFixed(1)) : val.toFixed(2)
 
                 fig.rect(x, y, cellW, cellH, {
                     fill: isWinner
@@ -245,12 +235,17 @@ export function create(theme: ThemeMode = 'dark') {
     drawGrid2(760, ySmall, upstreamGradient, 1)
 
     // Subtle bottom summary
-    fig.text(width / 2, height - 22, 'Outlined cells mark each 2×2 window’s argmax winner (stride 2 · 0 parameters).', {
-        size: 17,
-        color: c.textSecondary,
-        align: 'center',
-        width: width - 40,
-    })
+    fig.text(
+        width / 2,
+        height - 22,
+        'Outlined cells mark each 2×2 window’s argmax winner (stride 2 · 0 parameters).',
+        {
+            size: 17,
+            color: c.textSecondary,
+            align: 'center',
+            width: width - 40,
+        },
+    )
 
     return fig.render()
 }

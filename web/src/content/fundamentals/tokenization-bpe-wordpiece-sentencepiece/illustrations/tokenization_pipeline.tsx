@@ -6,12 +6,13 @@ export const height = 435
 export const alt =
     'Four token pieces rain (ID 2), ·falls (ID 5), ·soft (ID 1), and ly (ID 6) index directly into an 8-by-3 embedding matrix W_E. Curved arrows trace each token ID to its corresponding highlighted row in W_E (leaving rows 0, 3, 4, and 7 unused) and gather those four rows in sequence order into the 4-by-3 model input tensor E[ids].'
 
-const TOKENS: Array<{ piece: string; id: number; tone: ToneName; vals: [string, string, string] }> = [
-    { piece: 'rain', id: 2, tone: 'blue', vals: ['0.8', '−0.1', '0.3'] },
-    { piece: '·falls', id: 5, tone: 'cyan', vals: ['−0.4', '0.7', '0.2'] },
-    { piece: '·soft', id: 1, tone: 'purple', vals: ['0.2', '0.5', '−0.6'] },
-    { piece: 'ly', id: 6, tone: 'warm', vals: ['0.1', '−0.3', '0.9'] },
-]
+const TOKENS: Array<{ piece: string; id: number; tone: ToneName; vals: [string, string, string] }> =
+    [
+        { piece: 'rain', id: 2, tone: 'blue', vals: ['0.8', '−0.1', '0.3'] },
+        { piece: '·falls', id: 5, tone: 'cyan', vals: ['−0.4', '0.7', '0.2'] },
+        { piece: '·soft', id: 1, tone: 'purple', vals: ['0.2', '0.5', '−0.6'] },
+        { piece: 'ly', id: 6, tone: 'warm', vals: ['0.1', '−0.3', '0.9'] },
+    ]
 
 const byRowId = new Map(TOKENS.map((t) => [t.id, t]))
 
@@ -92,10 +93,7 @@ export function create(theme: ThemeMode = 'dark') {
             opacity: 0.9,
         })
         // Small arrowhead tip entering E[ids]
-        fig.path(
-            `M${outX - 2} ${ry}L${outX - 9} ${ry - 4}L${outX - 9} ${ry + 4}Z`,
-            { fill: col },
-        )
+        fig.path(`M${outX - 2} ${ry}L${outX - 9} ${ry - 4}L${outX - 9} ${ry + 4}Z`, { fill: col })
     })
 
     // Draw Left token pills

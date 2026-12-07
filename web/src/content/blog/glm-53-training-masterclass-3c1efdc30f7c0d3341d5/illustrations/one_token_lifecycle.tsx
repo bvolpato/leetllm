@@ -134,11 +134,16 @@ export function create(theme: ThemeMode = 'dark') {
         color: purple,
         align: 'center',
     })
-    fig.math(leftX, updY + 49, '\\theta \\leftarrow \\theta - \\eta\\,\\nabla_\\theta \\mathcal{L}', {
-        size: 13.5,
-        color: c.textSecondary,
-        align: 'center',
-    })
+    fig.math(
+        leftX,
+        updY + 49,
+        '\\theta \\leftarrow \\theta - \\eta\\,\\nabla_\\theta \\mathcal{L}',
+        {
+            size: 13.5,
+            color: c.textSecondary,
+            align: 'center',
+        },
+    )
 
     // Right Lane Step: Rollout sample x_t + loop back to prefix
     fig.rect(rightX - boxW / 2, laneY, boxW, boxH, {
@@ -162,10 +167,10 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Clean right-side autoregressive loop back to Prefix box
     const loopX = 754
-    fig.path(
-        `M${rightX + boxW / 2} ${laneY + boxH / 2}H${loopX}V51H${cx + preW / 2 + 12}`,
-        { color: green, width: 2 },
-    )
+    fig.path(`M${rightX + boxW / 2} ${laneY + boxH / 2}H${loopX}V51H${cx + preW / 2 + 12}`, {
+        color: green,
+        width: 2,
+    })
     fig.arrow(cx + preW / 2 + 20, 51, cx + preW / 2 + 4, 51, {
         color: green,
         width: 2,

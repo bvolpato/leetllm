@@ -59,7 +59,14 @@ export function create(theme: ThemeMode = 'dark') {
     fig.path('M164 210L194 210L194 256L224 256', { color: green, width: 2 })
     fig.arrow(212, 256, 232, 256, { color: green, width: 2, head: 6 })
 
-    const drawNode = (x: number, y: number, w: number, title: string, sub: string, tone: string) => {
+    const drawNode = (
+        x: number,
+        y: number,
+        w: number,
+        title: string,
+        sub: string,
+        tone: string,
+    ) => {
         fig.rect(x, y, w, 72, {
             fill: tint(tone, c.bg, 0.13),
             stroke: tone,

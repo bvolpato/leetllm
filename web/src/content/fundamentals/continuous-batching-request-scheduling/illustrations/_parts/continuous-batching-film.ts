@@ -150,7 +150,8 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 const t = staticClock.value
                 const { useful, capacity } = cumulativeWork(t, false)
                 const utilPct = capacity > 0.001 ? (useful / capacity) * 100 : 100
-                const activeNow = t >= TOTAL_STEPS ? 0 : activeSlotsAt(Math.min(t, TOTAL_STEPS - 0.001), false)
+                const activeNow =
+                    t >= TOTAL_STEPS ? 0 : activeSlotsAt(Math.min(t, TOTAL_STEPS - 0.001), false)
                 const wasted = Math.max(0, capacity - useful)
                 const utilColor = utilPct >= 95 ? 'green' : utilPct >= 78 ? 'orange' : 'red'
                 const fillW = Math.max(4, (meterWidth * utilPct) / 100)
@@ -207,10 +208,10 @@ export function createFilm(theme: ThemeMode = 'dark') {
                     )
                         .moveTo([sideCenterX, panelTop + 560])
                         .opacity(alpha),
-                    text(
-                        `Wasted bubbles: ${wasted.toFixed(0)} slot-steps`,
-                        { size: 28, color: wasted > 0.4 ? 'red' : 'dim' },
-                    )
+                    text(`Wasted bubbles: ${wasted.toFixed(0)} slot-steps`, {
+                        size: 28,
+                        color: wasted > 0.4 ? 'red' : 'dim',
+                    })
                         .moveTo([sideCenterX, panelTop + 608])
                         .opacity(alpha),
                 ]
@@ -224,44 +225,28 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 'Four requests start together in one static GPU batch. Each slot generates one token per iteration.',
                 4.5,
             )
-            s.play(
-                staticLanes.advance(2),
-                staticClock.to(2, { ease: linear }),
-                { duration: 2.6 },
-            )
+            s.play(staticLanes.advance(2), staticClock.to(2, { ease: linear }), { duration: 2.6 })
             s.wait(1.2)
 
             s.caption(
                 'Req A hits EOS at step 2, but static batching holds the slot idle while Req E sits stuck in the queue.',
                 5.0,
             )
-            s.play(
-                staticLanes.advance(3),
-                staticClock.to(3, { ease: linear }),
-                { duration: 2.2 },
-            )
+            s.play(staticLanes.advance(3), staticClock.to(3, { ease: linear }), { duration: 2.2 })
             s.wait(1.4)
 
             s.caption(
                 'Req C finishes at step 3. Now half the GPU slots burn cycles as idle bubbles waiting for slow Req D.',
                 5.0,
             )
-            s.play(
-                staticLanes.advance(5),
-                staticClock.to(5, { ease: linear }),
-                { duration: 2.8 },
-            )
+            s.play(staticLanes.advance(5), staticClock.to(5, { ease: linear }), { duration: 2.8 })
             s.wait(1.0)
 
             s.caption(
                 'By step 6, only 16 of 24 slot-steps did useful work (66.7%). Every queued request waited for the full batch.',
                 5.5,
             )
-            s.play(
-                staticLanes.advance(6),
-                staticClock.to(6, { ease: linear }),
-                { duration: 1.8 },
-            )
+            s.play(staticLanes.advance(6), staticClock.to(6, { ease: linear }), { duration: 1.8 })
             s.wait(3.2)
 
             // ── Chapter 2: Continuous Batching ──────────────────────────────
@@ -364,10 +349,10 @@ export function createFilm(theme: ThemeMode = 'dark') {
                     })
                         .moveTo([sideCenterX, panelTop + 560])
                         .opacity(alpha),
-                    text(
-                        t >= 5.9 ? '+50% throughput vs static (16 -> 24)' : 'Zero idle bubbles',
-                        { size: 28, color: 'green' },
-                    )
+                    text(t >= 5.9 ? '+50% throughput vs static (16 -> 24)' : 'Zero idle bubbles', {
+                        size: 28,
+                        color: 'green',
+                    })
                         .moveTo([sideCenterX, panelTop + 608])
                         .opacity(alpha),
                 ]
@@ -386,39 +371,23 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 'Now replay the exact same requests with iteration-level scheduling. At step 2, Req A finishes.',
                 4.5,
             )
-            s.play(
-                contLanes.advance(2),
-                contClock.to(2, { ease: linear }),
-                { duration: 2.0 },
-            )
+            s.play(contLanes.advance(2), contClock.to(2, { ease: linear }), { duration: 2.0 })
             s.wait(0.8)
 
             s.caption(
                 'Req E enters Slot 1 immediately on the next step. At step 3, Req C finishes and Req F takes Slot 3.',
                 5.0,
             )
-            s.play(
-                contLanes.advance(3),
-                contClock.to(3, { ease: linear }),
-                { duration: 1.8 },
-            )
+            s.play(contLanes.advance(3), contClock.to(3, { ease: linear }), { duration: 1.8 })
             s.wait(1.0)
-            s.play(
-                contLanes.advance(5),
-                contClock.to(5, { ease: linear }),
-                { duration: 2.4 },
-            )
+            s.play(contLanes.advance(5), contClock.to(5, { ease: linear }), { duration: 2.4 })
             s.wait(0.6)
 
             s.caption(
                 'At step 5, Req G fills Slot 2. Continuous batching achieves 24 of 24 active slot-steps (100%), a 50% throughput gain.',
                 6.0,
             )
-            s.play(
-                contLanes.advance(6),
-                contClock.to(6, { ease: linear }),
-                { duration: 1.8 },
-            )
+            s.play(contLanes.advance(6), contClock.to(6, { ease: linear }), { duration: 1.8 })
             s.wait(3.8)
 
             // ── Chapter 3: Chunked Prefill ──────────────────────────────────

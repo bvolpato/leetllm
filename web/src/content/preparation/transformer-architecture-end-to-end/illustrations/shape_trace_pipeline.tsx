@@ -24,7 +24,12 @@ export function create(theme: ThemeMode = 'dark') {
 
     // ── Left side: Scaled scores & softmax weights for query 'the' ──────────
     fig.text(20, 26, "Query 'the'", { size: 22, weight: 750, color: blue })
-    fig.text(154, 26, 'q = [0.2, 1.2]', { size: 19, mono: true, color: c.textSecondary, weight: 600 })
+    fig.text(154, 26, 'q = [0.2, 1.2]', {
+        size: 19,
+        mono: true,
+        color: c.textSecondary,
+        weight: 600,
+    })
 
     // Table headers
     const yHead = 74

@@ -79,11 +79,56 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Smooth Pareto frontier connecting the four strategies
-    const pts: { x: number; y: number; name: string; stat: string; color: string; dx: number; dy: number; align: 'left' | 'right' | 'center' }[] = [
-        { x: 190, y: 76, name: 'Direct', stat: '190 ms · 76%', color: warm, dx: 12, dy: -6, align: 'left' },
-        { x: 360, y: 84, name: 'CoT-1', stat: '360 ms · 84%', color: blue, dx: 12, dy: -6, align: 'left' },
-        { x: 740, y: 94, name: 'Vote-5', stat: '740 ms · 94%', color: green, dx: -18, dy: -16, align: 'right' },
-        { x: 1840, y: 96, name: 'ToT', stat: '1,840 ms · 96%', color: purple, dx: -14, dy: 14, align: 'right' },
+    const pts: {
+        x: number
+        y: number
+        name: string
+        stat: string
+        color: string
+        dx: number
+        dy: number
+        align: 'left' | 'right' | 'center'
+    }[] = [
+        {
+            x: 190,
+            y: 76,
+            name: 'Direct',
+            stat: '190 ms · 76%',
+            color: warm,
+            dx: 12,
+            dy: -6,
+            align: 'left',
+        },
+        {
+            x: 360,
+            y: 84,
+            name: 'CoT-1',
+            stat: '360 ms · 84%',
+            color: blue,
+            dx: 12,
+            dy: -6,
+            align: 'left',
+        },
+        {
+            x: 740,
+            y: 94,
+            name: 'Vote-5',
+            stat: '740 ms · 94%',
+            color: green,
+            dx: -18,
+            dy: -16,
+            align: 'right',
+        },
+        {
+            x: 1840,
+            y: 96,
+            name: 'ToT',
+            stat: '1,840 ms · 96%',
+            color: purple,
+            dx: -14,
+            dy: 14,
+            align: 'right',
+        },
     ]
     plot.smoothCurve(
         pts.map((p) => [p.x, p.y] as const),

@@ -156,13 +156,18 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Clean callout for narrow 12.2% Chunk A sliver
-    fig.callout([rx + aW / 2, shareY + shareH + 4], [rx + 66, shareY + shareH + 34], 'Scaled A · 12.2%', {
-        color: blue,
-        size: 12.5,
-        weight: 700,
-        bend: 0.15,
-        align: 'left',
-    })
+    fig.callout(
+        [rx + aW / 2, shareY + shareH + 4],
+        [rx + 66, shareY + shareH + 34],
+        'Scaled A · 12.2%',
+        {
+            color: blue,
+            size: 12.5,
+            weight: 700,
+            bend: 0.15,
+            align: 'left',
+        },
+    )
 
     fig.text(rx, 350, 'Why rescaling matters:', { size: 12.5, weight: 700, color: warm })
     fig.text(rx, 372, 'Adding unscaled d_A + d_B double-counts', {

@@ -38,7 +38,14 @@ function unitPos(cos: number, sign: 1 | -1) {
 }
 
 const points: CandidatePoint[] = [
-    { short: 'p⁺', name: 'RoPE pair rotation', cos: 0.92, sign: 1, role: 'protect (positive)', tone: 'green' },
+    {
+        short: 'p⁺',
+        name: 'RoPE pair rotation',
+        cos: 0.92,
+        sign: 1,
+        role: 'protect (positive)',
+        tone: 'green',
+    },
     {
         short: 'fn',
         name: 'Unlabeled RoPE match',
@@ -48,9 +55,30 @@ const points: CandidatePoint[] = [
         tone: 'purple',
         dashed: true,
     },
-    { short: 'h₁', name: 'Sinusoidal abs bias', cos: 0.76, sign: 1, role: 'mine (hard #1)', tone: 'warm' },
-    { short: 'h₂', name: 'Learned pos embed', cos: 0.68, sign: -1, role: 'mine (hard #2)', tone: 'warm' },
-    { short: 'e₁', name: 'NF4 block packing', cos: 0.05, sign: 1, role: 'drop (easy)', tone: 'neutral' },
+    {
+        short: 'h₁',
+        name: 'Sinusoidal abs bias',
+        cos: 0.76,
+        sign: 1,
+        role: 'mine (hard #1)',
+        tone: 'warm',
+    },
+    {
+        short: 'h₂',
+        name: 'Learned pos embed',
+        cos: 0.68,
+        sign: -1,
+        role: 'mine (hard #2)',
+        tone: 'warm',
+    },
+    {
+        short: 'e₁',
+        name: 'NF4 block packing',
+        cos: 0.05,
+        sign: 1,
+        role: 'drop (easy)',
+        tone: 'neutral',
+    },
 ]
 
 const illustration = defineIllustration((c: ThemeColors) => {
@@ -63,7 +91,8 @@ const illustration = defineIllustration((c: ThemeColors) => {
     const yMax = 1.18
 
     const sx = (x: number) => pad + ((x - xMin) / (xMax - xMin)) * (plotW - pad * 2)
-    const sy = (y: number) => pad + (plotH - pad * 2) - ((y - yMin) / (yMax - yMin)) * (plotH - pad * 2)
+    const sy = (y: number) =>
+        pad + (plotH - pad * 2) - ((y - yMin) / (yMax - yMin)) * (plotH - pad * 2)
 
     // Right semicircle arc from -92 deg to +92 deg
     const unitArc = Array.from({ length: 75 }, (_, i) => {
@@ -201,7 +230,13 @@ const illustration = defineIllustration((c: ThemeColors) => {
                         </CanvasItem>,
 
                         // Direct point labels positioned cleanly outside the arc
-                        <CanvasItem key="lbl-q" x={sx(1.0) + 8} y={sy(0) - 24} width={76} height={22}>
+                        <CanvasItem
+                            key="lbl-q"
+                            x={sx(1.0) + 8}
+                            y={sy(0) - 24}
+                            width={76}
+                            height={22}
+                        >
                             <TextLabel
                                 c={c}
                                 text="q (1.0)"
@@ -212,7 +247,13 @@ const illustration = defineIllustration((c: ThemeColors) => {
                                 mono
                             />
                         </CanvasItem>,
-                        <CanvasItem key="lbl-p" x={sx(0.92) + 12} y={sy(0.39) - 12} width={76} height={22}>
+                        <CanvasItem
+                            key="lbl-p"
+                            x={sx(0.92) + 12}
+                            y={sy(0.39) - 12}
+                            width={76}
+                            height={22}
+                        >
                             <TextLabel
                                 c={c}
                                 text="p⁺ 0.92"
@@ -223,7 +264,13 @@ const illustration = defineIllustration((c: ThemeColors) => {
                                 math
                             />
                         </CanvasItem>,
-                        <CanvasItem key="lbl-fn" x={sx(0.89) + 12} y={sy(-0.46) - 10} width={76} height={22}>
+                        <CanvasItem
+                            key="lbl-fn"
+                            x={sx(0.89) + 12}
+                            y={sy(-0.46) - 10}
+                            width={76}
+                            height={22}
+                        >
                             <TextLabel
                                 c={c}
                                 text="fn 0.89"
@@ -234,7 +281,13 @@ const illustration = defineIllustration((c: ThemeColors) => {
                                 mono
                             />
                         </CanvasItem>,
-                        <CanvasItem key="lbl-h1" x={sx(0.76) + 12} y={sy(0.65) - 14} width={76} height={22}>
+                        <CanvasItem
+                            key="lbl-h1"
+                            x={sx(0.76) + 12}
+                            y={sy(0.65) - 14}
+                            width={76}
+                            height={22}
+                        >
                             <TextLabel
                                 c={c}
                                 text="h₁ 0.76"
@@ -245,7 +298,13 @@ const illustration = defineIllustration((c: ThemeColors) => {
                                 math
                             />
                         </CanvasItem>,
-                        <CanvasItem key="lbl-h2" x={sx(0.68) + 12} y={sy(-0.73) - 10} width={76} height={22}>
+                        <CanvasItem
+                            key="lbl-h2"
+                            x={sx(0.68) + 12}
+                            y={sy(-0.73) - 10}
+                            width={76}
+                            height={22}
+                        >
                             <TextLabel
                                 c={c}
                                 text="h₂ 0.68"
@@ -256,7 +315,13 @@ const illustration = defineIllustration((c: ThemeColors) => {
                                 math
                             />
                         </CanvasItem>,
-                        <CanvasItem key="lbl-e1" x={sx(0.05) + 14} y={sy(1.0) - 24} width={80} height={22}>
+                        <CanvasItem
+                            key="lbl-e1"
+                            x={sx(0.05) + 14}
+                            y={sy(1.0) - 24}
+                            width={80}
+                            height={22}
+                        >
                             <TextLabel
                                 c={c}
                                 text="e₁ 0.05"
@@ -269,7 +334,13 @@ const illustration = defineIllustration((c: ThemeColors) => {
                         </CanvasItem>,
 
                         // Cosine threshold annotations
-                        <CanvasItem key="zone-mine" x={sx(0.6) - 38} y={sy(-1.02)} width={86} height={20}>
+                        <CanvasItem
+                            key="zone-mine"
+                            x={sx(0.6) - 38}
+                            y={sy(-1.02)}
+                            width={86}
+                            height={20}
+                        >
                             <TextLabel
                                 c={c}
                                 text="mine >=0.6"
@@ -281,7 +352,13 @@ const illustration = defineIllustration((c: ThemeColors) => {
                                 mono
                             />
                         </CanvasItem>,
-                        <CanvasItem key="zone-audit" x={sx(0.85) - 42} y={sy(1.09)} width={92} height={20}>
+                        <CanvasItem
+                            key="zone-audit"
+                            x={sx(0.85) - 42}
+                            y={sy(1.09)}
+                            width={92}
+                            height={20}
+                        >
                             <TextLabel
                                 c={c}
                                 text="audit >0.85"

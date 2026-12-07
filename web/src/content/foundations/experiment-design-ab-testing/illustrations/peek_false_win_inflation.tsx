@@ -38,9 +38,15 @@ export function create(theme: ThemeMode = 'dark') {
     )
 
     // Shaded rejection zones (|z| > 1.96) and calm null band
-    fig.rect(leftPlot.area.x, leftPlot.area.y, leftPlot.area.width, leftPlot.py(1.96) - leftPlot.area.y, {
-        fill: tint(red, c.bg, isLight ? 0.1 : 0.16),
-    })
+    fig.rect(
+        leftPlot.area.x,
+        leftPlot.area.y,
+        leftPlot.area.width,
+        leftPlot.py(1.96) - leftPlot.area.y,
+        {
+            fill: tint(red, c.bg, isLight ? 0.1 : 0.16),
+        },
+    )
     fig.rect(
         leftPlot.area.x,
         leftPlot.py(-1.96),

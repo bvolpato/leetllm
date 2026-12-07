@@ -60,7 +60,13 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.5,
         radius: 6,
     })
-    fig.text(xStart + 130, ySrc + 22, 't3: v1 (exp 200)', { size: 13.5, mono: true, weight: 700, color: green, align: 'center' })
+    fig.text(xStart + 130, ySrc + 22, 't3: v1 (exp 200)', {
+        size: 13.5,
+        mono: true,
+        weight: 700,
+        color: green,
+        align: 'center',
+    })
 
     fig.rect(424, ySrc, 326, barH, {
         fill: tint(blue, c.bg, theme === 'light' ? 0.14 : 0.22),
@@ -68,7 +74,13 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.5,
         radius: 6,
     })
-    fig.text(587, ySrc + 22, 't3: v2 updated (exp 200)', { size: 13.5, mono: true, weight: 700, color: blue, align: 'center' })
+    fig.text(587, ySrc + 22, 't3: v2 updated (exp 200)', {
+        size: 13.5,
+        mono: true,
+        weight: 700,
+        color: blue,
+        align: 'center',
+    })
 
     fig.rect(754, ySrc, 106, barH, {
         fill: tint(red, c.bg, theme === 'light' ? 0.14 : 0.22),
@@ -76,7 +88,13 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.5,
         radius: 6,
     })
-    fig.text(807, ySrc + 22, 'expired', { size: 13.5, mono: true, weight: 700, color: red, align: 'center' })
+    fig.text(807, ySrc + 22, 'expired', {
+        size: 13.5,
+        mono: true,
+        weight: 700,
+        color: red,
+        align: 'center',
+    })
 
     // Track 2: Async Index bars (v1 lags past t=102 until sync -> v2 -> expired)
     const yIdx = 176
@@ -86,7 +104,13 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.5,
         radius: 6,
     })
-    fig.text(xStart + 130, yIdx + 22, 'index: v1 (matches)', { size: 13.5, mono: true, weight: 700, color: green, align: 'center' })
+    fig.text(xStart + 130, yIdx + 22, 'index: v1 (matches)', {
+        size: 13.5,
+        mono: true,
+        weight: 700,
+        color: green,
+        align: 'center',
+    })
 
     fig.rect(424, yIdx, 148, barH, {
         fill: tint(warm, c.bg, theme === 'light' ? 0.18 : 0.26),
@@ -94,7 +118,13 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.8,
         radius: 6,
     })
-    fig.text(498, yIdx + 22, 'v1 (STALE lag)', { size: 13, mono: true, weight: 700, color: warm, align: 'center' })
+    fig.text(498, yIdx + 22, 'v1 (STALE lag)', {
+        size: 13,
+        mono: true,
+        weight: 700,
+        color: warm,
+        align: 'center',
+    })
 
     fig.rect(576, yIdx, 174, barH, {
         fill: tint(blue, c.bg, theme === 'light' ? 0.12 : 0.18),
@@ -102,7 +132,13 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.4,
         radius: 6,
     })
-    fig.text(663, yIdx + 22, 'synced: v2', { size: 13, mono: true, weight: 700, color: blue, align: 'center' })
+    fig.text(663, yIdx + 22, 'synced: v2', {
+        size: 13,
+        mono: true,
+        weight: 700,
+        color: blue,
+        align: 'center',
+    })
 
     fig.rect(754, yIdx, 106, barH, {
         fill: tint(red, c.bg, theme === 'light' ? 0.14 : 0.22),
@@ -110,7 +146,13 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.5,
         radius: 6,
     })
-    fig.text(807, yIdx + 22, 't >= 200', { size: 13, mono: true, weight: 700, color: red, align: 'center' })
+    fig.text(807, yIdx + 22, 't >= 200', {
+        size: 13,
+        mono: true,
+        weight: 700,
+        color: red,
+        align: 'center',
+    })
 
     // Read Outcome badges aligned under the 3 checkpoints
     const outcomes = [
@@ -125,15 +167,31 @@ export function create(theme: ThemeMode = 'dark') {
             strokeWidth: 1.7,
             radius: 8,
         })
-        fig.text(o.cx, 280, o.title, { size: 13.5, mono: true, weight: 700, color: o.tone, align: 'center' })
-        fig.text(o.cx, 303, o.sub, { size: 12.5, mono: o.tone === green, color: c.textPrimary, align: 'center' })
+        fig.text(o.cx, 280, o.title, {
+            size: 13.5,
+            mono: true,
+            weight: 700,
+            color: o.tone,
+            align: 'center',
+        })
+        fig.text(o.cx, 303, o.sub, {
+            size: 12.5,
+            mono: o.tone === green,
+            color: c.textPrimary,
+            align: 'center',
+        })
     }
 
-    fig.text(510, 348, 'Read path verifies version equality and t < exp before returning any indexed projection.', {
-        size: 13,
-        color: c.textSecondary,
-        align: 'center',
-    })
+    fig.text(
+        510,
+        348,
+        'Read path verifies version equality and t < exp before returning any indexed projection.',
+        {
+            size: 13,
+            color: c.textSecondary,
+            align: 'center',
+        },
+    )
 
     return fig.render()
 }

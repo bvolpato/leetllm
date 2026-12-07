@@ -68,18 +68,13 @@ export function create(theme: ThemeMode = 'dark') {
         plot.point(x, y, { color: green, r: 5 })
         if (x === 0) return
         const lbl = y > 0 ? `+${y.toFixed(2)}` : `−${Math.abs(y).toFixed(2)}`
-        fig.text(
-            x === 2 ? plot.px(x) - 10 : plot.px(x),
-            plot.py(y) + (x === 2 ? 18 : -18),
-            lbl,
-            {
-                size: 14,
-                mono: true,
-                weight: 700,
-                color: green,
-                align: x === 2 ? 'right' : 'center',
-            },
-        )
+        fig.text(x === 2 ? plot.px(x) - 10 : plot.px(x), plot.py(y) + (x === 2 ? 18 : -18), lbl, {
+            size: 14,
+            mono: true,
+            weight: 700,
+            color: green,
+            align: x === 2 ? 'right' : 'center',
+        })
     })
 
     rejected.slice(1).forEach((y, idx) => {

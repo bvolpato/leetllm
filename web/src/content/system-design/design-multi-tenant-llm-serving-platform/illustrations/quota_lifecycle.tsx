@@ -139,15 +139,10 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Row 3: 420 settled + 280 released + 300 existing = 580 available
     seg(0, 420, rows[2]!.y, blue, '420 settled', onBlue)
-    seg(
-        420,
-        700,
-        rows[2]!.y,
-        soft(green, theme === 'light' ? 0.14 : 0.2),
-        '+280 released',
-        green,
-        { stroke: green, dash: true },
-    )
+    seg(420, 700, rows[2]!.y, soft(green, theme === 'light' ? 0.14 : 0.2), '+280 released', green, {
+        stroke: green,
+        dash: true,
+    })
     seg(700, 1000, rows[2]!.y, soft(green, theme === 'light' ? 0.22 : 0.28), '300 free', green, {
         stroke: green,
     })

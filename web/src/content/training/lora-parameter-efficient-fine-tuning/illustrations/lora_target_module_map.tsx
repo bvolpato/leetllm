@@ -9,10 +9,38 @@ export const qwen2Modules = [
     { name: 'k_proj', input: 16, output: 8, queryValue: false, attention: true, allLinear: true },
     { name: 'v_proj', input: 16, output: 8, queryValue: true, attention: true, allLinear: true },
     { name: 'o_proj', input: 16, output: 16, queryValue: false, attention: true, allLinear: true },
-    { name: 'gate_proj', input: 16, output: 32, queryValue: false, attention: false, allLinear: true },
-    { name: 'up_proj', input: 16, output: 32, queryValue: false, attention: false, allLinear: true },
-    { name: 'down_proj', input: 32, output: 16, queryValue: false, attention: false, allLinear: true },
-    { name: 'lm_head', input: 16, output: 32, queryValue: false, attention: false, allLinear: false },
+    {
+        name: 'gate_proj',
+        input: 16,
+        output: 32,
+        queryValue: false,
+        attention: false,
+        allLinear: true,
+    },
+    {
+        name: 'up_proj',
+        input: 16,
+        output: 32,
+        queryValue: false,
+        attention: false,
+        allLinear: true,
+    },
+    {
+        name: 'down_proj',
+        input: 32,
+        output: 16,
+        queryValue: false,
+        attention: false,
+        allLinear: true,
+    },
+    {
+        name: 'lm_head',
+        input: 16,
+        output: 32,
+        queryValue: false,
+        attention: false,
+        allLinear: false,
+    },
 ] as const
 
 const rank = 2
@@ -154,9 +182,27 @@ export function create(theme: ThemeMode = 'dark') {
     fig.text(rX, 96, 'Shared scale (0–512)', { size: 14, color: muted })
 
     const totals = [
-        { name: 'Q / V only', sub: '2 projections', val: targetTotals.queryValue, color: purple, y: 140 },
-        { name: 'All attention', sub: '4 projections', val: targetTotals.attention, color: cyan, y: 230 },
-        { name: 'All linear', sub: '7 projections', val: targetTotals.allLinear, color: green, y: 320 },
+        {
+            name: 'Q / V only',
+            sub: '2 projections',
+            val: targetTotals.queryValue,
+            color: purple,
+            y: 140,
+        },
+        {
+            name: 'All attention',
+            sub: '4 projections',
+            val: targetTotals.attention,
+            color: cyan,
+            y: 230,
+        },
+        {
+            name: 'All linear',
+            sub: '7 projections',
+            val: targetTotals.allLinear,
+            color: green,
+            y: 320,
+        },
     ]
 
     const maxBarW = 196

@@ -26,7 +26,10 @@ export function create(theme: ThemeMode = 'dark') {
         align: 'center',
     })
 
-    const left = fig.plot({ x: 54, y: 54, width: 278, height: 278 }, { x: [-1.15, 2.35], y: [-1.15, 2.35] })
+    const left = fig.plot(
+        { x: 54, y: 54, width: 278, height: 278 },
+        { x: [-1.15, 2.35], y: [-1.15, 2.35] },
+    )
     left.axes({
         xTicks: [-1, 0, 1, 2],
         yTicks: [-1, 0, 1, 2],
@@ -103,14 +106,17 @@ export function create(theme: ThemeMode = 'dark') {
         weight: 700,
     })
 
-    const right = fig.plot({ x: 410, y: 54, width: 306, height: 278 }, { x: [-1.72, 2.55], y: [-1.15, 2.45] })
+    const right = fig.plot(
+        { x: 410, y: 54, width: 306, height: 278 },
+        { x: [-1.72, 2.55], y: [-1.15, 2.45] },
+    )
     right.axes({
         xTicks: [-1, 0, 1, 2],
         yTicks: [-1, 0, 1, 2],
         xFormat: (v) => (v > 0 ? `+${v}` : v < 0 ? `−${Math.abs(v)}` : '0'),
         yFormat: (v) => (v < 0 ? `−${Math.abs(v)}` : String(v)),
         xLabel: 'Steering strength α',
-        yLabel: "x′ · v",
+        yLabel: 'x′ · v',
         labelSize: 13.5,
         grid: true,
     })

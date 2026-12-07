@@ -75,7 +75,13 @@ export function create(theme: ThemeMode = 'dark') {
             strokeWidth: 1,
             radius: 6,
         })
-        fig.text(cx, 64, st.t, { size: 15.5, weight: 700, mono: true, color: st.tone, align: 'center' })
+        fig.text(cx, 64, st.t, {
+            size: 15.5,
+            weight: 700,
+            mono: true,
+            color: st.tone,
+            align: 'center',
+        })
 
         const cell = gridSize / 12
         const loColor = theme === 'light' ? '#ebe6d9' : '#131822'
@@ -90,17 +96,30 @@ export function create(theme: ThemeMode = 'dark') {
                     norm < 0.55
                         ? tint(hiColor, loColor, norm / 0.55)
                         : tint(midColor, hiColor, (norm - 0.55) / 0.45)
-                fig.rect(gx + col * cell, gridY + r * cell, cell - 0.7, cell - 0.7, { fill, radius: 1.2 })
+                fig.rect(gx + col * cell, gridY + r * cell, cell - 0.7, cell - 0.7, {
+                    fill,
+                    radius: 1.2,
+                })
             }
         }
-        fig.rect(gx, gridY, gridSize, gridSize, { stroke: tint(st.tone, c.bg, 0.5), strokeWidth: 1.25, radius: 4 })
+        fig.rect(gx, gridY, gridSize, gridSize, {
+            stroke: tint(st.tone, c.bg, 0.5),
+            strokeWidth: 1.25,
+            radius: 4,
+        })
 
         if (idx < stages.length - 1) {
-            fig.arrow(gx + gridSize + 8, gridY + gridSize / 2, gx + stepX - 8, gridY + gridSize / 2, {
-                color: c.textMuted,
-                width: 1.75,
-                head: 6,
-            })
+            fig.arrow(
+                gx + gridSize + 8,
+                gridY + gridSize / 2,
+                gx + stepX - 8,
+                gridY + gridSize / 2,
+                {
+                    color: c.textMuted,
+                    width: 1.75,
+                    head: 6,
+                },
+            )
         }
 
         const baseY = gridY + gridSize + 20
@@ -119,22 +138,42 @@ export function create(theme: ThemeMode = 'dark') {
         fig.text(gx, ySig, 'sig', { size: 15, mono: true, color: green })
         fig.rect(barX, ySig - 5, barW, 10, { fill: tint(c.borderSubtle, c.bg, 0.45), radius: 3 })
         fig.rect(barX, ySig - 5, Math.max(2, sig * barW), 10, { fill: green, radius: 3 })
-        fig.text(gx + gridSize, ySig, sig.toFixed(2), { size: 15, mono: true, color: green, align: 'right' })
+        fig.text(gx + gridSize, ySig, sig.toFixed(2), {
+            size: 15,
+            mono: true,
+            color: green,
+            align: 'right',
+        })
 
         const yNoi = baseY + 52
         fig.text(gx, yNoi, 'noi', { size: 15, mono: true, color: red })
         fig.rect(barX, yNoi - 5, barW, 10, { fill: tint(c.borderSubtle, c.bg, 0.45), radius: 3 })
         fig.rect(barX, yNoi - 5, Math.max(2, noi * barW), 10, { fill: red, radius: 3 })
-        fig.text(gx + gridSize, yNoi, noi.toFixed(2), { size: 15, mono: true, color: red, align: 'right' })
+        fig.text(gx + gridSize, yNoi, noi.toFixed(2), {
+            size: 15,
+            mono: true,
+            color: red,
+            align: 'right',
+        })
 
-        fig.text(cx, baseY + 80, st.label, { size: 15.5, color: st.tone, weight: 700, align: 'center' })
+        fig.text(cx, baseY + 80, st.label, {
+            size: 15.5,
+            color: st.tone,
+            weight: 700,
+            align: 'center',
+        })
     })
 
-    fig.math(width / 2, 376, '(\\sqrt{\\bar{\\alpha}_t})^2 + (\\sqrt{1 - \\bar{\\alpha}_t})^2 = 1', {
-        size: 15.5,
-        color: c.textSecondary,
-        align: 'center',
-    })
+    fig.math(
+        width / 2,
+        376,
+        '(\\sqrt{\\bar{\\alpha}_t})^2 + (\\sqrt{1 - \\bar{\\alpha}_t})^2 = 1',
+        {
+            size: 15.5,
+            color: c.textSecondary,
+            align: 'center',
+        },
+    )
 
     return fig.render()
 }

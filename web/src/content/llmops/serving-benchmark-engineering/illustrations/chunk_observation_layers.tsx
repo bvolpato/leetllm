@@ -186,15 +186,22 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Summary brace beneath the 4 inter-token gaps
-    fig.brace(tToX(240), lane2Y + 22, tToX(480), lane2Y + 22, 'ITL gaps: 40, 40, 120, 40 ms (TPOT = 60 ms)', {
-        side: 1,
-        depth: 10,
-        labelGap: 14,
-        color: green,
-        labelColor: c.textPrimary,
-        labelSize: 13,
-        weight: 600,
-    })
+    fig.brace(
+        tToX(240),
+        lane2Y + 22,
+        tToX(480),
+        lane2Y + 22,
+        'ITL gaps: 40, 40, 120, 40 ms (TPOT = 60 ms)',
+        {
+            side: 1,
+            depth: 10,
+            labelGap: 14,
+            color: green,
+            labelColor: c.textPrimary,
+            labelSize: 13,
+            weight: 600,
+        },
+    )
 
     // Shared bottom millisecond clock axis
     const axisY = 360

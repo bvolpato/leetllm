@@ -31,7 +31,12 @@ export function create(theme: ThemeMode = 'dark') {
             radius: 8,
         })
         fig.text(119, w.y + 20, w.name, { size: 14, weight: 700, color: w.tone, align: 'center' })
-        fig.text(119, w.y + 42, w.sha, { size: 12.5, mono: true, color: c.textPrimary, align: 'center' })
+        fig.text(119, w.y + 42, w.sha, {
+            size: 12.5,
+            mono: true,
+            color: c.textPrimary,
+            align: 'center',
+        })
         fig.text(119, w.y + 60, w.detail, { size: 12, color: c.textSecondary, align: 'center' })
 
         // Curved fan-in arrows to append reducer
@@ -67,9 +72,20 @@ export function create(theme: ThemeMode = 'dark') {
             strokeWidth: 1.4,
             radius: 6,
         })
-        fig.text(sl.x + 34, 153, sl.label, { size: 13, mono: true, weight: 700, color: sl.tone, align: 'center' })
+        fig.text(sl.x + 34, 153, sl.label, {
+            size: 13,
+            mono: true,
+            weight: 700,
+            color: sl.tone,
+            align: 'center',
+        })
     }
-    fig.text(440, 194, 'all 3 results preserved in list', { size: 12, color: green, weight: 600, align: 'center' })
+    fig.text(440, 194, 'all 3 results preserved in list', {
+        size: 12,
+        color: green,
+        weight: 600,
+        align: 'center',
+    })
 
     // Center Bottom: Contrast - Missing reducer scalar overwrite (rejected)
     fig.rect(310, 248, 260, 86, {
@@ -78,9 +94,24 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.5,
         radius: 9,
     })
-    fig.text(440, 272, 'Without Reducer (Scalar)', { size: 13.5, weight: 700, color: red, align: 'center' })
-    fig.text(440, 296, 'concurrent write overwrites state', { size: 12.5, color: c.textPrimary, align: 'center' })
-    fig.text(440, 317, 'REJECTED: InvalidUpdateError', { size: 12, mono: true, weight: 700, color: red, align: 'center' })
+    fig.text(440, 272, 'Without Reducer (Scalar)', {
+        size: 13.5,
+        weight: 700,
+        color: red,
+        align: 'center',
+    })
+    fig.text(440, 296, 'concurrent write overwrites state', {
+        size: 12.5,
+        color: c.textPrimary,
+        align: 'center',
+    })
+    fig.text(440, 317, 'REJECTED: InvalidUpdateError', {
+        size: 12,
+        mono: true,
+        weight: 700,
+        color: red,
+        align: 'center',
+    })
 
     // Right: Merge Node Validator
     fig.arrow(572, 142, 622, 142, { color: green, width: 2, head: 7 })
@@ -92,8 +123,16 @@ export function create(theme: ThemeMode = 'dark') {
     })
     fig.text(753, 88, 'Merge Node Checks', { size: 15, weight: 700, color: green, align: 'center' })
     fig.line(646, 108, 860, 108, { color: tint(green, c.bg, 0.45), width: 1 })
-    fig.text(644, 132, '1. Unique keys: {diff, test, scan}', { size: 12.5, weight: 600, color: c.textPrimary })
-    fig.text(644, 160, '2. All digests == HEAD 8f1a3b', { size: 12.5, weight: 600, color: c.textPrimary })
+    fig.text(644, 132, '1. Unique keys: {diff, test, scan}', {
+        size: 12.5,
+        weight: 600,
+        color: c.textPrimary,
+    })
+    fig.text(644, 160, '2. All digests == HEAD 8f1a3b', {
+        size: 12.5,
+        weight: 600,
+        color: c.textPrimary,
+    })
     fig.text(644, 190, '→ Emit single patch bundle', { size: 13, weight: 700, color: green })
 
     return fig.render()

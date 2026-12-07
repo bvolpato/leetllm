@@ -66,19 +66,27 @@ export function createFilm(theme: ThemeMode = 'dark') {
             const rowLab = text('Label', { size: 28, color: 'ink' }).moveTo([-842, yLabel])
 
             // Top brackets: Context (0..4) vs Scored (5..7)
-            const ctxLine = line([colX(0) - tileW / 2, yBracket + 24], [colX(4) + tileW / 2, yBracket + 24], {
-                stroke: 'blue',
-                width: 4,
-            })
+            const ctxLine = line(
+                [colX(0) - tileW / 2, yBracket + 24],
+                [colX(4) + tileW / 2, yBracket + 24],
+                {
+                    stroke: 'blue',
+                    width: 4,
+                },
+            )
             const ctxTitle = text('Context: read in attention, NOT scored', {
                 size: 28,
                 color: 'blue',
             }).moveTo([(colX(0) + colX(4)) / 2, yBracket - 6])
 
-            const scLine = line([colX(5) - tileW / 2, yBracket + 24], [colX(7) + tileW / 2, yBracket + 24], {
-                stroke: 'green',
-                width: 4,
-            })
+            const scLine = line(
+                [colX(5) - tileW / 2, yBracket + 24],
+                [colX(7) + tileW / 2, yBracket + 24],
+                {
+                    stroke: 'green',
+                    width: 4,
+                },
+            )
             const scTitle = text('Assistant reply: scored', {
                 size: 28,
                 color: 'green',
@@ -176,10 +184,13 @@ export function createFilm(theme: ThemeMode = 'dark') {
                             size: 30,
                             color: 'blue',
                         }),
-                        text('System, user, and assistant header tokens stay visible to every later token.', {
-                            size: 26,
-                            color: 'dim',
-                        }),
+                        text(
+                            'System, user, and assistant header tokens stay visible to every later token.',
+                            {
+                                size: 26,
+                                color: 'dim',
+                            },
+                        ),
                     ],
                     { gap: 12, align: 'center' },
                 ),
@@ -194,10 +205,13 @@ export function createFilm(theme: ThemeMode = 'dark') {
                             size: 30,
                             color: 'yellow',
                         }),
-                        text('Positions 0–4 contribute zero loss; weights only train to generate the reply.', {
-                            size: 26,
-                            color: 'ink',
-                        }),
+                        text(
+                            'Positions 0–4 contribute zero loss; weights only train to generate the reply.',
+                            {
+                                size: 26,
+                                color: 'ink',
+                            },
+                        ),
                     ],
                     { gap: 12, align: 'center' },
                 ),
@@ -212,10 +226,13 @@ export function createFilm(theme: ThemeMode = 'dark') {
                             '\\mathcal{L}_{\\text{SFT}} = \\frac{1}{3}\\big(-\\log 0.8 - \\log 0.7 - \\log 0.9\\big) = 0.228',
                             { size: 34, color: 'green' },
                         ),
-                        text('Logits at positions 4, 5, 6 predict labels 5, 6, 7 (one-step shift).', {
-                            size: 25,
-                            color: 'dim',
-                        }),
+                        text(
+                            'Logits at positions 4, 5, 6 predict labels 5, 6, 7 (one-step shift).',
+                            {
+                                size: 25,
+                                color: 'dim',
+                            },
+                        ),
                     ],
                     { gap: 10, align: 'center' },
                 ),

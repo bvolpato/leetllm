@@ -170,12 +170,34 @@ export const create = (theme: ThemeMode = 'dark') => {
     ]
 
     const cleanLabels = [
-        lbl(c, '1 · Unsharded 70B State: 1,120 GB (16 B/param)', 30, 24, 690, 24, 17, c.textPrimary, 800),
+        lbl(
+            c,
+            '1 · Unsharded 70B State: 1,120 GB (16 B/param)',
+            30,
+            24,
+            690,
+            24,
+            17,
+            c.textPrimary,
+            800,
+        ),
         ...components.flatMap((item, i) => {
             const y = 64 + i * 40
             return [
                 lbl(c, item.name, 30, y, 160, 22, 16, item.tone, 700),
-                lbl(c, `${item.amount} GB (${item.bytes})`, 480, y, 250, 22, 16, item.tone, 700, 'left', true),
+                lbl(
+                    c,
+                    `${item.amount} GB (${item.bytes})`,
+                    480,
+                    y,
+                    250,
+                    22,
+                    16,
+                    item.tone,
+                    700,
+                    'left',
+                    true,
+                ),
             ]
         }),
         lbl(c, '2 · Sharded State per Rank (80 GB GPU)', 30, 262, 386, 24, 17, c.textPrimary, 800),
@@ -202,7 +224,13 @@ export const create = (theme: ThemeMode = 'dark') => {
                 height,
                 children: createElement(
                     'svg',
-                    { width, height, viewBox: `0 0 ${width} ${height}`, role: 'presentation', 'aria-hidden': true },
+                    {
+                        width,
+                        height,
+                        viewBox: `0 0 ${width} ${height}`,
+                        role: 'presentation',
+                        'aria-hidden': true,
+                    },
                     ...geometry,
                 ),
             }),

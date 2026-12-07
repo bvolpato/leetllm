@@ -60,9 +60,36 @@ export function create(theme: ThemeMode = 'dark') {
 
     const topY = 46
     const topH = 82
-    drawNode(18, topY, 224, topH, 'T1-T2 · 40k OOM', 'chunked_prefill = false', 'max_batch_tokens = 32768', blue)
-    drawNode(278, topY, 224, topH, 'T3 · patch_config', 'chunked_prefill = true', 'status: 200 COMPLETED', green)
-    drawNode(538, topY, 224, topH, 'T4 · Candidate reply', '"Enable chunked prefill"', 'Repeats completed fix', warm)
+    drawNode(
+        18,
+        topY,
+        224,
+        topH,
+        'T1-T2 · 40k OOM',
+        'chunked_prefill = false',
+        'max_batch_tokens = 32768',
+        blue,
+    )
+    drawNode(
+        278,
+        topY,
+        224,
+        topH,
+        'T3 · patch_config',
+        'chunked_prefill = true',
+        'status: 200 COMPLETED',
+        green,
+    )
+    drawNode(
+        538,
+        topY,
+        224,
+        topH,
+        'T4 · Candidate reply',
+        '"Enable chunked prefill"',
+        'Repeats completed fix',
+        warm,
+    )
 
     fig.arrow(244, topY + topH / 2, 274, topY + topH / 2, { color: blue, width: 2, head: 6.5 })
     fig.arrow(504, topY + topH / 2, 534, topY + topH / 2, { color: green, width: 2, head: 6.5 })
@@ -127,16 +154,7 @@ export function create(theme: ThemeMode = 'dark') {
         color: green,
         align: 'center',
     })
-    drawNode(
-        440,
-        r2Y,
-        322,
-        rowH,
-        'Repeat flagged',
-        'Ask to check max_batch_tokens',
-        null,
-        green,
-    )
+    drawNode(440, r2Y, 322, rowH, 'Repeat flagged', 'Ask to check max_batch_tokens', null, green)
 
     return fig.render()
 }

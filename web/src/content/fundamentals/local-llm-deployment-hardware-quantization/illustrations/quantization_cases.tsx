@@ -35,7 +35,13 @@ export function create(theme: ThemeMode = 'dark') {
     fig.line(24, 72, width - 24, 72, { color: c.border, width: 1.2 })
 
     const cases = [
-        { name: 'json_tool_schema', base: true, quant: false, delta: 'REGRESSED (blocks)', tone: red },
+        {
+            name: 'json_tool_schema',
+            base: true,
+            quant: false,
+            delta: 'REGRESSED (blocks)',
+            tone: red,
+        },
         { name: 'mmlu_core', base: true, quant: true, delta: 'unchanged', tone: c.textSecondary },
         { name: 'gsm8k_exact', base: true, quant: true, delta: 'unchanged', tone: c.textSecondary },
         { name: 'long_ctx_recall', base: false, quant: true, delta: 'improved', tone: warm },

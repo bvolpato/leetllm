@@ -65,7 +65,10 @@ export function create(theme: ThemeMode = 'dark') {
     // Subtle filled ellipse interior
     const ellD =
         gramEllipse
-            .map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${plot.px(x).toFixed(2)} ${plot.py(y).toFixed(2)}`)
+            .map(
+                ([x, y], i) =>
+                    `${i === 0 ? 'M' : 'L'}${plot.px(x).toFixed(2)} ${plot.py(y).toFixed(2)}`,
+            )
             .join('') + 'Z'
     fig.path(ellD, {
         fill: purple,
@@ -144,10 +147,15 @@ export function create(theme: ThemeMode = 'dark') {
         weight: 600,
         color: purple,
     })
-    fig.math(rx + 14, 174, String.raw`G\mathbf{v}_+ = 3\mathbf{v}_+ \;\Rightarrow\; \lambda_1 = 3,\; \sigma_1 = \sqrt{3}`, {
-        size: 15,
-        color: c.textPrimary,
-    })
+    fig.math(
+        rx + 14,
+        174,
+        String.raw`G\mathbf{v}_+ = 3\mathbf{v}_+ \;\Rightarrow\; \lambda_1 = 3,\; \sigma_1 = \sqrt{3}`,
+        {
+            size: 15,
+            color: c.textPrimary,
+        },
+    )
 
     // Eigenpair 2 pill accent
     fig.rect(rx, 224, 4, 66, { fill: cyan, radius: 2 })
@@ -156,10 +164,15 @@ export function create(theme: ThemeMode = 'dark') {
         weight: 600,
         color: cyan,
     })
-    fig.math(rx + 14, 264, String.raw`G\mathbf{v}_- = 1\mathbf{v}_- \;\Rightarrow\; \lambda_2 = 1,\; \sigma_2 = 1`, {
-        size: 15,
-        color: c.textPrimary,
-    })
+    fig.math(
+        rx + 14,
+        264,
+        String.raw`G\mathbf{v}_- = 1\mathbf{v}_- \;\Rightarrow\; \lambda_2 = 1,\; \sigma_2 = 1`,
+        {
+            size: 15,
+            color: c.textPrimary,
+        },
+    )
 
     // Key legend strip on bottom right
     fig.rect(rx, 318, width - rx - 14, 72, {

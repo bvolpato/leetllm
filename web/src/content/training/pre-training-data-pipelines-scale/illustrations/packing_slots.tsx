@@ -156,9 +156,30 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     const packedBlocks = [
-        { name: 'Block 1', items: [{ id: 'A', len: 7 }, { id: 'E', len: 3 }], pad: 0 },
-        { name: 'Block 2', items: [{ id: 'B', len: 6 }, { id: 'F', len: 2 }], pad: 2 },
-        { name: 'Block 3', items: [{ id: 'C', len: 5 }, { id: 'D', len: 5 }], pad: 0 },
+        {
+            name: 'Block 1',
+            items: [
+                { id: 'A', len: 7 },
+                { id: 'E', len: 3 },
+            ],
+            pad: 0,
+        },
+        {
+            name: 'Block 2',
+            items: [
+                { id: 'B', len: 6 },
+                { id: 'F', len: 2 },
+            ],
+            pad: 2,
+        },
+        {
+            name: 'Block 3',
+            items: [
+                { id: 'C', len: 5 },
+                { id: 'D', len: 5 },
+            ],
+            pad: 0,
+        },
     ]
 
     packedBlocks.forEach((b, i) => {

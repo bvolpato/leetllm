@@ -177,10 +177,9 @@ export function create(theme: ThemeMode = 'dark') {
         { color: green, width: 3.4 },
     )
     // Upward arrowhead landing right on bottom-right of [μ, σ]
-    fig.path(
-        `M${xEnc + 64} ${y2 + 18} L${xEnc + 59} ${y2 + 28} L${xEnc + 69} ${y2 + 28} Z`,
-        { fill: green },
-    )
+    fig.path(`M${xEnc + 64} ${y2 + 18} L${xEnc + 59} ${y2 + 28} L${xEnc + 69} ${y2 + 28} Z`, {
+        fill: green,
+    })
     fig.text(448, y2Grad + 24, '∂z/∂μ = 1,  ∂z/∂σ = ε  (reconstruction flows back to μ, σ)', {
         size: 16,
         mono: true,

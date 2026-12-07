@@ -121,9 +121,17 @@ export function create(theme: ThemeMode = 'dark') {
         })
     }
     drawMiniChip(rightX + 18, 122, 'Issue + repo', blue)
-    f.arrow(rightX + 140, stripY + 16, rightX + 168, stripY + 16, { color: warm, width: 1.6, head: 5 })
+    f.arrow(rightX + 140, stripY + 16, rightX + 168, stripY + 16, {
+        color: warm,
+        width: 1.6,
+        head: 5,
+    })
     drawMiniChip(rightX + 170, 128, 'Localize files', warm)
-    f.arrow(rightX + 298, stripY + 16, rightX + 326, stripY + 16, { color: green, width: 1.6, head: 5 })
+    f.arrow(rightX + 298, stripY + 16, rightX + 326, stripY + 16, {
+        color: green,
+        width: 1.6,
+        head: 5,
+    })
     drawMiniChip(rightX + 328, 114, 'Patch diff', green)
 
     // Dense mini repository file-map (16 cols x 6 rows = 96 file tiles representing ~3,010 files)
@@ -172,16 +180,11 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Callout from highlighted target tiles cleanly below the map
     const mapBot = mapY + rows * (tileH + gapY)
-    f.callout(
-        [hlX + tileW + 8, hlY + tileH * 2 + gapY + 6],
-        [rightX + 216, mapBot + 24],
-        '',
-        {
-            color: warm,
-            bend: 0.16,
-            head: 5,
-        },
-    )
+    f.callout([hlX + tileW + 8, hlY + tileH * 2 + gapY + 6], [rightX + 216, mapBot + 24], '', {
+        color: warm,
+        bend: 0.16,
+        head: 5,
+    })
     f.text(rightX + 216, mapBot + 38, '~1.7 target files edited (~32.8 lines)', {
         size: 14,
         weight: 700,

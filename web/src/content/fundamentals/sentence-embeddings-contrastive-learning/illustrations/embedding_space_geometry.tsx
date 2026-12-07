@@ -38,11 +38,14 @@ export function create(theme: ThemeMode = 'dark') {
     // Shaded angular separation wedge from 0° to 120°
     const [p120x, p120y] = pt(120, R)
     const [p0x, p0y] = pt(0, R)
-    fig.path(`M${cx} ${cy} L${p0x.toFixed(1)} ${p0y.toFixed(1)} A${R} ${R} 0 0 0 ${p120x.toFixed(1)} ${p120y.toFixed(1)} Z`, {
-        fill: warm,
-        fillOpacity: theme === 'light' ? 0.08 : 0.11,
-        color: 'none',
-    })
+    fig.path(
+        `M${cx} ${cy} L${p0x.toFixed(1)} ${p0y.toFixed(1)} A${R} ${R} 0 0 0 ${p120x.toFixed(1)} ${p120y.toFixed(1)} Z`,
+        {
+            fill: warm,
+            fillOpacity: theme === 'light' ? 0.08 : 0.11,
+            color: 'none',
+        },
+    )
 
     // Dashed initial crowded negative (-6°)
     const [n0x, n0y] = pt(-6)

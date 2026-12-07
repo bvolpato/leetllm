@@ -13,10 +13,7 @@ export function create(theme: ThemeMode = 'dark') {
     const purple = fig.tone('purple')
     const teal = fig.tone('green')
 
-    const plot = fig.plot(
-        { x: 84, y: 52, width: 470, height: 274 },
-        { x: [0, 128], y: [0, 8.6] },
-    )
+    const plot = fig.plot({ x: 84, y: 52, width: 470, height: 274 }, { x: [0, 128], y: [0, 8.6] })
 
     plot.axes({
         xTicks: [0, 32, 64, 96, 128],
@@ -88,15 +85,22 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Curly dimension brace showing the 3.2x reduction at 128K
-    fig.brace(plot.right + 12, plot.py(8) + 28, plot.right + 12, plot.py(2.5) - 24, '3.2× less KV', {
-        side: -1,
-        depth: 10,
-        color: c.textMuted,
-        labelColor: c.textPrimary,
-        labelSize: 13,
-        labelGap: 10,
-        weight: 600,
-    })
+    fig.brace(
+        plot.right + 12,
+        plot.py(8) + 28,
+        plot.right + 12,
+        plot.py(2.5) - 24,
+        '3.2× less KV',
+        {
+            side: -1,
+            depth: 10,
+            color: c.textMuted,
+            labelColor: c.textPrimary,
+            labelSize: 13,
+            labelGap: 10,
+            weight: 600,
+        },
+    )
 
     // Key midpoint values directly on the curves for quick hand verification
     fig.text(plot.px(64) - 8, plot.py(4) - 16, '4.0 GiB', {

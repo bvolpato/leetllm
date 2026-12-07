@@ -61,7 +61,13 @@ export function create(theme: ThemeMode = 'dark') {
             const val = isRenorm ? t.renorm : t.raw
             const h = Math.max(val > 0 ? 4 : 2, (val / 60) * area.height)
             const topY = plot.bottom - h
-            const fill = t.boundary ? (isRenorm ? warm : blue) : t.kept ? green : tint(red, c.bg, 0.55)
+            const fill = t.boundary
+                ? isRenorm
+                    ? warm
+                    : blue
+                : t.kept
+                  ? green
+                  : tint(red, c.bg, 0.55)
             fig.rect(cx - barW / 2, topY, barW, h, { fill, radius: 5 })
             fig.text(cx, topY - 12, isRenorm ? `${val.toFixed(val > 0 ? 1 : 0)}%` : `${val}%`, {
                 size: 12.5,
@@ -97,7 +103,13 @@ export function create(theme: ThemeMode = 'dark') {
 
     drawPanel(64, 'Sorted Next-Token P(v)', 'Prior sum at #3 is 0.70 < 0.85 → #3 stays', false)
     fig.arrow(428, 196, 476, 196, { color: green, width: 2.2, head: 7 })
-    fig.text(452, 176, '÷ 0.86', { size: 13, mono: true, weight: 700, color: green, align: 'center' })
+    fig.text(452, 176, '÷ 0.86', {
+        size: 13,
+        mono: true,
+        weight: 700,
+        color: green,
+        align: 'center',
+    })
     drawPanel(524, 'Renormalized Nucleus (p = 0.85)', 'Sum 0.86 → 48.8%, 32.6%, 18.6%', true)
 
     return fig.render()

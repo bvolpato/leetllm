@@ -25,16 +25,18 @@ export function create(theme: ThemeMode = 'dark') {
     const purple = fig.tone('purple')
     const warm = fig.tone('warm')
 
-    fig.text(64, 20, 'Client concurrency caps throttle open-loop load (L = 3.0 × 0.9 = 2.7 slots)', {
-        size: 15.5,
-        weight: 700,
-        color: c.textPrimary,
-    })
-
-    const plot = fig.plot(
-        { x: 64, y: 58, width: 648, height: 294 },
-        { x: [1, 8], y: [0, 3.5] },
+    fig.text(
+        64,
+        20,
+        'Client concurrency caps throttle open-loop load (L = 3.0 × 0.9 = 2.7 slots)',
+        {
+            size: 15.5,
+            weight: 700,
+            color: c.textPrimary,
+        },
     )
+
+    const plot = fig.plot({ x: 64, y: 58, width: 648, height: 294 }, { x: [1, 8], y: [0, 3.5] })
     plot.axes({
         xTicks: [1, 2, 3, 4, 5, 6, 7, 8],
         yTicks: [0, 1, 2, 3],

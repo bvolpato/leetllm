@@ -64,10 +64,38 @@ export function create(theme: ThemeMode = 'dark') {
     const trunkX = 32
     const trunkW = 260
     const trunkBlocks = [
-        { y: 116, h: 62, title: 'Token Embedding', sub: '154,880 → 6,144', color: blue, bold: false },
-        { y: 204, h: 62, title: 'L0..L2 Dense FFN', sub: '3 layers · width 12,288', color: blue, bold: false },
-        { y: 292, h: 72, title: 'L3..L77 Sparse MoE', sub: '75 layers · top-8 + 1 shared', color: purple, bold: true },
-        { y: 390, h: 62, title: 'RMSNorm + LM Head', sub: '+ L78 MTP module', color: warm, bold: false },
+        {
+            y: 116,
+            h: 62,
+            title: 'Token Embedding',
+            sub: '154,880 → 6,144',
+            color: blue,
+            bold: false,
+        },
+        {
+            y: 204,
+            h: 62,
+            title: 'L0..L2 Dense FFN',
+            sub: '3 layers · width 12,288',
+            color: blue,
+            bold: false,
+        },
+        {
+            y: 292,
+            h: 72,
+            title: 'L3..L77 Sparse MoE',
+            sub: '75 layers · top-8 + 1 shared',
+            color: purple,
+            bold: true,
+        },
+        {
+            y: 390,
+            h: 62,
+            title: 'RMSNorm + LM Head',
+            sub: '+ L78 MTP module',
+            color: warm,
+            bold: false,
+        },
     ]
 
     // Zoom trapezoid connecting L3..L77 MoE block to right expanded region

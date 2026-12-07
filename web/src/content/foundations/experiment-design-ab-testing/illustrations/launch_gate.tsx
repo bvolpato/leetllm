@@ -48,7 +48,10 @@ export function create(theme: ThemeMode = 'dark') {
     {
         const y0 = 62
         const h = 58
-        const plot = fig.plot({ x: trackX, y: y0, width: trackW, height: h }, { x: [-0.5, 8.0], y: [0, 2] })
+        const plot = fig.plot(
+            { x: trackX, y: y0, width: trackW, height: h },
+            { x: [-0.5, 8.0], y: [0, 2] },
+        )
         // Shaded target zone (>= +2.0 pp)
         fig.rect(plot.px(2.0), y0, plot.right - plot.px(2.0), h, {
             fill: tint(green, c.bg, isLight ? 0.1 : 0.14),
@@ -106,7 +109,10 @@ export function create(theme: ThemeMode = 'dark') {
     {
         const y0 = 162
         const h = 58
-        const plot = fig.plot({ x: trackX, y: y0, width: trackW, height: h }, { x: [-1.0, 1.0], y: [0, 2] })
+        const plot = fig.plot(
+            { x: trackX, y: y0, width: trackW, height: h },
+            { x: [-1.0, 1.0], y: [0, 2] },
+        )
         // Shaded harm zone (>= +0.50 pp)
         fig.rect(plot.px(0.5), y0, plot.right - plot.px(0.5), h, {
             fill: tint(red, c.bg, isLight ? 0.13 : 0.2),
@@ -161,7 +167,10 @@ export function create(theme: ThemeMode = 'dark') {
     {
         const y0 = 264
         const h = 44
-        const plot = fig.plot({ x: trackX, y: y0, width: trackW, height: h }, { x: [0, 200], y: [0, 1] })
+        const plot = fig.plot(
+            { x: trackX, y: y0, width: trackW, height: h },
+            { x: [0, 200], y: [0, 1] },
+        )
         fig.rect(plot.px(150), y0, plot.right - plot.px(150), h, {
             fill: tint(red, c.bg, isLight ? 0.1 : 0.16),
             radius: 4,
@@ -210,12 +219,19 @@ export function create(theme: ThemeMode = 'dark') {
         // Cost mini bar
         const costX = trackX
         const costW = 248
-        const costPlot = fig.plot({ x: costX, y: y0 + 8, width: costW, height: 28 }, { x: [0, 0.012], y: [0, 1] })
+        const costPlot = fig.plot(
+            { x: costX, y: y0 + 8, width: costW, height: 28 },
+            { x: [0, 0.012], y: [0, 1] },
+        )
         fig.rect(costPlot.px(0.01), y0 + 8, costPlot.right - costPlot.px(0.01), 28, {
             fill: tint(red, c.bg, isLight ? 0.1 : 0.16),
             radius: 3,
         })
-        fig.line(costPlot.px(0.01), y0 + 8, costPlot.px(0.01), y0 + 36, { color: red, width: 1.4, dash: '3 3' })
+        fig.line(costPlot.px(0.01), y0 + 8, costPlot.px(0.01), y0 + 36, {
+            color: red,
+            width: 1.4,
+            dash: '3 3',
+        })
         fig.rect(costPlot.px(0), y0 + 15, costPlot.px(0.006) - costPlot.px(0), 14, {
             fill: tint(green, c.bg, isLight ? 0.25 : 0.36),
             stroke: green,
@@ -232,13 +248,23 @@ export function create(theme: ThemeMode = 'dark') {
         // Handoff mini bar
         const handX = trackX + 292
         const handW = 256
-        const handPlot = fig.plot({ x: handX, y: y0 + 8, width: handW, height: 28 }, { x: [-0.5, 0.7], y: [0, 1] })
+        const handPlot = fig.plot(
+            { x: handX, y: y0 + 8, width: handW, height: 28 },
+            { x: [-0.5, 0.7], y: [0, 1] },
+        )
         fig.rect(handPlot.px(0.5), y0 + 8, handPlot.right - handPlot.px(0.5), 28, {
             fill: tint(red, c.bg, isLight ? 0.1 : 0.16),
             radius: 3,
         })
-        fig.line(handPlot.px(0), y0 + 8, handPlot.px(0), y0 + 36, { color: c.textMuted, width: 1.2 })
-        fig.line(handPlot.px(0.5), y0 + 8, handPlot.px(0.5), y0 + 36, { color: red, width: 1.4, dash: '3 3' })
+        fig.line(handPlot.px(0), y0 + 8, handPlot.px(0), y0 + 36, {
+            color: c.textMuted,
+            width: 1.2,
+        })
+        fig.line(handPlot.px(0.5), y0 + 8, handPlot.px(0.5), y0 + 36, {
+            color: red,
+            width: 1.4,
+            dash: '3 3',
+        })
         fig.rect(handPlot.px(-0.2), y0 + 15, handPlot.px(0) - handPlot.px(-0.2), 14, {
             fill: tint(green, c.bg, isLight ? 0.25 : 0.36),
             stroke: green,

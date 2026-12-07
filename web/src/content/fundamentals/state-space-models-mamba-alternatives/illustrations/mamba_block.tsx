@@ -91,10 +91,13 @@ export function create(theme: ThemeMode = 'dark') {
     const selBoxX = 446
     const selBoxW = 132
     const selBoxH = 66
-    fig.path(`M${forkX} ${upperY} L${forkX} ${selectY + selBoxH / 2} L${selBoxX - 4} ${selectY + selBoxH / 2}`, {
-        color: warm,
-        width: 1.8,
-    })
+    fig.path(
+        `M${forkX} ${upperY} L${forkX} ${selectY + selBoxH / 2} L${selBoxX - 4} ${selectY + selBoxH / 2}`,
+        {
+            color: warm,
+            width: 1.8,
+        },
+    )
     fig.arrow(selBoxX - 14, selectY + selBoxH / 2, selBoxX - 2, selectY + selBoxH / 2, {
         color: warm,
         width: 1.8,
@@ -125,11 +128,17 @@ export function create(theme: ThemeMode = 'dark') {
     const ssmW = 132
     const ssmH = 68
     fig.arrow(forkX, upperY, ssmX - 2, upperY, { color: green, width: 1.8, head: 6 })
-    fig.arrow(selBoxX + selBoxW / 2, selectY + selBoxH, selBoxX + selBoxW / 2, upperY - ssmH / 2 - 2, {
-        color: warm,
-        width: 1.8,
-        head: 6,
-    })
+    fig.arrow(
+        selBoxX + selBoxW / 2,
+        selectY + selBoxH,
+        selBoxX + selBoxW / 2,
+        upperY - ssmH / 2 - 2,
+        {
+            color: warm,
+            width: 1.8,
+            head: 6,
+        },
+    )
     box(ssmX, upperY - ssmH / 2, ssmW, ssmH, 'Selective SSM', 'Scan + D·x', green)
 
     // Lower gating branch: SiLU(z)
@@ -184,7 +193,12 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Subtle branch role captions (compact, no prose wall)
     fig.text(280, 118, 'x branch (width E)', { size: 12.5, color: blue, mono: true })
-    fig.text(626, mulY - mulR - 22, 'y ⊙ gate', { size: 12.5, color: c.textSecondary, align: 'center', mono: true })
+    fig.text(626, mulY - mulR - 22, 'y ⊙ gate', {
+        size: 12.5,
+        color: c.textSecondary,
+        align: 'center',
+        mono: true,
+    })
 
     return fig.render()
 }

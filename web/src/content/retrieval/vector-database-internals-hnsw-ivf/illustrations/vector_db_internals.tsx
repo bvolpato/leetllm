@@ -31,11 +31,56 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Graph nodes
     const nodes = [
-        { id: 'v7', label: 'entry v₇', x: 64, y: 168, w: 80, h: 42, color: c.textSecondary, fill: tint(c.border, c.bg, 0.3) },
-        { id: 'v4', label: 'v₄', x: 170, y: 168, w: 54, h: 42, color: purple, fill: withColorAlpha(purple, 0.16) },
-        { id: 'v6', label: 'v₆', x: 252, y: 168, w: 54, h: 42, color: purple, fill: withColorAlpha(purple, 0.16) },
-        { id: 'v8', label: 'v₈', x: 336, y: 118, w: 52, h: 40, color: green, fill: withColorAlpha(green, 0.2) },
-        { id: 'v3', label: 'v₃', x: 336, y: 218, w: 52, h: 40, color: green, fill: withColorAlpha(green, 0.2) },
+        {
+            id: 'v7',
+            label: 'entry v₇',
+            x: 64,
+            y: 168,
+            w: 80,
+            h: 42,
+            color: c.textSecondary,
+            fill: tint(c.border, c.bg, 0.3),
+        },
+        {
+            id: 'v4',
+            label: 'v₄',
+            x: 170,
+            y: 168,
+            w: 54,
+            h: 42,
+            color: purple,
+            fill: withColorAlpha(purple, 0.16),
+        },
+        {
+            id: 'v6',
+            label: 'v₆',
+            x: 252,
+            y: 168,
+            w: 54,
+            h: 42,
+            color: purple,
+            fill: withColorAlpha(purple, 0.16),
+        },
+        {
+            id: 'v8',
+            label: 'v₈',
+            x: 336,
+            y: 118,
+            w: 52,
+            h: 40,
+            color: green,
+            fill: withColorAlpha(green, 0.2),
+        },
+        {
+            id: 'v3',
+            label: 'v₃',
+            x: 336,
+            y: 218,
+            w: 52,
+            h: 40,
+            color: green,
+            fill: withColorAlpha(green, 0.2),
+        },
     ] as const
 
     // Directed graph edges
@@ -116,9 +161,27 @@ export function create(theme: ThemeMode = 'dark') {
         width: 1.5,
     })
 
-    fig.text(mapX(0), axisY + 24, 'C₀ = 0', { size: 14, mono: true, weight: 700, color: purple, align: 'center' })
-    fig.text(mapX(10), axisY + 24, 'C₁ = 10', { size: 14, mono: true, weight: 700, color: warm, align: 'center' })
-    fig.text(qx - 8, axisY - 24, 'q = 4.9', { size: 14, mono: true, weight: 700, color: cyan, align: 'right' })
+    fig.text(mapX(0), axisY + 24, 'C₀ = 0', {
+        size: 14,
+        mono: true,
+        weight: 700,
+        color: purple,
+        align: 'center',
+    })
+    fig.text(mapX(10), axisY + 24, 'C₁ = 10', {
+        size: 14,
+        mono: true,
+        weight: 700,
+        color: warm,
+        align: 'center',
+    })
+    fig.text(qx - 8, axisY - 24, 'q = 4.9', {
+        size: 14,
+        mono: true,
+        weight: 700,
+        color: cyan,
+        align: 'right',
+    })
     fig.text(mapX(5) + 8, axisY - 24, 'x = 5', { size: 14, mono: true, weight: 700, color: red })
 
     // List 0 (selected) & List 1 (skipped at nprobe=1)

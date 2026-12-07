@@ -15,9 +15,24 @@ export function create(theme: ThemeMode = 'dark') {
     const blue = fig.tone('blue')
 
     // Column headers
-    fig.text(148, 22, 'Revocation Trigger', { size: 14, weight: 700, color: c.textSecondary, align: 'center' })
-    fig.text(440, 22, 'Stale State Still Present', { size: 14, weight: 700, color: c.textSecondary, align: 'center' })
-    fig.text(748, 22, 'Enforcement Guard', { size: 14, weight: 700, color: c.textSecondary, align: 'center' })
+    fig.text(148, 22, 'Revocation Trigger', {
+        size: 14,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+    })
+    fig.text(440, 22, 'Stale State Still Present', {
+        size: 14,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+    })
+    fig.text(748, 22, 'Enforcement Guard', {
+        size: 14,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+    })
 
     const rows = [
         {

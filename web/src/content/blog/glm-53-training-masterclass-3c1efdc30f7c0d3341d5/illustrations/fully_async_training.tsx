@@ -78,12 +78,17 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.6,
         radius: 7,
     })
-    fig.text(trackX + 202, rolloutY + barH / 2, 'Generate trajectories tagged v130 (no cohort barrier)', {
-        size: 13,
-        weight: 600,
-        color: green,
-        align: 'center',
-    })
+    fig.text(
+        trackX + 202,
+        rolloutY + barH / 2,
+        'Generate trajectories tagged v130 (no cohort barrier)',
+        {
+            size: 13,
+            weight: 600,
+            color: green,
+            align: 'center',
+        },
+    )
 
     // Paused block inside refresh band
     fig.text(pauseX + pauseW / 2, rolloutY + barH / 2, 'Paused', {
@@ -176,10 +181,7 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textPrimary,
     })
 
-    const plot = fig.plot(
-        { x: 90, y: 256, width: 670, height: 148 },
-        { x: [0, 4], y: [0, 3.4] },
-    )
+    const plot = fig.plot({ x: 90, y: 256, width: 670, height: 148 }, { x: [0, 4], y: [0, 3.4] })
 
     plot.axes({
         yTicks: [0, 1, 2, 3],

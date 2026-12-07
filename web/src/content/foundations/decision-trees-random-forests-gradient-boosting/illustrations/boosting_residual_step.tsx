@@ -29,10 +29,7 @@ export function create(mode: ThemeMode = 'dark') {
     fig.text(640, 22, 'Remaining residual', { size: 13, color: c.textSecondary })
 
     // Frameless plot on transparent ground
-    const plot = fig.plot(
-        { x: 76, y: 54, width: 528, height: 318 },
-        { x: [0.3, 5.7], y: [0, 70] },
-    )
+    const plot = fig.plot({ x: 76, y: 54, width: 528, height: 318 }, { x: [0.3, 5.7], y: [0, 70] })
     plot.axes({
         xTicks: [1, 2, 3, 4, 5],
         yTicks: [0, 10, 20, 30, 40, 50, 60, 70],
@@ -93,7 +90,12 @@ export function create(mode: ThemeMode = 'dark') {
         // Markers: target dot, initial hollow dot, updated green square
         fig.circle(px, yTgt, 6.5, { fill: warm, stroke: c.bg, width: 1.8 })
         fig.circle(px, yInit, 5.5, { fill: c.bg, stroke: blue, width: 2.2 })
-        fig.rect(px - 6, yUpd - 6, 12, 12, { fill: green, stroke: c.bg, strokeWidth: 1.5, radius: 2 })
+        fig.rect(px - 6, yUpd - 6, 12, 12, {
+            fill: green,
+            stroke: c.bg,
+            strokeWidth: 1.5,
+            radius: 2,
+        })
 
         // Clean non-colliding value labels
         const tgtOffsetY = target < 30 ? 18 : -16
@@ -163,7 +165,12 @@ export function create(mode: ThemeMode = 'dark') {
     })
     fig.text(sx + 10, 134, 'Left leaf (1h, 2h)', { size: 12, weight: 700, color: c.textPrimary })
     fig.text(sx + 10, 155, 'mean res = −15.0', { size: 12, color: warm, mono: true })
-    fig.text(sx + 10, 178, '30 + 0.1(−15) = 28.5', { size: 12, weight: 700, color: green, mono: true })
+    fig.text(sx + 10, 178, '30 + 0.1(−15) = 28.5', {
+        size: 12,
+        weight: 700,
+        color: green,
+        mono: true,
+    })
 
     // Right leaf block
     fig.rect(sx, 218, sw, 82, {
@@ -174,7 +181,12 @@ export function create(mode: ThemeMode = 'dark') {
     })
     fig.text(sx + 10, 234, 'Right leaf (5h)', { size: 12, weight: 700, color: c.textPrimary })
     fig.text(sx + 10, 255, 'mean res = +30.0', { size: 12, color: warm, mono: true })
-    fig.text(sx + 10, 278, '30 + 0.1(+30) = 33.0', { size: 12, weight: 700, color: green, mono: true })
+    fig.text(sx + 10, 278, '30 + 0.1(+30) = 33.0', {
+        size: 12,
+        weight: 700,
+        color: green,
+        mono: true,
+    })
 
     fig.text(sx, 330, 'MSE drops:', { size: 12, color: c.textSecondary })
     fig.text(sx, 350, '466.7 -> 381.2', { size: 14, weight: 700, color: blue, mono: true })

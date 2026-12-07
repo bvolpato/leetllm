@@ -14,10 +14,7 @@ export function create(theme: ThemeMode = 'dark') {
     const purple = fig.tone('purple')
     const green = fig.tone('green')
 
-    const plot = fig.plot(
-        { x: 78, y: 48, width: 550, height: 294 },
-        { x: [1, 12], y: [0, 265] },
-    )
+    const plot = fig.plot({ x: 78, y: 48, width: 550, height: 294 }, { x: [1, 12], y: [0, 265] })
 
     plot.axes({
         xTicks: [1, 2, 4, 6, 8, 10, 12],
@@ -36,22 +33,14 @@ export function create(theme: ThemeMode = 'dark') {
     const annualPts: [number, number][] = Array.from({ length: 12 }, (_, i) => [i + 1, 200])
 
     // Shade crossover regions before and after month 10
-    plot.band(
-        monthlyPts.slice(0, 10),
-        annualPts.slice(0, 10),
-        {
-            fill: blue,
-            fillOpacity: theme === 'light' ? 0.09 : 0.13,
-        },
-    )
-    plot.band(
-        annualPts.slice(9),
-        monthlyPts.slice(9),
-        {
-            fill: green,
-            fillOpacity: theme === 'light' ? 0.14 : 0.18,
-        },
-    )
+    plot.band(monthlyPts.slice(0, 10), annualPts.slice(0, 10), {
+        fill: blue,
+        fillOpacity: theme === 'light' ? 0.09 : 0.13,
+    })
+    plot.band(annualPts.slice(9), monthlyPts.slice(9), {
+        fill: green,
+        fillOpacity: theme === 'light' ? 0.14 : 0.18,
+    })
 
     // Vertical break-even guide at month 10
     plot.vline(10, 'Break-even (month 10)', {

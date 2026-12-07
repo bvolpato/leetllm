@@ -39,12 +39,37 @@ export function create(theme: ThemeMode = 'dark') {
     const neutral = c.textMuted
 
     const funcs = [
-        { name: 'Linear', color: neutral, textColor: c.textSecondary, dash: '6 5', width: 2.2, f: (z: number) => z },
+        {
+            name: 'Linear',
+            color: neutral,
+            textColor: c.textSecondary,
+            dash: '6 5',
+            width: 2.2,
+            f: (z: number) => z,
+        },
         { name: 'Sigmoid', color: amberMark, textColor: amberText, width: 2.6, f: sigmoid },
         { name: 'Tanh', color: red, textColor: red, width: 2.6, f: Math.tanh },
-        { name: 'ReLU', color: green, textColor: green, width: 2.8, f: (z: number) => Math.max(0, z) },
-        { name: 'GELU', color: blue, textColor: blue, width: 2.8, f: (z: number) => z * 0.5 * (1 + erf(z / Math.SQRT2)) },
-        { name: 'SiLU', color: purple, textColor: purple, width: 2.8, f: (z: number) => z * sigmoid(z) },
+        {
+            name: 'ReLU',
+            color: green,
+            textColor: green,
+            width: 2.8,
+            f: (z: number) => Math.max(0, z),
+        },
+        {
+            name: 'GELU',
+            color: blue,
+            textColor: blue,
+            width: 2.8,
+            f: (z: number) => z * 0.5 * (1 + erf(z / Math.SQRT2)),
+        },
+        {
+            name: 'SiLU',
+            color: purple,
+            textColor: purple,
+            width: 2.8,
+            f: (z: number) => z * sigmoid(z),
+        },
     ] as const
 
     // ── Left: Equal-scale [-3, 3] x [-3, 3] plot ────────────────────────────
@@ -54,10 +79,7 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textPrimary,
     })
 
-    const main = fig.plot(
-        { x: 66, y: 66, width: 344, height: 344 },
-        { x: [-3, 3], y: [-3, 3] },
-    )
+    const main = fig.plot({ x: 66, y: 66, width: 344, height: 344 }, { x: [-3, 3], y: [-3, 3] })
     main.axes({
         xTicks: [-3, -1, 0, 1, 3],
         yTicks: [-3, -1, 0, 1, 3],
@@ -87,11 +109,15 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Draw all 6 curves
     for (const fn of funcs) {
-        main.fn(fn.f, {
-            color: fn.color,
-            width: fn.width,
-            dash: 'dash' in fn ? fn.dash : undefined,
-        }, 160)
+        main.fn(
+            fn.f,
+            {
+                color: fn.color,
+                width: fn.width,
+                dash: 'dash' in fn ? fn.dash : undefined,
+            },
+            160,
+        )
     }
 
     // Points at z = -1
@@ -168,21 +194,16 @@ export function create(theme: ThemeMode = 'dark') {
         align: 'right',
         head: 5,
     })
-    fig.callout(
-        [zoom.px(-1) - 6, zoom.py(-0.159)],
-        [zoom.px(-1.32), zoom.py(0.1)],
-        'GELU −.159',
-        {
-            color: blue,
-            labelColor: blue,
-            size: 16,
-            weight: 700,
-            mono: true,
-            bend: 0.12,
-            align: 'right',
-            head: 5,
-        },
-    )
+    fig.callout([zoom.px(-1) - 6, zoom.py(-0.159)], [zoom.px(-1.32), zoom.py(0.1)], 'GELU −.159', {
+        color: blue,
+        labelColor: blue,
+        size: 16,
+        weight: 700,
+        mono: true,
+        bend: 0.12,
+        align: 'right',
+        head: 5,
+    })
     fig.callout(
         [zoom.px(-1) + 4, zoom.py(-0.269) + 5],
         [zoom.px(-0.62), zoom.py(-0.37)],

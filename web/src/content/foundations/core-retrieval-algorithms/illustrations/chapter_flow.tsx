@@ -173,11 +173,17 @@ export function create(theme: ThemeMode = 'dark') {
     ]
     for (const v of vecs) {
         const rad = (v.deg * Math.PI) / 180
-        fig.arrow(cosPlot.px(0), cosPlot.py(0), cosPlot.px(Math.cos(rad)), cosPlot.py(Math.sin(rad)), {
-            color: v.color,
-            width: v.label === 'q' || v.color === green ? 2.75 : 2.1,
-            head: 7,
-        })
+        fig.arrow(
+            cosPlot.px(0),
+            cosPlot.py(0),
+            cosPlot.px(Math.cos(rad)),
+            cosPlot.py(Math.sin(rad)),
+            {
+                color: v.color,
+                width: v.label === 'q' || v.color === green ? 2.75 : 2.1,
+                head: 7,
+            },
+        )
         fig.text(cosPlot.px(v.lx), cosPlot.py(v.ly), v.label, {
             size: 12,
             weight: 700,

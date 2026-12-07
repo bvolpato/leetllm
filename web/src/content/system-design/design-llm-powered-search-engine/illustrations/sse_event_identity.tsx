@@ -150,18 +150,13 @@ export function create(theme: ThemeMode = 'dark') {
             strokeWidth: 1.6,
             radius: 7,
         })
-        fig.text(
-            offsetX + 324,
-            224,
-            explicit ? 'lastEventId = "13"' : 'lastEventId = "12"',
-            {
-                size: 11.5,
-                color: explicit ? green : red,
-                align: 'center',
-                weight: 700,
-                mono: true,
-            },
-        )
+        fig.text(offsetX + 324, 224, explicit ? 'lastEventId = "13"' : 'lastEventId = "12"', {
+            size: 11.5,
+            color: explicit ? green : red,
+            align: 'center',
+            weight: 700,
+            mono: true,
+        })
         fig.text(offsetX + 324, 252, explicit ? 'EMIT (distinct)' : 'DROPPED (seen)', {
             size: 12.5,
             color: accent,

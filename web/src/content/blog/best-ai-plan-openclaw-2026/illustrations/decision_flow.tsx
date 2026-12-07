@@ -75,10 +75,10 @@ export function create(theme: ThemeMode = 'dark') {
     // Connectors behind pills
     const mid12 = (n1.x + n1.w + n2.x) / 2
     // Workload -> Primary (YES)
-    f.path(
-        `M${n1.x + n1.w} ${n1.y + 26} H${mid12} V${n2.y + n2.h / 2} H${n2.x - 8}`,
-        { color: blue, width: 1.75 },
-    )
+    f.path(`M${n1.x + n1.w} ${n1.y + 26} H${mid12} V${n2.y + n2.h / 2} H${n2.x - 8}`, {
+        color: blue,
+        width: 1.75,
+    })
     f.arrow(n2.x - 18, n2.y + n2.h / 2, n2.x - 2, n2.y + n2.h / 2, {
         color: blue,
         width: 1.75,
@@ -100,10 +100,10 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Primary -> Backup approved? (on failure)
     const mid23 = (n2.x + n2.w + n3.x) / 2
-    f.path(
-        `M${n2.x + n2.w} ${n2.y + n2.h / 2} H${mid23} V${n3.y + n3.h / 2} H${n3.x - 8}`,
-        { color: warm, width: 1.75 },
-    )
+    f.path(`M${n2.x + n2.w} ${n2.y + n2.h / 2} H${mid23} V${n3.y + n3.h / 2} H${n3.x - 8}`, {
+        color: warm,
+        width: 1.75,
+    })
     f.arrow(n3.x - 18, n3.y + n3.h / 2, n3.x - 2, n3.y + n3.h / 2, {
         color: warm,
         width: 1.75,
@@ -125,10 +125,10 @@ export function create(theme: ThemeMode = 'dark') {
     drawPill(mid34, nBackup.y + nBackup.h / 2 - 24, 'YES', green, 44)
 
     // Backup approved? -> Stop or wait (NO)
-    f.path(
-        `M${n3.x + n3.w} ${n3.y + 52} H${mid34} V${nHalt.y + nHalt.h / 2} H${nHalt.x - 8}`,
-        { color: red, width: 1.75 },
-    )
+    f.path(`M${n3.x + n3.w} ${n3.y + 52} H${mid34} V${nHalt.y + nHalt.h / 2} H${nHalt.x - 8}`, {
+        color: red,
+        width: 1.75,
+    })
     f.arrow(nHalt.x - 16, nHalt.y + nHalt.h / 2, nHalt.x - 2, nHalt.y + nHalt.h / 2, {
         color: red,
         width: 1.75,
@@ -139,9 +139,27 @@ export function create(theme: ThemeMode = 'dark') {
     // Draw nodes
     drawNode(n1.x, n1.y, n1.w, n1.h, 'Workload check', 'permitted scope?', purple)
     drawNode(n2.x, n2.y, n2.w, n2.h, 'Primary key', 'within task limits', blue)
-    drawNode(nReject.x, nReject.y, nReject.w, nReject.h, 'Stop early', 'disallowed scope', red, true)
+    drawNode(
+        nReject.x,
+        nReject.y,
+        nReject.w,
+        nReject.h,
+        'Stop early',
+        'disallowed scope',
+        red,
+        true,
+    )
     drawNode(n3.x, n3.y, n3.w, n3.h, 'Backup check', 'terms · data · budget', warm)
-    drawNode(nBackup.x, nBackup.y, nBackup.w, nBackup.h, 'Named backup', 'log key + spend', green, true)
+    drawNode(
+        nBackup.x,
+        nBackup.y,
+        nBackup.w,
+        nBackup.h,
+        'Named backup',
+        'log key + spend',
+        green,
+        true,
+    )
     drawNode(nHalt.x, nHalt.y, nHalt.w, nHalt.h, 'Stop or wait', 'no silent overflow', red, true)
 
     return f.render()

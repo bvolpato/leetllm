@@ -26,7 +26,7 @@ export function create(theme: ThemeMode = 'dark') {
     const barX = 114
     const barW = 246
     const maxPct = 1.25
-    const px = (ratio: number) => barX + Math.min(ratio, maxPct) / maxPct * barW
+    const px = (ratio: number) => barX + (Math.min(ratio, maxPct) / maxPct) * barW
     const capX = px(1.0)
 
     fig.text(leftX, 20, '1. Screen VRAM & SLO caps first', {
@@ -55,7 +55,13 @@ export function create(theme: ThemeMode = 'dark') {
         text: string
         fail: boolean
     }
-    const configs: { name: string; status: string; statusCol: string; y: number; bars: MetricBar[] }[] = [
+    const configs: {
+        name: string
+        status: string
+        statusCol: string
+        y: number
+        bars: MetricBar[]
+    }[] = [
         {
             name: 'TP = 1',
             status: 'FAIL fit (OOM)',
@@ -88,7 +94,12 @@ export function create(theme: ThemeMode = 'dark') {
     ]
 
     for (const cfg of configs) {
-        fig.text(leftX, cfg.y, cfg.name, { size: 13.5, weight: 700, color: cfg.statusCol, mono: true })
+        fig.text(leftX, cfg.y, cfg.name, {
+            size: 13.5,
+            weight: 700,
+            color: cfg.statusCol,
+            mono: true,
+        })
         fig.text(barX, cfg.y, cfg.status, {
             size: 12.5,
             weight: 700,
@@ -104,7 +115,12 @@ export function create(theme: ThemeMode = 'dark') {
                 align: 'right',
                 mono: true,
             })
-            fig.rect(barX, by, barW, 16, { fill: trackBg, stroke: c.borderSubtle, strokeWidth: 0.8, radius: 3 })
+            fig.rect(barX, by, barW, 16, {
+                fill: trackBg,
+                stroke: c.borderSubtle,
+                strokeWidth: 0.8,
+                radius: 3,
+            })
             fig.rect(barX, by, px(b.ratio) - barX, 16, {
                 fill: fill(col),
                 stroke: col,

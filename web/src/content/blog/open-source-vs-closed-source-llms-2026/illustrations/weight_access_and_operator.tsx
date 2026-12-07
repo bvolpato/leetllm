@@ -113,12 +113,44 @@ export function create(theme: ThemeMode = 'dark') {
     f.arrow(nExtOp.x + nExtOp.w, 287, nExtPath.x - 2, 287, { color: warm, width: 1.8, head: 6 })
 
     // Draw nodes on top
-    drawNode(nOpen.x, nOpen.y, nOpen.w, nOpen.h, 'Downloadable weights', 'license defines rights', purple)
-    drawNode(nClosed.x, nClosed.y, nClosed.w, nClosed.h, 'Closed-weight API', 'no weight download', blue)
+    drawNode(
+        nOpen.x,
+        nOpen.y,
+        nOpen.w,
+        nOpen.h,
+        'Downloadable weights',
+        'license defines rights',
+        purple,
+    )
+    drawNode(
+        nClosed.x,
+        nClosed.y,
+        nClosed.w,
+        nClosed.h,
+        'Closed-weight API',
+        'no weight download',
+        blue,
+    )
     drawNode(nComp.x, nComp.y, nComp.w, nComp.h, 'Company operator', 'internal inference', green)
-    drawNode(nIntPath.x, nIntPath.y, nIntPath.w, nIntPath.h, 'Internal data path', 'private logs & tools', green)
+    drawNode(
+        nIntPath.x,
+        nIntPath.y,
+        nIntPath.w,
+        nIntPath.h,
+        'Internal data path',
+        'private logs & tools',
+        green,
+    )
     drawNode(nExtOp.x, nExtOp.y, nExtOp.w, nExtOp.h, 'External operator', 'hosted inference', warm)
-    drawNode(nExtPath.x, nExtPath.y, nExtPath.w, nExtPath.h, 'Off-site data & terms', 'prompt, logs & tools', warm)
+    drawNode(
+        nExtPath.x,
+        nExtPath.y,
+        nExtPath.w,
+        nExtPath.h,
+        'Off-site data & terms',
+        'prompt, logs & tools',
+        warm,
+    )
 
     return f.render()
 }

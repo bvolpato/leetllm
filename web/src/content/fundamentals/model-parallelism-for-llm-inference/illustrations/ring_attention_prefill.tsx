@@ -191,10 +191,15 @@ export function create(theme: ThemeMode = 'dark') {
         mono: true,
     })
 
-    fig.text(barX, gBot + 18, 'KV cache alone exceeds 80 decimal GB before model weights or activations', {
-        size: 12.5,
-        color: c.textSecondary,
-    })
+    fig.text(
+        barX,
+        gBot + 18,
+        'KV cache alone exceeds 80 decimal GB before model weights or activations',
+        {
+            size: 12.5,
+            color: c.textSecondary,
+        },
+    )
 
     return fig.render()
 }

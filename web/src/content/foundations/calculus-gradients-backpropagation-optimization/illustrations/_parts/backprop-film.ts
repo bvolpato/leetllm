@@ -118,16 +118,14 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 [boxOf(bPred).left - 10, pos.pred[1] + 28],
                 { stroke: 'cyan', width: 5 },
             )
-            const fw3 = arrow(
-                [boxOf(bPred).right + 6, 0],
-                [boxOf(bErr).left - 10, 0],
-                { stroke: 'purple', width: 5 },
-            )
-            const fw4 = arrow(
-                [boxOf(bErr).right + 6, 0],
-                [boxOf(bLoss).left - 10, 0],
-                { stroke: 'orange', width: 5 },
-            )
+            const fw3 = arrow([boxOf(bPred).right + 6, 0], [boxOf(bErr).left - 10, 0], {
+                stroke: 'purple',
+                width: 5,
+            })
+            const fw4 = arrow([boxOf(bErr).right + 6, 0], [boxOf(bLoss).left - 10, 0], {
+                stroke: 'orange',
+                width: 5,
+            })
 
             // Phase badge
             const phaseForward = text('FORWARD PASS →', { size: 38, color: 'blue' }).at([0, -255])
@@ -159,16 +157,16 @@ export function createFilm(theme: ThemeMode = 'dark') {
             }).at([pos.queue[0], pos.queue[1] + 156])
 
             // Backward arrows underneath
-            const bw1 = arrow(
-                [boxOf(bLoss).left - 8, 56],
-                [boxOf(bErr).right + 8, 56],
-                { stroke: 'red', width: 5, dash: [12, 8] },
-            )
-            const bw2 = arrow(
-                [boxOf(bErr).left - 8, 56],
-                [boxOf(bPred).right + 8, 56],
-                { stroke: 'orange', width: 5, dash: [12, 8] },
-            )
+            const bw1 = arrow([boxOf(bLoss).left - 8, 56], [boxOf(bErr).right + 8, 56], {
+                stroke: 'red',
+                width: 5,
+                dash: [12, 8],
+            })
+            const bw2 = arrow([boxOf(bErr).left - 8, 56], [boxOf(bPred).right + 8, 56], {
+                stroke: 'orange',
+                width: 5,
+                dash: [12, 8],
+            })
             const bw3 = arrow(
                 [boxOf(bPred).left - 8, -48],
                 [boxOf(bPrompt).right + 8, pos.prompt[1] + 24],
@@ -181,7 +179,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
             )
 
             // Traveling signal dot (stops right outside node borders to keep text spotless)
-            const pulse = dot(15, 'blue').at([boxOf(bPrompt).right + 12, pos.prompt[1]]).glow(10)
+            const pulse = dot(15, 'blue')
+                .at([boxOf(bPrompt).right + 12, pos.prompt[1]])
+                .glow(10)
 
             s.chapter('Forward pass')
             s.add(title, bPrompt, bQueue, bPred, bErr, bLoss)
@@ -229,7 +229,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 fadeIn(gLoss),
                 { duration: 0.9 },
             )
-            const gradPulse = dot(15, 'red').at([boxOf(bLoss).left - 14, 56]).glow(10)
+            const gradPulse = dot(15, 'red')
+                .at([boxOf(bLoss).left - 14, 56])
+                .glow(10)
             s.add(gradPulse)
             s.play(
                 fadeIn(bw1),
@@ -243,14 +245,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 fadeIn(gPred),
                 { duration: 1.0 },
             )
-            s.play(
-                fadeIn(bw3),
-                fadeIn(bw4),
-                fadeOut(gradPulse),
-                fadeIn(gPrompt),
-                fadeIn(gQueue),
-                { duration: 1.2 },
-            )
+            s.play(fadeIn(bw3), fadeIn(bw4), fadeOut(gradPulse), fadeIn(gPrompt), fadeIn(gQueue), {
+                duration: 1.2,
+            })
             s.caption(
                 'Reverse mode starts at dL/dL = 1, multiplies by 2e = 2 and 1, then branches by x_p = 2 and x_q = 1 to get gradients 4 and 2.',
                 5.0,

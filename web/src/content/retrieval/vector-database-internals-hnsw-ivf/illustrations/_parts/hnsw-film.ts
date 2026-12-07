@@ -301,7 +301,11 @@ export function createFilm(theme: ThemeMode = 'dark') {
             )
 
             // Phase headers (swapped cleanly without overlap).
-            const makePhase = (titleText: string, subText: string, color: 'purple' | 'blue' | 'teal' | 'green') =>
+            const makePhase = (
+                titleText: string,
+                subText: string,
+                color: 'purple' | 'blue' | 'teal' | 'green',
+            ) =>
                 place(
                     column(
                         [
@@ -314,7 +318,11 @@ export function createFilm(theme: ThemeMode = 'dark') {
                     'center',
                 )
 
-            const phaseIntro = makePhase('3 Stacked Layers', 'Same vector ID across layers', 'purple')
+            const phaseIntro = makePhase(
+                '3 Stacked Layers',
+                'Same vector ID across layers',
+                'purple',
+            )
             const phaseL2 = makePhase('Layer 2: Express Hops', 'Long-range landmark leap', 'purple')
             const phaseL1 = makePhase('Layer 1: Mid-Scale', '2 greedy neighborhood hops', 'blue')
             const phaseL0 = makePhase('Layer 0: Local Beam', 'efSearch locks onto x*', 'teal')
@@ -367,10 +375,10 @@ export function createFilm(theme: ThemeMode = 'dark') {
                     ),
                 ]
             })
-            const barNote = text('Evaluated fraction of 16 nodes', { size: 24, color: 'dim' }).moveTo([
-                innerPanel.cx,
-                barY + 34,
-            ])
+            const barNote = text('Evaluated fraction of 16 nodes', {
+                size: 24,
+                color: 'dim',
+            }).moveTo([innerPanel.cx, barY + 34])
 
             // Bottom complexity callout (revealed when search locks onto x*).
             const scaleFormula = tex('O(\\log N)\\;\\text{vs}\\;O(N)', {
@@ -393,12 +401,13 @@ export function createFilm(theme: ThemeMode = 'dark') {
             const p6L0 = project(0, NODES[6]!.u, NODES[6]!.v)
             const p15L0 = project(0, NODES[15]!.u, NODES[15]!.v)
 
-            const cursor = circle(18, { stroke: 'yellow', width: 4, fill: null })
-                .at(p0L2)
-                .glow(8)
+            const cursor = circle(18, { stroke: 'yellow', width: 4, fill: null }).at(p0L2).glow(8)
 
             // Node tags placed in open space clear of strokes, ripples, and plane borders.
-            const eTag = text('e', { size: 32, color: 'purple' }).moveTo([p0L2[0] + 6, p0L2[1] + 52])
+            const eTag = text('e', { size: 32, color: 'purple' }).moveTo([
+                p0L2[0] + 6,
+                p0L2[1] + 52,
+            ])
             const v2Tag = text('v2', { size: 30, color: 'purple' }).moveTo([
                 p2L2[0] + 56,
                 p2L2[1] - 4,

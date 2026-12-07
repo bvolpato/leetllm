@@ -8,8 +8,22 @@ export const alt =
 
 const MODES = [
     { label: 'Masked', short: 'Masked', x: 0.494, y: 0.641, drift: 0.0, tone: 'green' as const },
-    { label: 'Zero pad', short: 'Zero pad', x: 0.302, y: 0.367, drift: 0.335, tone: 'warm' as const },
-    { label: '[9,−9,9]', short: 'Noise', x: 1.0, y: -0.889, drift: 1.611, tone: 'critical' as const },
+    {
+        label: 'Zero pad',
+        short: 'Zero pad',
+        x: 0.302,
+        y: 0.367,
+        drift: 0.335,
+        tone: 'warm' as const,
+    },
+    {
+        label: '[9,−9,9]',
+        short: 'Noise',
+        x: 1.0,
+        y: -0.889,
+        drift: 1.611,
+        tone: 'critical' as const,
+    },
 ] as const
 
 export function create(theme: ThemeMode = 'dark') {
@@ -36,9 +50,27 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     const pills = [
-        { x: 344, w: 126, text: '1: "slow"', col: blue, fill: tint(blue, c.bg, isLight ? 0.12 : 0.2) },
-        { x: 486, w: 120, text: '2: "yet"', col: green, fill: tint(green, c.bg, isLight ? 0.14 : 0.22) },
-        { x: 622, w: 158, text: '3: <PAD> (skip)', col: amberMark, fill: tint(amberMark, c.bg, isLight ? 0.12 : 0.2) },
+        {
+            x: 344,
+            w: 126,
+            text: '1: "slow"',
+            col: blue,
+            fill: tint(blue, c.bg, isLight ? 0.12 : 0.2),
+        },
+        {
+            x: 486,
+            w: 120,
+            text: '2: "yet"',
+            col: green,
+            fill: tint(green, c.bg, isLight ? 0.14 : 0.22),
+        },
+        {
+            x: 622,
+            w: 158,
+            text: '3: <PAD> (skip)',
+            col: amberMark,
+            fill: tint(amberMark, c.bg, isLight ? 0.12 : 0.2),
+        },
     ] as const
 
     pills.forEach((p, i) => {

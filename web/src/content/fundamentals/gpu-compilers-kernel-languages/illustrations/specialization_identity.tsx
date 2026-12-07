@@ -110,7 +110,11 @@ export function create(theme: ThemeMode = 'dark') {
 
     const inputs = [
         { title: '1. Source + transitive headers', sub: 'vector_add.cu + scale.cuh', tone: blue },
-        { title: '2. Toolchain + flags + target', sub: 'nvcc/triton, flags, sm_90/90a', tone: cyan },
+        {
+            title: '2. Toolchain + flags + target',
+            sub: 'nvcc/triton, flags, sm_90/90a',
+            tone: cyan,
+        },
         { title: '3. Tensor shape + stride + dtype', sub: '(1000,), stride=2, fp32', tone: warm },
         { title: '4. Launch & tile parameters', sub: 'BLOCK=256, warps, stages', tone: purple },
     ]

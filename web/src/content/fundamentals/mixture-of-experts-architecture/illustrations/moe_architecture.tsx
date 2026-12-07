@@ -67,7 +67,7 @@ export function create(theme: ThemeMode = 'dark') {
             radius: 4,
         })
         fig.rect(barX, y + 4, Math.max(8, (r.p / 0.6) * barW), 24, {
-            fill: r.active ? fill(r.col, true) : (isLight ? '#dfd9cc' : '#252a36'),
+            fill: r.active ? fill(r.col, true) : isLight ? '#dfd9cc' : '#252a36',
             stroke: r.col,
             strokeWidth: r.active ? 1.5 : 1,
             radius: 4,
@@ -146,10 +146,42 @@ export function create(theme: ThemeMode = 'dark') {
     const eX = 532
     const eW = 114
     const eSpecs = [
-        { y: 74, h: 58, name: 'E1 (run)', detail: '[2,0,0,0]', wLabel: '0.668', active: true, col: blue },
-        { y: 146, h: 42, name: 'E2 (idle)', detail: 'skipped', wLabel: '', active: false, col: muted },
-        { y: 202, h: 58, name: 'E3 (run)', detail: '[0,3,0,0]', wLabel: '0.332', active: true, col: green },
-        { y: 274, h: 42, name: 'E4 (idle)', detail: 'skipped', wLabel: '', active: false, col: muted },
+        {
+            y: 74,
+            h: 58,
+            name: 'E1 (run)',
+            detail: '[2,0,0,0]',
+            wLabel: '0.668',
+            active: true,
+            col: blue,
+        },
+        {
+            y: 146,
+            h: 42,
+            name: 'E2 (idle)',
+            detail: 'skipped',
+            wLabel: '',
+            active: false,
+            col: muted,
+        },
+        {
+            y: 202,
+            h: 58,
+            name: 'E3 (run)',
+            detail: '[0,3,0,0]',
+            wLabel: '0.332',
+            active: true,
+            col: green,
+        },
+        {
+            y: 274,
+            h: 42,
+            name: 'E4 (idle)',
+            detail: 'skipped',
+            wLabel: '',
+            active: false,
+            col: muted,
+        },
     ] as const
 
     // Output y node on far right
@@ -205,10 +237,13 @@ export function create(theme: ThemeMode = 'dark') {
 
             // Dispatch curve x -> Expert
             const mx1 = (srcRight + eX) / 2
-            fig.path(`M${srcRight} ${srcMidY} C${mx1} ${srcMidY},${mx1} ${midY},${eX - 6} ${midY}`, {
-                color: e.col,
-                width: 1.8,
-            })
+            fig.path(
+                `M${srcRight} ${srcMidY} C${mx1} ${srcMidY},${mx1} ${midY},${eX - 6} ${midY}`,
+                {
+                    color: e.col,
+                    width: 1.8,
+                },
+            )
             fig.arrow(eX - 10, midY, eX - 2, midY, { color: e.col, width: 1.8, head: 6 })
 
             // Combine curve Expert -> y
@@ -221,12 +256,17 @@ export function create(theme: ThemeMode = 'dark') {
             fig.arrow(yX - 10, dstMidY, yX - 2, dstMidY, { color: e.col, width: 1.8, head: 6 })
 
             // Edge weight tag placed cleanly above/below expert box
-            fig.text(exRight + 10, e.name.startsWith('E1') ? midY - 22 : midY + 24, `×${e.wLabel}`, {
-                size: 13,
-                weight: 700,
-                color: e.col,
-                mono: true,
-            })
+            fig.text(
+                exRight + 10,
+                e.name.startsWith('E1') ? midY - 22 : midY + 24,
+                `×${e.wLabel}`,
+                {
+                    size: 13,
+                    weight: 700,
+                    color: e.col,
+                    mono: true,
+                },
+            )
         }
     })
 

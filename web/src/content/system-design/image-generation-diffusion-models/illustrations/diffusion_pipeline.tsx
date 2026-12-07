@@ -17,7 +17,12 @@ export function create(theme: ThemeMode = 'dark') {
     const green = fig.tone('green')
 
     fig.text(90, 20, '1. Priors', { size: 15.5, weight: 700, color: purple, align: 'center' })
-    fig.text(376, 20, '2. Reverse Loop (N = 20–50)', { size: 15.5, weight: 700, color: blue, align: 'center' })
+    fig.text(376, 20, '2. Reverse Loop (N = 20–50)', {
+        size: 15.5,
+        weight: 700,
+        color: blue,
+        align: 'center',
+    })
     fig.text(666, 20, '3. Decode', { size: 15.5, weight: 700, color: green, align: 'center' })
 
     const card = (
@@ -39,9 +44,19 @@ export function create(theme: ThemeMode = 'dark') {
         if (mathTitle) {
             fig.math(x + w / 2, y + 22, mathTitle, { size: 15.5, color: tone, align: 'center' })
         } else {
-            fig.text(x + w / 2, y + 22, title, { size: 15.5, weight: 700, color: tone, align: 'center' })
+            fig.text(x + w / 2, y + 22, title, {
+                size: 15.5,
+                weight: 700,
+                color: tone,
+                align: 'center',
+            })
         }
-        fig.text(x + w / 2, y + 48, sub, { size: 15, mono: true, color: c.textPrimary, align: 'center' })
+        fig.text(x + w / 2, y + 48, sub, {
+            size: 15,
+            mono: true,
+            color: c.textPrimary,
+            align: 'center',
+        })
     }
 
     card(12, 46, 156, 72, purple, 'Noise zT', '64×64×4', '\\textbf{Noise } z_T')
@@ -66,7 +81,12 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.75,
         radius: 9,
     })
-    fig.text(376, 80, 'Denoiser (U-Net / DiT)', { size: 15.5, weight: 700, color: blue, align: 'center' })
+    fig.text(376, 80, 'Denoiser (U-Net / DiT)', {
+        size: 15.5,
+        weight: 700,
+        color: blue,
+        align: 'center',
+    })
 
     fig.rect(236, 102, 134, 60, {
         fill: tint(blue, c.bg, theme === 'light' ? 0.12 : 0.2),
@@ -83,7 +103,11 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.25,
         radius: 6,
     })
-    fig.math(449, 122, '\\epsilon_\\theta(z_t, \\emptyset)', { size: 15, color: purple, align: 'center' })
+    fig.math(449, 122, '\\epsilon_\\theta(z_t, \\emptyset)', {
+        size: 15,
+        color: purple,
+        align: 'center',
+    })
     fig.text(449, 148, 'null', { size: 15, color: c.textSecondary, align: 'center' })
 
     fig.arrow(376, 176, 376, 210, { color: blue, width: 1.8, head: 6 })
@@ -95,12 +119,22 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.6,
         radius: 9,
     })
-    fig.text(376, 234, 'CFG + ODE Solver', { size: 15.5, weight: 700, color: green, align: 'center' })
-    fig.math(376, 268, '\\tilde{\\epsilon} = \\epsilon_\\emptyset + w(\\epsilon_c - \\epsilon_\\emptyset)', {
-        size: 15,
-        color: c.textPrimary,
+    fig.text(376, 234, 'CFG + ODE Solver', {
+        size: 15.5,
+        weight: 700,
+        color: green,
         align: 'center',
     })
+    fig.math(
+        376,
+        268,
+        '\\tilde{\\epsilon} = \\epsilon_\\emptyset + w(\\epsilon_c - \\epsilon_\\emptyset)',
+        {
+            size: 15,
+            color: c.textPrimary,
+            align: 'center',
+        },
+    )
     fig.math(376, 304, 'z_{t-1} = \\text{step}(z_t, \\tilde{\\epsilon}, t)', {
         size: 15,
         color: c.textSecondary,
@@ -110,7 +144,13 @@ export function create(theme: ThemeMode = 'dark') {
     // Loopback arrow
     fig.path('M 376 328 V 370 H 186 V 114 H 222', { color: blue, width: 1.75, dash: '5 4' })
     fig.arrow(208, 114, 222, 114, { color: blue, width: 1.75, head: 6 })
-    fig.text(376, 386, 'repeat N steps → z₀', { size: 15, mono: true, weight: 700, color: blue, align: 'center' })
+    fig.text(376, 386, 'repeat N steps → z₀', {
+        size: 15,
+        mono: true,
+        weight: 700,
+        color: blue,
+        align: 'center',
+    })
 
     // Exit arrow cleanly horizontally from right edge of loop to VAE
     fig.arrow(546, 82, 586, 82, { color: green, width: 1.9, head: 6.5 })

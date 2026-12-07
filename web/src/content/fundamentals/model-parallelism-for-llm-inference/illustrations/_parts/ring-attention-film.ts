@@ -222,11 +222,15 @@ export function createFilm(theme: ThemeMode = 'dark') {
 
             s.add(heading, subtitle, ...staticNodes, dynamicLayer, footer)
 
-            s.caption('Step 1 of 4: each GPU attends its pinned query shard Q_i to its local KV_i shard.')
+            s.caption(
+                'Step 1 of 4: each GPU attends its pinned query shard Q_i to its local KV_i shard.',
+            )
             s.play(fadeIn(heading, { duration: 0.5 }), fadeIn(subtitle, { duration: 0.5 }))
             s.wait(1.0)
 
-            s.caption('Step 2 of 4: KV shards rotate one hop clockwise while online softmax merges partial outputs.')
+            s.caption(
+                'Step 2 of 4: KV shards rotate one hop clockwise while online softmax merges partial outputs.',
+            )
             s.play(
                 ringStep.to(1, { duration: 1.5, ease: smoother }),
                 progressFill.to(0.5, { duration: 1.5, ease: smoother }),
@@ -240,7 +244,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
             )
             s.wait(0.8)
 
-            s.caption('Step 4 of 4: all 4 GPUs finish exact full-sequence attention with zero full-KV replication.')
+            s.caption(
+                'Step 4 of 4: all 4 GPUs finish exact full-sequence attention with zero full-KV replication.',
+            )
             s.play(
                 ringStep.to(3, { duration: 1.5, ease: smoother }),
                 progressFill.to(1.0, { duration: 1.5, ease: smoother }),
@@ -249,6 +255,5 @@ export function createFilm(theme: ThemeMode = 'dark') {
         },
     )
 }
-
 
 export default createFilm()

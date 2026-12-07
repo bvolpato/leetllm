@@ -87,8 +87,19 @@ export function create(theme: ThemeMode = 'dark') {
         mono: true,
     })
 
-    fig.rect(barX, y0, px(35) - barX, barH, { fill: fill(purple), stroke: purple, strokeWidth: 1.5, radius: 5 })
-    fig.text((barX + px(35)) / 2, y0 + barH / 2, '35w', { size: 13, weight: 700, color: purple, align: 'center', mono: true })
+    fig.rect(barX, y0, px(35) - barX, barH, {
+        fill: fill(purple),
+        stroke: purple,
+        strokeWidth: 1.5,
+        radius: 5,
+    })
+    fig.text((barX + px(35)) / 2, y0 + barH / 2, '35w', {
+        size: 13,
+        weight: 700,
+        color: purple,
+        align: 'center',
+        mono: true,
+    })
 
     fig.rect(px(35) + 2, y0, px(51) - px(35) - 2, barH, {
         fill: isLight ? '#e4e0d5' : '#252a36',
@@ -96,12 +107,34 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.3,
         radius: 5,
     })
-    fig.text((px(35) + px(51)) / 2, y0 + barH / 2, '16r', { size: 12.5, weight: 600, color: c.textSecondary, align: 'center', mono: true })
+    fig.text((px(35) + px(51)) / 2, y0 + barH / 2, '16r', {
+        size: 12.5,
+        weight: 600,
+        color: c.textSecondary,
+        align: 'center',
+        mono: true,
+    })
 
-    fig.rect(px(51) + 2, y0, px(80) - px(51) - 2, barH, { fill: fill(blue), stroke: blue, strokeWidth: 1.5, radius: 5 })
-    fig.text((px(51) + px(80)) / 2, y0 + barH / 2, '29 fit', { size: 13, weight: 700, color: blue, align: 'center', mono: true })
+    fig.rect(px(51) + 2, y0, px(80) - px(51) - 2, barH, {
+        fill: fill(blue),
+        stroke: blue,
+        strokeWidth: 1.5,
+        radius: 5,
+    })
+    fig.text((px(51) + px(80)) / 2, y0 + barH / 2, '29 fit', {
+        size: 13,
+        weight: 700,
+        color: blue,
+        align: 'center',
+        mono: true,
+    })
 
-    fig.rect(px(80) + 2, y0, px(86) - px(80) - 2, barH, { fill: fill(red), stroke: red, strokeWidth: 1.6, radius: 5 })
+    fig.rect(px(80) + 2, y0, px(86) - px(80) - 2, barH, {
+        fill: fill(red),
+        stroke: red,
+        strokeWidth: 1.6,
+        radius: 5,
+    })
     // Clean right-side callout completely clear of the 80 GB vertical rule!
     fig.text(px(86) + 12, y0 + barH / 2, '86 GB (+6 OOM)', {
         size: 13.5,
@@ -125,8 +158,19 @@ export function create(theme: ThemeMode = 'dark') {
         mono: true,
     })
 
-    fig.rect(barX, y1, px(35) - barX, barH, { fill: fill(purple), stroke: purple, strokeWidth: 1.5, radius: 5 })
-    fig.text((barX + px(35)) / 2, y1 + barH / 2, '35w', { size: 13, weight: 700, color: purple, align: 'center', mono: true })
+    fig.rect(barX, y1, px(35) - barX, barH, {
+        fill: fill(purple),
+        stroke: purple,
+        strokeWidth: 1.5,
+        radius: 5,
+    })
+    fig.text((barX + px(35)) / 2, y1 + barH / 2, '35w', {
+        size: 13,
+        weight: 700,
+        color: purple,
+        align: 'center',
+        mono: true,
+    })
 
     fig.rect(px(35) + 2, y1, px(51) - px(35) - 2, barH, {
         fill: isLight ? '#e4e0d5' : '#252a36',
@@ -134,13 +178,41 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.3,
         radius: 5,
     })
-    fig.text((px(35) + px(51)) / 2, y1 + barH / 2, '16r', { size: 12.5, weight: 600, color: c.textSecondary, align: 'center', mono: true })
+    fig.text((px(35) + px(51)) / 2, y1 + barH / 2, '16r', {
+        size: 12.5,
+        weight: 600,
+        color: c.textSecondary,
+        align: 'center',
+        mono: true,
+    })
 
-    fig.rect(px(51) + 2, y1, px(66) - px(51) - 2, barH, { fill: fill(blue), stroke: blue, strokeWidth: 1.5, radius: 5 })
-    fig.text((px(51) + px(66)) / 2, y1 + barH / 2, '15', { size: 13, weight: 700, color: blue, align: 'center', mono: true })
+    fig.rect(px(51) + 2, y1, px(66) - px(51) - 2, barH, {
+        fill: fill(blue),
+        stroke: blue,
+        strokeWidth: 1.5,
+        radius: 5,
+    })
+    fig.text((px(51) + px(66)) / 2, y1 + barH / 2, '15', {
+        size: 13,
+        weight: 700,
+        color: blue,
+        align: 'center',
+        mono: true,
+    })
 
-    fig.rect(px(66) + 2, y1, px(80) - px(66) - 2, barH, { fill: fill(green), stroke: green, strokeWidth: 1.5, radius: 5 })
-    fig.text((px(66) + px(80)) / 2, y1 + barH / 2, '14', { size: 13, weight: 700, color: green, align: 'center', mono: true })
+    fig.rect(px(66) + 2, y1, px(80) - px(66) - 2, barH, {
+        fill: fill(green),
+        stroke: green,
+        strokeWidth: 1.5,
+        radius: 5,
+    })
+    fig.text((px(66) + px(80)) / 2, y1 + barH / 2, '14', {
+        size: 13,
+        weight: 700,
+        color: green,
+        align: 'center',
+        mono: true,
+    })
 
     fig.text(px(80) + 12, y1 + barH / 2, '66 GB (14 free)', {
         size: 13.5,

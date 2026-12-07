@@ -127,15 +127,22 @@ export function create(theme: ThemeMode = 'dark') {
         labelGap: 14,
         weight: 600,
     })
-    fig.brace(xOf(1024.0), axisY + 46, xOf(1025.0), axisY + 46, 'ULP = 1.0 (no FP16 values inside)', {
-        side: 1,
-        depth: 9,
-        color: warm,
-        labelColor: warm,
-        labelSize: 13,
-        labelGap: 14,
-        weight: 600,
-    })
+    fig.brace(
+        xOf(1024.0),
+        axisY + 46,
+        xOf(1025.0),
+        axisY + 46,
+        'ULP = 1.0 (no FP16 values inside)',
+        {
+            side: 1,
+            depth: 9,
+            color: warm,
+            labelColor: warm,
+            labelSize: 13,
+            labelGap: 14,
+            weight: 600,
+        },
+    )
 
     // Hairline separator
     fig.line(36, 212, 704, 212, { color: c.borderSubtle, width: 1 })

@@ -65,10 +65,34 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     const tiers = [
-        { name: 'Tier 1 · Canary GUIDs', sub: 'Exact sentinel strings', badge: 'FLAG', col: warm, w: 282 },
-        { name: 'Tier 2 · N-gram overlap', sub: '13-gram prose windows', badge: 'FLAG', col: warm, w: 262 },
-        { name: 'Tier 3 · Lexical norm', sub: 'Identifiers → v0, v1, v2', badge: 'FLAG', col: purple, w: 242 },
-        { name: 'Tier 4 · Semantic review', sub: 'Clean survivors train', badge: 'PASS', col: green, w: 222 },
+        {
+            name: 'Tier 1 · Canary GUIDs',
+            sub: 'Exact sentinel strings',
+            badge: 'FLAG',
+            col: warm,
+            w: 282,
+        },
+        {
+            name: 'Tier 2 · N-gram overlap',
+            sub: '13-gram prose windows',
+            badge: 'FLAG',
+            col: warm,
+            w: 262,
+        },
+        {
+            name: 'Tier 3 · Lexical norm',
+            sub: 'Identifiers → v0, v1, v2',
+            badge: 'FLAG',
+            col: purple,
+            w: 242,
+        },
+        {
+            name: 'Tier 4 · Semantic review',
+            sub: 'Clean survivors train',
+            badge: 'PASS',
+            col: green,
+            w: 222,
+        },
     ]
 
     const startY = 74

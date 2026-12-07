@@ -6,7 +6,7 @@ import { bellmanFilm } from './_parts/bellman-film'
 export const width = 840
 export const height = 395
 export const alt =
-    'Four synchronous Bellman sweeps propagate the +20 goal reward backward along the deterministic shortcut. State cells are shaded smoothly by value from 11.87 at Start (1,0) up to 20.00 at (1,3), with large backward arrows showing V(s) = -1 + 0.90 V(s\') across Sweep 1 through Sweep 4. Terminal continuation is zero.'
+    "Four synchronous Bellman sweeps propagate the +20 goal reward backward along the deterministic shortcut. State cells are shaded smoothly by value from 11.87 at Start (1,0) up to 20.00 at (1,3), with large backward arrows showing V(s) = -1 + 0.90 V(s') across Sweep 1 through Sweep 4. Terminal continuation is zero."
 
 export function create(theme: ThemeMode = 'dark') {
     const fig = new Figure(theme, width, height)
@@ -23,7 +23,7 @@ export function create(theme: ThemeMode = 'dark') {
         size: 15,
         weight: 700,
     })
-    fig.math(816, 24, 'V(s) = r + \\gamma\\,V(s\') = -1 + 0.90\\,V(s\')', {
+    fig.math(816, 24, "V(s) = r + \\gamma\\,V(s') = -1 + 0.90\\,V(s')", {
         size: 14,
         color: warm,
         align: 'right',

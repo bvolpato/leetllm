@@ -67,10 +67,7 @@ export function create(theme: ThemeMode = 'dark') {
         align: 'center',
     })
 
-    const plot = fig.plot(
-        { x: 52, y: 46, width: 440, height: 320 },
-        { x: [0, 10], y: [0, 5.2] },
-    )
+    const plot = fig.plot({ x: 52, y: 46, width: 440, height: 320 }, { x: [0, 10], y: [0, 5.2] })
     plot.axes({
         xTicks: [0, 2, 4, 6, 8, 10],
         yTicks: [0, 1, 2, 3, 4, 5],
@@ -126,10 +123,7 @@ export function create(theme: ThemeMode = 'dark') {
                 : cl.tone === 'green'
                   ? plot.px(cl.center[0]) - 22
                   : plot.px(cl.center[0])
-        const ly =
-            cl.tone === 'purple'
-                ? plot.py(cl.center[1]) - 46
-                : plot.py(cl.center[1]) - 56
+        const ly = cl.tone === 'purple' ? plot.py(cl.center[1]) - 46 : plot.py(cl.center[1]) - 56
         fig.text(lx, ly, cl.label, {
             size: 13,
             weight: 700,
@@ -218,19 +212,14 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Curved -50% drop arrow between bars (lands clearly above 1.74 label)
-    fig.callout(
-        [b2x, barPlot.py(2.12)],
-        [b1x + 36, barPlot.py(3.35)],
-        '−50% inertia',
-        {
-            color: green,
-            size: 12.5,
-            weight: 700,
-            bend: -0.22,
-            align: 'left',
-            labelGap: 4,
-        },
-    )
+    fig.callout([b2x, barPlot.py(2.12)], [b1x + 36, barPlot.py(3.35)], '−50% inertia', {
+        color: green,
+        size: 12.5,
+        weight: 700,
+        bend: -0.22,
+        align: 'left',
+        labelGap: 4,
+    })
 
     // Compact summary callout below bars
     fig.rect(rx + 6, 344, rw - 12, 54, {

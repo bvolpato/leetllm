@@ -133,7 +133,10 @@ export function create(theme: ThemeMode = 'dark') {
         weight: 600,
     })
 
-    const rightPlot = fig.plot({ x: rx, y: topY, width: rw, height: plotH }, { x: [0, 4], y: [0, 74] })
+    const rightPlot = fig.plot(
+        { x: rx, y: topY, width: rw, height: plotH },
+        { x: [0, 4], y: [0, 74] },
+    )
     for (const tick of [0, 16, 32, 48, 64]) {
         const py = rightPlot.py(tick)
         fig.line(rx, py, rx + rw, py, {

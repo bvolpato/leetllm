@@ -107,10 +107,13 @@ export function create(theme: ThemeMode = 'dark') {
     fig.arrow(701, topY + boxH, 701, botY - 3, { color: warm, width: 2, head: 6 })
 
     // Sampler -> Scheduler feedback loop (L-shaped curved path inside loop box)
-    fig.path(`M518 ${botY + 22}L470 ${botY + 22}Q454 ${botY + 22},454 ${botY + 6}L454 ${topY + boxH + 8}`, {
-        color: warm,
-        width: 2.25,
-    })
+    fig.path(
+        `M518 ${botY + 22}L470 ${botY + 22}Q454 ${botY + 22},454 ${botY + 6}L454 ${topY + boxH + 8}`,
+        {
+            color: warm,
+            width: 2.25,
+        },
+    )
     fig.arrow(454, topY + boxH + 16, 454, topY + boxH + 2, { color: warm, width: 2.25, head: 6 })
     fig.text(444, 162, 'Next token', {
         size: 12,
@@ -142,13 +145,18 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.25,
         radius: 5,
     })
-    fig.text(451, ttftY + 11, 'Ingress -> Tokenize -> Radix Match -> First Prefill -> Sample -> Stream', {
-        size: 12,
-        weight: 600,
-        color: c.textPrimary,
-        align: 'center',
-        width: 710,
-    })
+    fig.text(
+        451,
+        ttftY + 11,
+        'Ingress -> Tokenize -> Radix Match -> First Prefill -> Sample -> Stream',
+        {
+            size: 12,
+            weight: 600,
+            color: c.textPrimary,
+            align: 'center',
+            width: 710,
+        },
+    )
 
     // ITL bar
     const itlY = 352

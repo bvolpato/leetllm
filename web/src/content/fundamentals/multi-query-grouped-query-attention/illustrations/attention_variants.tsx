@@ -137,9 +137,16 @@ export function create(theme: ThemeMode = 'dark') {
         })
     }
 
-    drawTopology(0, 'MHA · 8Q : 8KV', '8 groups · 1 Q each', '1.00×', blue, mhaPalette, mhaPalette, [
-        0, 1, 2, 3, 4, 5, 6, 7,
-    ])
+    drawTopology(
+        0,
+        'MHA · 8Q : 8KV',
+        '8 groups · 1 Q each',
+        '1.00×',
+        blue,
+        mhaPalette,
+        mhaPalette,
+        [0, 1, 2, 3, 4, 5, 6, 7],
+    )
     drawTopology(
         1,
         'GQA · 8Q : 2KV',

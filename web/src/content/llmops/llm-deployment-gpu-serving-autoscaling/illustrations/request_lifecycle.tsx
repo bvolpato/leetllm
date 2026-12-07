@@ -92,10 +92,7 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textPrimary,
     })
 
-    const plot = fig.plot(
-        { x: 64, y: 206, width: 666, height: 210 },
-        { x: [0, 3], y: [0, 150] },
-    )
+    const plot = fig.plot({ x: 64, y: 206, width: 666, height: 210 }, { x: [0, 3], y: [0, 150] })
     plot.axes({
         yTicks: [0, 50, 100, 150],
         yFormat: (v) => `${v} ms`,
@@ -107,7 +104,13 @@ export function create(theme: ThemeMode = 'dark') {
     const gaps = [
         { cx: 0.5, label: 'Gap 1 (tok 1 -> 2)', sub: '300 -> 340 ms', value: 40, color: green },
         { cx: 1.5, label: 'Gap 2 (tok 2 -> 3)', sub: '340 -> 380 ms', value: 40, color: green },
-        { cx: 2.5, label: 'Gap 3 (tok 3 -> 4)', sub: '380 -> 500 ms (stall)', value: 120, color: red },
+        {
+            cx: 2.5,
+            label: 'Gap 3 (tok 3 -> 4)',
+            sub: '380 -> 500 ms (stall)',
+            value: 120,
+            color: red,
+        },
     ]
     const barW = 92
     for (const g of gaps) {

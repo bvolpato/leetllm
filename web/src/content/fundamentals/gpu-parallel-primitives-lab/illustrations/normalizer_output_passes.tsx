@@ -110,7 +110,12 @@ const illustration = defineIllustration((c) => {
                             height={40}
                             showLegend={false}
                             segments={[
-                                { label: 'Read m,d', value: 1, valueLabel: 'Rd x (m,d)', color: warm },
+                                {
+                                    label: 'Read m,d',
+                                    value: 1,
+                                    valueLabel: 'Rd x (m,d)',
+                                    color: warm,
+                                },
                                 { label: 'Read x', value: 1, valueLabel: 'Rd x', color: blue },
                                 { label: 'Write P', value: 1, valueLabel: 'Wr P', color: red },
                                 { label: 'Saved', value: 1, valueLabel: '−1N', color: savedBg },
