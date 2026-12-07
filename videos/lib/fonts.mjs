@@ -10,14 +10,14 @@ const packageRoot = dirname(dirname(fileURLToPath(import.meta.resolve('vizmatic'
 const bundled = (name) => join(packageRoot, 'assets', 'fonts', name);
 
 const FACES = Object.freeze([
-  ['Inter-Regular.ttf', 'Lesson Sans'],
-  ['Inter-SemiBold.ttf', 'Lesson Sans'],
-  ['Inter-Bold.ttf', 'Lesson Sans'],
-  ['JetBrainsMono-Regular.ttf', 'Lesson Mono'],
-  ['SourceSerif4-24pt-Regular.ttf', 'Lesson Serif'],
-  ['SourceSerif4-24pt-Italic.ttf', 'Lesson Serif'],
-  ['NotoSans-Regular.ttf', 'Lesson Symbols'],
-  ['NotoSansMath-Regular.ttf', 'Lesson Math'],
+  ['Inter-Regular.ttf', 'Lesson Sans', { weight: 400, style: 'normal' }],
+  ['Inter-SemiBold.ttf', 'Lesson Sans', { weight: 600, style: 'normal' }],
+  ['Inter-Bold.ttf', 'Lesson Sans', { weight: 700, style: 'normal' }],
+  ['JetBrainsMono-Regular.ttf', 'Lesson Mono', { weight: 400, style: 'normal' }],
+  ['SourceSerif4-24pt-Regular.ttf', 'Lesson Serif', { weight: 400, style: 'normal' }],
+  ['SourceSerif4-24pt-Italic.ttf', 'Lesson Serif', { weight: 400, style: 'italic' }],
+  ['NotoSans-Regular.ttf', 'Lesson Symbols', { weight: 400, style: 'normal' }],
+  ['NotoSansMath-Regular.ttf', 'Lesson Math', { weight: 400, style: 'normal' }],
 ]);
 
 // No bundled font covers Han or Kana, so one lesson's CJK examples use the system's.
@@ -49,9 +49,9 @@ let registered = false;
 /** Register every lesson font once. Throws if a bundled font is missing. */
 export function registerLessonFonts() {
   if (registered) return;
-  for (const [file, family] of FACES) {
+  for (const [file, family, descriptors] of FACES) {
     const path = bundled(file);
-    if (!GlobalFonts.registerFromPath(path, family))
+    if (!GlobalFonts.registerFromPath(path, family, descriptors))
       throw new Error(`Missing bundled font: ${path}`);
   }
   const cjk = CJK_CANDIDATES.find((path) => existsSync(path));

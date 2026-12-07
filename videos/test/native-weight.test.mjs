@@ -1,9 +1,35 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createCanvas } from '@napi-rs/canvas';
+import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
 import { lessonFont, registerLessonFonts } from '../lib/fonts.mjs';
 
 registerLessonFonts();
+
+test('registerLessonFonts binds distinct weights and styles for multi-face families', () => {
+  const sans = GlobalFonts.families.find((entry) => entry.family === 'Lesson Sans');
+  assert.deepEqual(
+    sans?.styles.map((style) => style.weight).sort((a, b) => a - b),
+    [400, 600, 700],
+  );
+  const serif = GlobalFonts.families.find((entry) => entry.family === 'Lesson Serif');
+  assert.deepEqual(serif?.styles.map((style) => style.style).sort(), ['italic', 'normal']);
+
+  const ctx = createCanvas(480, 64).getContext('2d');
+  const widthFor = (font) => {
+    ctx.font = font;
+    return ctx.measureText('Sampler state update').width;
+  };
+  const regular = widthFor(lessonFont(26, 'sans', 400));
+  const medium = widthFor(lessonFont(26, 'sans', 500));
+  const semibold = widthFor(lessonFont(26, 'sans', 600));
+  const bold = widthFor(lessonFont(26, 'sans', 700));
+  assert.equal(medium, regular);
+  assert.ok(regular < semibold && semibold < bold, `${regular} < ${semibold} < ${bold}`);
+
+  const uprightSerif = widthFor('400 32px "Lesson Serif"');
+  const italicSerif = widthFor('italic 400 32px "Lesson Serif"');
+  assert.notEqual(uprightSerif, italicSerif);
+});
 
 for (const weight of [525, 530, 550, 650]) {
   test(`Canvas keeps the requested pixel size at weight ${weight}`, () => {
