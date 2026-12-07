@@ -15,10 +15,7 @@ export function create(theme: ThemeMode = 'dark') {
     const green = fig.tone('green')
     const purple = fig.tone('purple')
 
-    const plot = fig.plot(
-        { x: 84, y: 52, width: 660, height: 252 },
-        { x: [0, 4], y: [0, 17.8] },
-    )
+    const plot = fig.plot({ x: 84, y: 52, width: 660, height: 252 }, { x: [0, 4], y: [0, 17.8] })
 
     plot.axes({
         yTicks: [0, 4, 8, 12, 16],

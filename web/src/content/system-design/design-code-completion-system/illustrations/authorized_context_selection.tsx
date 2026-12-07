@@ -68,7 +68,10 @@ export function create(theme: ThemeMode = 'dark') {
     fig.text(24, 272, 'Jaccard Score', { size: 13, weight: 700, color: c.textSecondary })
     fig.math(130, 272, '|A \\cap F| / |A \\cup F|', { size: 13, color: c.textSecondary })
 
-    const barPlot = fig.plot({ x: 148, y: 292, width: 224, height: 108 }, { x: [0, 0.56], y: [0, 3] })
+    const barPlot = fig.plot(
+        { x: 148, y: 292, width: 224, height: 108 },
+        { x: [0, 0.56], y: [0, 3] },
+    )
     const scores = [
         { name: 'scope_rules.py', val: 0.5, frac: '2/4 = 0.50', keep: true, color: green },
         { name: 'policy_graph.py', val: 0.25, frac: '1/4 = 0.25', keep: true, color: purple },
@@ -125,8 +128,20 @@ export function create(theme: ThemeMode = 'dark') {
 
     const allocs = [
         { label: '1. Framing', tok: 100, detail: 'FIM sentinels', color: c.textMuted, minH: 14 },
-        { label: '2. Suffix (pinned)', tok: 1200, detail: 'Reserved first', color: purple, minH: 43 },
-        { label: '3. Active prefix', tok: 4800, detail: 'Code before caret', color: blue, minH: 162 },
+        {
+            label: '2. Suffix (pinned)',
+            tok: 1200,
+            detail: 'Reserved first',
+            color: purple,
+            minH: 43,
+        },
+        {
+            label: '3. Active prefix',
+            tok: 4800,
+            detail: 'Code before caret',
+            color: blue,
+            minH: 162,
+        },
         {
             label: '4. Retrieval (S, P)',
             tok: 1900,
@@ -157,11 +172,16 @@ export function create(theme: ThemeMode = 'dark') {
         // Leader line to right-side label
         const midY = curY + h / 2
         fig.line(barX + barW + 4, midY, barX + barW + 22, midY, { color: a.color, width: 1.2 })
-        fig.text(barX + barW + 28, midY - (h >= 36 ? 8 : 0), `${a.label} (${a.tok.toLocaleString()})`, {
-            size: 13,
-            weight: 700,
-            color: a.color === c.textMuted ? c.textPrimary : a.color,
-        })
+        fig.text(
+            barX + barW + 28,
+            midY - (h >= 36 ? 8 : 0),
+            `${a.label} (${a.tok.toLocaleString()})`,
+            {
+                size: 13,
+                weight: 700,
+                color: a.color === c.textMuted ? c.textPrimary : a.color,
+            },
+        )
         if (h >= 36) {
             fig.text(barX + barW + 28, midY + 10, a.detail, {
                 size: 12,

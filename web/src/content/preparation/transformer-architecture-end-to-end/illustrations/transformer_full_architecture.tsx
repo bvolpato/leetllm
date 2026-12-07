@@ -132,7 +132,12 @@ export function create(theme: ThemeMode = 'dark') {
     fig.arrow(390, 114, 422, 114, { color: purple, width: 2.2, head: 6.5 })
 
     // Stage 3: Norm + LM Head -> [3, 6] logits (row 2 highlighted)
-    fig.text(492, 62, 'Norm + LM Head', { size: 18, weight: 700, color: amberText, align: 'center' })
+    fig.text(492, 62, 'Norm + LM Head', {
+        size: 18,
+        weight: 700,
+        color: amberText,
+        align: 'center',
+    })
     drawMatrix(434, 84, 3, 6, 17, blue, blueFill, true)
     fig.text(492, 166, '[3, 6] · row 2', {
         size: 18,

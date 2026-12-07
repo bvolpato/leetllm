@@ -72,21 +72,14 @@ export function create(theme: ThemeMode = 'dark') {
         labelSize: 12,
         labelGap: 14,
     })
-    fig.brace(
-        bx + cachedW + 4,
-        by + bh + 6,
-        bx + bw,
-        by + bh + 6,
-        'Numerator for prefill tok/s',
-        {
-            side: 1,
-            depth: 7,
-            color: warm,
-            labelColor: warm,
-            labelSize: 12,
-            labelGap: 14,
-        },
-    )
+    fig.brace(bx + cachedW + 4, by + bh + 6, bx + bw, by + bh + 6, 'Numerator for prefill tok/s', {
+        side: 1,
+        depth: 7,
+        color: warm,
+        labelColor: warm,
+        labelSize: 12,
+        labelGap: 14,
+    })
 
     // === Band 2: Prefill throughput distortion (2,000 valid vs 5,000 overcounted) ===
     const sep1 = 128
@@ -217,14 +210,21 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Full decode span brace below
-    fig.brace(decStart, tlY + 16, decEnd, tlY + 16, '80 output tokens over 2.0 s -> 40 tok/s (separate from prefill)', {
-        side: 1,
-        depth: 8,
-        color: green,
-        labelColor: green,
-        labelSize: 12.5,
-        labelGap: 16,
-    })
+    fig.brace(
+        decStart,
+        tlY + 16,
+        decEnd,
+        tlY + 16,
+        '80 output tokens over 2.0 s -> 40 tok/s (separate from prefill)',
+        {
+            side: 1,
+            depth: 8,
+            color: green,
+            labelColor: green,
+            labelSize: 12.5,
+            labelGap: 16,
+        },
+    )
 
     return fig.render()
 }

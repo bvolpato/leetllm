@@ -16,7 +16,11 @@ export function create(theme: ThemeMode = 'dark') {
     const warm = fig.tone('warm')
     const red = fig.tone('red')
 
-    fig.text(16, 20, '1. Host Authorization Checks (reranker-v17)', { size: 15.5, weight: 700, color: purple })
+    fig.text(16, 20, '1. Host Authorization Checks (reranker-v17)', {
+        size: 15.5,
+        weight: 700,
+        color: purple,
+    })
 
     const stages = [
         { x: 16, w: 162, title: '1. Role/Proj', sub: 'project=search', reject: 'no role / ads' },
@@ -34,11 +38,25 @@ export function create(theme: ThemeMode = 'dark') {
             strokeWidth: 1.6,
             radius: 8,
         })
-        fig.text(st.x + st.w / 2, topY + 21, st.title, { size: 15.5, weight: 700, color: tone, align: 'center' })
-        fig.text(st.x + st.w / 2, topY + 46, st.sub, { size: 15, mono: true, color: c.textPrimary, align: 'center' })
+        fig.text(st.x + st.w / 2, topY + 21, st.title, {
+            size: 15.5,
+            weight: 700,
+            color: tone,
+            align: 'center',
+        })
+        fig.text(st.x + st.w / 2, topY + 46, st.sub, {
+            size: 15,
+            mono: true,
+            color: c.textPrimary,
+            align: 'center',
+        })
 
         const nextX = i < 2 ? stages[i + 1]!.x : 598
-        fig.arrow(st.x + st.w + 2, topY + boxH / 2, nextX - 4, topY + boxH / 2, { color: green, width: 1.8, head: 6 })
+        fig.arrow(st.x + st.w + 2, topY + boxH / 2, nextX - 4, topY + boxH / 2, {
+            color: green,
+            width: 1.8,
+            head: 6,
+        })
 
         const cx = st.x + st.w / 2
         fig.arrow(cx, topY + boxH + 2, cx, topY + boxH + 30, { color: red, width: 1.5, head: 5.5 })
@@ -48,7 +66,12 @@ export function create(theme: ThemeMode = 'dark') {
             strokeWidth: 1.2,
             radius: 6,
         })
-        fig.text(cx, topY + boxH + 47, `Stop: ${st.reject}`, { size: 15, weight: 600, color: red, align: 'center' })
+        fig.text(cx, topY + boxH + 47, `Stop: ${st.reject}`, {
+            size: 15,
+            weight: 600,
+            color: red,
+            align: 'center',
+        })
     })
 
     fig.rect(600, topY, 146, boxH, {
@@ -58,20 +81,43 @@ export function create(theme: ThemeMode = 'dark') {
         radius: 8,
     })
     fig.text(673, topY + 21, 'Write OK', { size: 15.5, weight: 700, color: green, align: 'center' })
-    fig.text(673, topY + 46, 'v17-a', { size: 15, mono: true, color: c.textPrimary, align: 'center' })
+    fig.text(673, topY + 46, 'v17-a', {
+        size: 15,
+        mono: true,
+        color: c.textPrimary,
+        align: 'center',
+    })
 
     fig.line(16, 202, 744, 202, { color: c.borderSubtle, width: 1.2, dash: '4 4' })
 
-    fig.text(16, 228, '2. Idempotent Retry at Target Service', { size: 15.5, weight: 700, color: blue })
+    fig.text(16, 228, '2. Idempotent Retry at Target Service', {
+        size: 15.5,
+        weight: 700,
+        color: blue,
+    })
 
-    const pill = (x: number, y: number, w: number, h: number, text: string, tone: string, mono = false) => {
+    const pill = (
+        x: number,
+        y: number,
+        w: number,
+        h: number,
+        text: string,
+        tone: string,
+        mono = false,
+    ) => {
         fig.rect(x, y, w, h, {
             fill: tint(tone, c.bg, theme === 'light' ? 0.1 : 0.16),
             stroke: tone,
             strokeWidth: 1.5,
             radius: 7,
         })
-        fig.text(x + w / 2, y + h / 2, text, { size: 15, weight: 700, mono, color: tone, align: 'center' })
+        fig.text(x + w / 2, y + h / 2, text, {
+            size: 15,
+            weight: 700,
+            mono,
+            color: tone,
+            align: 'center',
+        })
     }
 
     const r1Y = 256

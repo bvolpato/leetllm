@@ -76,7 +76,11 @@ export function create(theme: ThemeMode = 'dark') {
 
         // Exclusive scan offset cell
         fig.rect(x, yOff, cw, 26, {
-            fill: tint(k ? purple : c.textMuted, c.bg, isLight ? (k ? 0.14 : 0.06) : k ? 0.24 : 0.1),
+            fill: tint(
+                k ? purple : c.textMuted,
+                c.bg,
+                isLight ? (k ? 0.14 : 0.06) : k ? 0.24 : 0.1,
+            ),
             stroke: k ? purple : c.borderSubtle,
             strokeWidth: 1,
             radius: 4,

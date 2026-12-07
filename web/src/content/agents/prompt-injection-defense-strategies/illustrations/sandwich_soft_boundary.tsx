@@ -15,14 +15,29 @@ export function create(theme: ThemeMode = 'dark') {
     const blue = fig.tone('blue')
     const green = fig.tone('green')
 
-    const chip = (x: number, y: number, w: number, h: number, text: string, tone: string, sub: string, mono = true) => {
+    const chip = (
+        x: number,
+        y: number,
+        w: number,
+        h: number,
+        text: string,
+        tone: string,
+        sub: string,
+        mono = true,
+    ) => {
         fig.rect(x, y, w, h, {
             fill: tint(tone, c.bg, theme === 'light' ? 0.11 : 0.17),
             stroke: tone,
             strokeWidth: 1.5,
             radius: 7,
         })
-        fig.text(x + w / 2, y + 20, text, { size: 15, mono, weight: 700, color: tone, align: 'center' })
+        fig.text(x + w / 2, y + 20, text, {
+            size: 15,
+            mono,
+            weight: 700,
+            color: tone,
+            align: 'center',
+        })
         fig.text(x + w / 2, y + 44, sub, { size: 15, color: c.textSecondary, align: 'center' })
     }
 
@@ -38,11 +53,20 @@ export function create(theme: ThemeMode = 'dark') {
 
     fig.path('M 230 112 Q 430 162, 666 112', { color: red, width: 2, dash: '5 4' })
     fig.arrow(656, 116, 668, 111, { color: red, width: 2, head: 6 })
-    fig.text(448, 152, 'tag breakout executes untrusted text', { size: 15, weight: 700, color: red, align: 'center' })
+    fig.text(448, 152, 'tag breakout executes untrusted text', {
+        size: 15,
+        weight: 700,
+        color: red,
+        align: 'center',
+    })
 
     fig.line(14, 192, 746, 192, { color: c.borderSubtle, width: 1.2, dash: '4 4' })
 
-    fig.text(14, 220, '2. Spotlighting + Host Taint Monitor (Enforced)', { size: 16, weight: 700, color: green })
+    fig.text(14, 220, '2. Spotlighting + Host Taint Monitor (Enforced)', {
+        size: 16,
+        weight: 700,
+        color: green,
+    })
 
     const y2 = 248
     chip(14, y2, 118, 60, '<d_9f3a>', blue, 'nonce')
@@ -56,7 +80,12 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 2.2,
         radius: 9,
     })
-    fig.text(553, y2 + 18, 'Host Monitor', { size: 15.5, weight: 700, color: green, align: 'center' })
+    fig.text(553, y2 + 18, 'Host Monitor', {
+        size: 15.5,
+        weight: 700,
+        color: green,
+        align: 'center',
+    })
     fig.text(553, y2 + 44, 'taint + scope', { size: 15, color: c.textPrimary, align: 'center' })
 
     fig.arrow(624, y2 + 30, 650, y2 + 30, { color: green, width: 2, head: 6 })

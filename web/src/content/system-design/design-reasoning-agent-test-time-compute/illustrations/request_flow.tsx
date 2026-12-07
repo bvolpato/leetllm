@@ -277,13 +277,18 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Bottom frameless note
     fig.line(24, 352, 816, 352, { color: c.borderSubtle, width: 1 })
-    fig.text(420, 374, 'Extra KV memory spent only on surviving suffixes A & B  ·  Branch C pruned before verification', {
-        size: 13,
-        weight: 600,
-        color: muted,
-        align: 'center',
-        width: 780,
-    })
+    fig.text(
+        420,
+        374,
+        'Extra KV memory spent only on surviving suffixes A & B  ·  Branch C pruned before verification',
+        {
+            size: 13,
+            weight: 600,
+            color: muted,
+            align: 'center',
+            width: 780,
+        },
+    )
 
     return fig.render()
 }

@@ -110,16 +110,7 @@ export function create(theme: ThemeMode = 'dark') {
     drawItem(274, 322, 206, 62, 'May 3 · template', 'Untouched unseen case', blue)
 
     // Destination suites
-    drawSuite(
-        578,
-        82,
-        184,
-        104,
-        'Regression suite',
-        'Known dev checks',
-        'Any tuned exposure',
-        warm,
-    )
+    drawSuite(578, 82, 184, 104, 'Regression suite', 'Known dev checks', 'Any tuned exposure', warm)
     drawSuite(
         578,
         258,

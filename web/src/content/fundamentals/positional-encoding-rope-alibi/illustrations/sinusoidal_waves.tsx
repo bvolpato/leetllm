@@ -12,7 +12,13 @@ const omega = (firstDim: number) => 10000 ** (-firstDim / dModel)
 
 const pairs = [
     { label: '(0, 1)', short: '(0,1)', firstDim: 0, tone: 'blue' as const, speed: 'λ = 6.3' },
-    { label: '(64, 65)', short: '(64,65)', firstDim: 64, tone: 'green' as const, speed: 'λ = 19.9' },
+    {
+        label: '(64, 65)',
+        short: '(64,65)',
+        firstDim: 64,
+        tone: 'green' as const,
+        speed: 'λ = 19.9',
+    },
     {
         label: '(510, 511)',
         short: '(510,511)',
@@ -27,7 +33,10 @@ export function create(theme: ThemeMode = 'dark') {
     const { c } = fig
 
     // ─── TOP: 240-point smooth sine waves across positions 0..32 ───
-    const wave = fig.plot({ x: 64, y: 42, width: 650, height: 174 }, { x: [0, 32], y: [-1.18, 1.18] })
+    const wave = fig.plot(
+        { x: 64, y: 42, width: 650, height: 174 },
+        { x: [0, 32], y: [-1.18, 1.18] },
+    )
 
     wave.axes({
         xTicks: [0, 4, 8, 12, 16, 20, 24, 28, 32],
@@ -56,7 +65,12 @@ export function create(theme: ThemeMode = 'dark') {
     }
 
     // Highlight p = 12
-    wave.vline(targetPos, undefined, { color: c.textPrimary, width: 1.35, dash: '4 4', opacity: 0.7 })
+    wave.vline(targetPos, undefined, {
+        color: c.textPrimary,
+        width: 1.35,
+        dash: '4 4',
+        opacity: 0.7,
+    })
     fig.text(wave.px(targetPos) + 6, wave.area.y + 11, 'p = 12', {
         size: 13.5,
         color: c.textPrimary,
@@ -88,8 +102,20 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Column headers
     fig.text(120, 312, 'dial', { size: 13.5, color: c.textSecondary, align: 'center', weight: 600 })
-    fig.text(200, 312, 'sin', { size: 13.5, color: c.textSecondary, align: 'center', mono: true, weight: 600 })
-    fig.text(288, 312, 'cos', { size: 13.5, color: c.textSecondary, align: 'center', mono: true, weight: 600 })
+    fig.text(200, 312, 'sin', {
+        size: 13.5,
+        color: c.textSecondary,
+        align: 'center',
+        mono: true,
+        weight: 600,
+    })
+    fig.text(288, 312, 'cos', {
+        size: 13.5,
+        color: c.textSecondary,
+        align: 'center',
+        mono: true,
+        weight: 600,
+    })
 
     pairs.forEach((p, idx) => {
         const ry = 344 + idx * 44
@@ -119,7 +145,8 @@ export function create(theme: ThemeMode = 'dark') {
 
         // sin & cos cells
         const cellFill = tint(col, c.bg, theme === 'dark' ? 0.18 : 0.12)
-        const fmtSigned = (v: number) => (v >= 0 ? `+${v.toFixed(3)}` : `−${Math.abs(v).toFixed(3)}`)
+        const fmtSigned = (v: number) =>
+            v >= 0 ? `+${v.toFixed(3)}` : `−${Math.abs(v).toFixed(3)}`
 
         fig.rect(158, ry - 15, 84, 30, { fill: cellFill, stroke: col, strokeWidth: 1.2, radius: 4 })
         fig.text(200, ry, fmtSigned(sVal), {
@@ -149,7 +176,10 @@ export function create(theme: ThemeMode = 'dark') {
         weight: 700,
     })
 
-    const phasePlot = fig.plot({ x: rx, y: 312, width: rw, height: 118 }, { x: [0, 17.5], y: [0, 3] })
+    const phasePlot = fig.plot(
+        { x: rx, y: 312, width: rw, height: 118 },
+        { x: [0, 17.5], y: [0, 3] },
+    )
     for (const tick of [0, 4, 8, 12]) {
         const tx = phasePlot.px(tick)
         fig.line(tx, phasePlot.area.y, tx, phasePlot.bottom, { color: c.borderSubtle, width: 1 })

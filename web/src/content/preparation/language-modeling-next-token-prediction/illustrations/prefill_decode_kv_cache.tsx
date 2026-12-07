@@ -88,10 +88,11 @@ export function create(theme: ThemeMode = 'dark') {
             for (let j = 0; j < row.cols - 1; j++) {
                 const kx = colLeft + j * colStep + colW / 2
                 const arch = Math.min(20, 7 + (row.cols - 1 - j) * 2.8)
-                fig.path(
-                    `M${qx} ${topY} Q${(qx + kx) / 2} ${topY - arch}, ${kx} ${topY}`,
-                    { color: green, width: 1.35, opacity: 0.6 },
-                )
+                fig.path(`M${qx} ${topY} Q${(qx + kx) / 2} ${topY - arch}, ${kx} ${topY}`, {
+                    color: green,
+                    width: 1.35,
+                    opacity: 0.6,
+                })
             }
         }
 

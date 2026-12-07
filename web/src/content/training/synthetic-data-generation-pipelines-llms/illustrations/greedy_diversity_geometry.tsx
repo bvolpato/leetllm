@@ -60,7 +60,12 @@ export function create(theme: ThemeMode = 'dark') {
     // Candidate vectors & points: A (reject), B (keep), C (reject by B)
     fig.line(ox, oy, plot.px(0.99), plot.py(0.02), { color: red, width: 1.5, opacity: 0.55 })
     fig.line(ox, oy, plot.px(0.45), plot.py(0.4), { color: green, width: 2.2 })
-    fig.line(ox, oy, plot.px(0.46), plot.py(0.41), { color: red, width: 1.4, dash: '3 3', opacity: 0.7 })
+    fig.line(ox, oy, plot.px(0.46), plot.py(0.41), {
+        color: red,
+        width: 1.4,
+        dash: '3 3',
+        opacity: 0.7,
+    })
 
     plot.point(0.99, 0.02, { color: red, r: 5.5 })
     plot.point(0.45, 0.4, { color: green, r: 6 })
@@ -106,10 +111,32 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Existing seeds badges
-    fig.rect(rx, 68, 152, 26, { fill: tint(blue, c.bg, 0.14), stroke: blue, strokeWidth: 1.2, radius: 5 })
-    fig.text(rx + 76, 81, 'Seed 1: [1, 0]', { size: 12, mono: true, weight: 700, color: blue, align: 'center' })
-    fig.rect(rx + 164, 68, 166, 26, { fill: tint(purple, c.bg, 0.14), stroke: purple, strokeWidth: 1.2, radius: 5 })
-    fig.text(rx + 247, 81, 'Seed 2: [0, 1]', { size: 12, mono: true, weight: 700, color: purple, align: 'center' })
+    fig.rect(rx, 68, 152, 26, {
+        fill: tint(blue, c.bg, 0.14),
+        stroke: blue,
+        strokeWidth: 1.2,
+        radius: 5,
+    })
+    fig.text(rx + 76, 81, 'Seed 1: [1, 0]', {
+        size: 12,
+        mono: true,
+        weight: 700,
+        color: blue,
+        align: 'center',
+    })
+    fig.rect(rx + 164, 68, 166, 26, {
+        fill: tint(purple, c.bg, 0.14),
+        stroke: purple,
+        strokeWidth: 1.2,
+        radius: 5,
+    })
+    fig.text(rx + 247, 81, 'Seed 2: [0, 1]', {
+        size: 12,
+        mono: true,
+        weight: 700,
+        color: purple,
+        align: 'center',
+    })
 
     const steps = [
         {

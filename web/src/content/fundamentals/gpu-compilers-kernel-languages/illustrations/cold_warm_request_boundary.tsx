@@ -120,11 +120,14 @@ const illustration = defineIllustration((c) => {
                                         y2={436}
                                         stroke={c.borderLight}
                                         strokeWidth={d.exp === 3 ? 1.5 : 1}
-                                        strokeDasharray={d.exp === 0 || d.exp === 6 ? undefined : '4 4'}
+                                        strokeDasharray={
+                                            d.exp === 0 || d.exp === 6 ? undefined : '4 4'
+                                        }
                                     />
                                     {d.exp < 6 &&
                                         [2, 5].map((m) => {
-                                            const mx = plotLeft + ((d.exp + Math.log10(m)) / 6) * plotW
+                                            const mx =
+                                                plotLeft + ((d.exp + Math.log10(m)) / 6) * plotW
                                             return (
                                                 <line
                                                     key={`min-${d.exp}-${m}`}
@@ -181,9 +184,23 @@ const illustration = defineIllustration((c) => {
                             strokeWidth={2}
                             strokeDasharray="5 4"
                         />
-                        <line x1={xCold} y1={160} x2={xCold} y2={324} stroke={red} strokeWidth={1.5} strokeDasharray="3 3" />
-                        <polygon points={`${xWarm + 6},317 ${xWarm + 15},312 ${xWarm + 15},322`} fill={red} />
-                        <polygon points={`${xCold - 2},317 ${xCold - 11},312 ${xCold - 11},322`} fill={red} />
+                        <line
+                            x1={xCold}
+                            y1={160}
+                            x2={xCold}
+                            y2={324}
+                            stroke={red}
+                            strokeWidth={1.5}
+                            strokeDasharray="3 3"
+                        />
+                        <polygon
+                            points={`${xWarm + 6},317 ${xWarm + 15},312 ${xWarm + 15},322`}
+                            fill={red}
+                        />
+                        <polygon
+                            points={`${xCold - 2},317 ${xCold - 11},312 ${xCold - 11},322`}
+                            fill={red}
+                        />
                     </svg>
                 </CanvasItem>
 
@@ -226,10 +243,22 @@ const illustration = defineIllustration((c) => {
 
                 {/* Zone tags */}
                 <CanvasItem x={34} y={80} width={196} height={20}>
-                    <TextLabel c={c} text="COLD STARTUP (ms)" fontSize={12} fontWeight={800} color={red} />
+                    <TextLabel
+                        c={c}
+                        text="COLD STARTUP (ms)"
+                        fontSize={12}
+                        fontWeight={800}
+                        color={red}
+                    />
                 </CanvasItem>
                 <CanvasItem x={34} y={270} width={196} height={20}>
-                    <TextLabel c={c} text="WARM WINDOW (µs)" fontSize={12} fontWeight={800} color={green} />
+                    <TextLabel
+                        c={c}
+                        text="WARM WINDOW (µs)"
+                        fontSize={12}
+                        fontWeight={800}
+                        color={green}
+                    />
                 </CanvasItem>
 
                 {/* Bar row labels & values */}
@@ -248,7 +277,12 @@ const illustration = defineIllustration((c) => {
                                 />
                             </CanvasItem>
                             <CanvasItem x={34} y={b.y + 26} width={200} height={18}>
-                                <TextLabel c={c} text={b.sub} fontSize={12} color={c.textSecondary} />
+                                <TextLabel
+                                    c={c}
+                                    text={b.sub}
+                                    fontSize={12}
+                                    color={c.textSecondary}
+                                />
                             </CanvasItem>
 
                             <CanvasItem

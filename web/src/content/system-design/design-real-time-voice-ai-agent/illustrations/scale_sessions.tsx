@@ -210,13 +210,18 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Bottom frameless note
     fig.line(24, 350, 816, 350, { color: c.borderSubtle, width: 1 })
-    fig.text(420, 370, 'Pin stateful DTLS + jitter-buffer sessions per media worker  ·  Autoscale GPU/CPU pools independently', {
-        size: 12,
-        weight: 600,
-        color: muted,
-        align: 'center',
-        width: 780,
-    })
+    fig.text(
+        420,
+        370,
+        'Pin stateful DTLS + jitter-buffer sessions per media worker  ·  Autoscale GPU/CPU pools independently',
+        {
+            size: 12,
+            weight: 600,
+            color: muted,
+            align: 'center',
+            width: 780,
+        },
+    )
 
     return fig.render()
 }

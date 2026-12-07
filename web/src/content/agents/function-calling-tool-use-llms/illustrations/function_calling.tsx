@@ -46,14 +46,32 @@ export function create(theme: ThemeMode = 'dark') {
             strokeWidth: 1.4,
             radius: 7,
         })
-        fig.text(lane.x, 32, lane.name, { size: 15.5, weight: 700, color: lane.tone, align: 'center' })
+        fig.text(lane.x, 32, lane.name, {
+            size: 15.5,
+            weight: 700,
+            color: lane.tone,
+            align: 'center',
+        })
         fig.line(lane.x, 50, lane.x, 418, { color: c.borderSubtle, width: 1.5, dash: '4 4' })
     }
 
-    const msg = (fromX: number, toX: number, y: number, label: string, color: string, sub?: string) => {
+    const msg = (
+        fromX: number,
+        toX: number,
+        y: number,
+        label: string,
+        color: string,
+        sub?: string,
+    ) => {
         fig.arrow(fromX, y, toX, y, { color, width: 2, head: 6.5 })
         const mx = (fromX + toX) / 2
-        fig.text(mx, y - 14, label, { size: 15, weight: 700, mono: sub !== undefined, color, align: 'center' })
+        fig.text(mx, y - 14, label, {
+            size: 15,
+            weight: 700,
+            mono: sub !== undefined,
+            color,
+            align: 'center',
+        })
         if (sub) {
             fig.text(mx, y + 14, sub, { size: 14.5, color: c.textSecondary, align: 'center' })
         }
@@ -68,7 +86,12 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.4,
         radius: 6,
     })
-    fig.text(514, 209, '3. Check ID + project', { size: 15, weight: 700, color: purple, align: 'center' })
+    fig.text(514, 209, '3. Check ID + project', {
+        size: 15,
+        weight: 700,
+        color: purple,
+        align: 'center',
+    })
 
     msg(514, 696, 250, '4. GET /v16', green)
     msg(696, 514, 282, 'err 0.081 (cap 0.02)', green)

@@ -156,15 +156,22 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Bottom fleet total summary
-    fig.brace(36, 376, 756, 376, 'Total fleet: 30 nodes × 4 GB200 GPUs = 120 GPUs (separate training & serving pools)', {
-        side: 1,
-        depth: 9,
-        color: c.textMuted,
-        labelColor: c.textSecondary,
-        labelSize: 13,
-        labelGap: 14,
-        weight: 500,
-    })
+    fig.brace(
+        36,
+        376,
+        756,
+        376,
+        'Total fleet: 30 nodes × 4 GB200 GPUs = 120 GPUs (separate training & serving pools)',
+        {
+            side: 1,
+            depth: 9,
+            color: c.textMuted,
+            labelColor: c.textSecondary,
+            labelSize: 13,
+            labelGap: 14,
+            weight: 500,
+        },
+    )
 
     return fig.render()
 }

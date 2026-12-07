@@ -21,10 +21,7 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textPrimary,
     })
 
-    const plot = fig.plot(
-        { x: 64, y: 58, width: 650, height: 294 },
-        { x: [0, 5], y: [0, 32] },
-    )
+    const plot = fig.plot({ x: 64, y: 58, width: 650, height: 294 }, { x: [0, 5], y: [0, 32] })
     plot.axes({
         yTicks: [0, 10, 20, 30],
         yFormat: (v) => `${v}%`,

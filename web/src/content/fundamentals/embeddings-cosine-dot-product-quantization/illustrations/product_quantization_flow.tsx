@@ -16,16 +16,49 @@ const subspaces: Array<{
     c1: [number, number]
     q: [number, number]
 }> = [
-    { name: 's₁', slice: '[0:2]', d0: 12.1, d1: 0.02, tone: 'purple', c0: [0.22, 0.26], c1: [0.76, 0.72], q: [0.71, 0.67] },
-    { name: 's₂', slice: '[2:4]', d0: 4.49, d1: 0.02, tone: 'blue', c0: [0.28, 0.74], c1: [0.75, 0.3], q: [0.7, 0.35] },
-    { name: 's₃', slice: '[4:6]', d0: 30.28, d1: 0.02, tone: 'cyan', c0: [0.18, 0.2], c1: [0.82, 0.8], q: [0.77, 0.76] },
-    { name: 's₄', slice: '[6:8]', d0: 9.7, d1: 0.02, tone: 'green', c0: [0.24, 0.68], c1: [0.76, 0.28], q: [0.72, 0.33] },
+    {
+        name: 's₁',
+        slice: '[0:2]',
+        d0: 12.1,
+        d1: 0.02,
+        tone: 'purple',
+        c0: [0.22, 0.26],
+        c1: [0.76, 0.72],
+        q: [0.71, 0.67],
+    },
+    {
+        name: 's₂',
+        slice: '[2:4]',
+        d0: 4.49,
+        d1: 0.02,
+        tone: 'blue',
+        c0: [0.28, 0.74],
+        c1: [0.75, 0.3],
+        q: [0.7, 0.35],
+    },
+    {
+        name: 's₃',
+        slice: '[4:6]',
+        d0: 30.28,
+        d1: 0.02,
+        tone: 'cyan',
+        c0: [0.18, 0.2],
+        c1: [0.82, 0.8],
+        q: [0.77, 0.76],
+    },
+    {
+        name: 's₄',
+        slice: '[6:8]',
+        d0: 9.7,
+        d1: 0.02,
+        tone: 'green',
+        c0: [0.24, 0.68],
+        c1: [0.76, 0.28],
+        q: [0.72, 0.33],
+    },
 ]
 
-const adcTable = [
-    subspaces.map((s) => s.d0),
-    subspaces.map((s) => s.d1),
-]
+const adcTable = [subspaces.map((s) => s.d0), subspaces.map((s) => s.d1)]
 
 export function create(theme: ThemeMode = 'dark') {
     const fig = new Figure(theme, width, height)
@@ -128,19 +161,23 @@ export function create(theme: ThemeMode = 'dark') {
 
     // ─── MIDDLE: Aligned 2x4 ADC lookup table T[id][s] ───
     const tableW = 4 * colW + 3 * colGap
-    fig.heatGrid(adcTable, { x: gridX, y: 186, width: tableW, height: 92 }, {
-        scale: 'sequential',
-        domain: [0, 32],
-        rowLabels: ['ID 0', 'ID 1'],
-        labelSize: 13.5,
-        valueSize: 14.5,
-        format: (v) => v.toFixed(2),
-        gap: colGap,
-        radius: 5,
-        highlightRow: 1,
-        highlightColor: green,
-        rowLabelGap: 12,
-    })
+    fig.heatGrid(
+        adcTable,
+        { x: gridX, y: 186, width: tableW, height: 92 },
+        {
+            scale: 'sequential',
+            domain: [0, 32],
+            rowLabels: ['ID 0', 'ID 1'],
+            labelSize: 13.5,
+            valueSize: 14.5,
+            format: (v) => v.toFixed(2),
+            gap: colGap,
+            radius: 5,
+            highlightRow: 1,
+            highlightColor: green,
+            rowLabelGap: 12,
+        },
+    )
 
     fig.math(398, 298, String.raw`T[\mathrm{id}][s] = \| q_s - c_{s,\mathrm{id}} \|^2`, {
         size: 14.5,

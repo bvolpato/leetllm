@@ -72,13 +72,24 @@ export function create(theme: ThemeMode = 'dark') {
                     : c.textMuted
 
             fig.rect(cx - barW / 2, topY, barW, barH, { fill, radius: 5 })
-            fig.text(cx, topY - 14, isMasked ? (item.valid ? '100%' : '0%') : `${val.toFixed(1)}%`, {
-                size: 15,
-                mono: true,
-                weight: 700,
-                color: isMasked ? (item.valid ? green : red) : item.valid ? green : c.textPrimary,
-                align: 'center',
-            })
+            fig.text(
+                cx,
+                topY - 14,
+                isMasked ? (item.valid ? '100%' : '0%') : `${val.toFixed(1)}%`,
+                {
+                    size: 15,
+                    mono: true,
+                    weight: 700,
+                    color: isMasked
+                        ? item.valid
+                            ? green
+                            : red
+                        : item.valid
+                          ? green
+                          : c.textPrimary,
+                    align: 'center',
+                },
+            )
             if (isMasked && !item.valid) {
                 fig.text(cx, topY - 34, '-∞', {
                     size: 15,

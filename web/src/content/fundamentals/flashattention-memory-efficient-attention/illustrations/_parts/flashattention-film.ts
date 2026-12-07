@@ -50,14 +50,17 @@ const ALL_SCORES = [...SCORES_A, ...SCORES_B]
 const ALL_VALUES = [...VALUES_A, ...VALUES_B]
 const DENSE_EXPS = ALL_SCORES.map((s) => Math.exp(s - M_NEW))
 const DENSE_SUM = DENSE_EXPS.reduce((a, b) => a + b, 0)
-const O_DENSE =
-    DENSE_EXPS.reduce((sum, e, i) => sum + e * ALL_VALUES[i]!, 0) / DENSE_SUM
+const O_DENSE = DENSE_EXPS.reduce((sum, e, i) => sum + e * ALL_VALUES[i]!, 0) / DENSE_SUM
 
 export function createFilm(theme: ThemeMode = 'dark') {
     assertEqual(Number(ALPHA.toFixed(3)), 0.368, 'online softmax rescale factor alpha')
     assertEqual(Number(L_A.toFixed(3)), 1.368, 'Tile A normalizer l_A')
     assertEqual(Number(L_NEW.toFixed(3)), 1.503, 'combined normalizer l_new')
-    assertEqual(Number(O_ONLINE.toFixed(6)), Number(O_DENSE.toFixed(6)), 'online equals dense output')
+    assertEqual(
+        Number(O_ONLINE.toFixed(6)),
+        Number(O_DENSE.toFixed(6)),
+        'online equals dense output',
+    )
 
     return film(
         {
@@ -186,19 +189,16 @@ export function createFilm(theme: ThemeMode = 'dark') {
             place(stdPanel, rightTop!, 'center')
 
             // ── Right Bottom: Shared-scale HBM I/O segmented bar ──
-            const hbmTraffic = segmentedBar(
-                [{ name: 'Q,K', value: 2, color: 'blue' }],
-                {
-                    width: 760,
-                    height: 62,
-                    capacity: 8,
-                    max: 14,
-                    title: 'HBM I/O',
-                    free: 'budget',
-                    over: 'over',
-                    size: 24,
-                },
-            )
+            const hbmTraffic = segmentedBar([{ name: 'Q,K', value: 2, color: 'blue' }], {
+                width: 760,
+                height: 62,
+                capacity: 8,
+                max: 14,
+                title: 'HBM I/O',
+                free: 'budget',
+                over: 'over',
+                size: 24,
+            })
             place(hbmTraffic, rightBottom!, 'center')
 
             // ── Right Top (Chapters 2-3): Live Online Softmax SRAM State ──
@@ -271,11 +271,11 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 const scaleFactor = 1 + (ALPHA - 1) * rescaleT.value
                 const addB = addTileB.value
 
-                const lPrevW = (L_A * scaleFactor / L_NEW) * BAR_MAX_W
-                const lBW = (L_B * addB / L_NEW) * BAR_MAX_W
+                const lPrevW = ((L_A * scaleFactor) / L_NEW) * BAR_MAX_W
+                const lBW = ((L_B * addB) / L_NEW) * BAR_MAX_W
 
-                const nPrevW = (N_A * scaleFactor / N_NEW) * BAR_MAX_W
-                const nBW = (N_B * addB / N_NEW) * BAR_MAX_W
+                const nPrevW = ((N_A * scaleFactor) / N_NEW) * BAR_MAX_W
+                const nBW = ((N_B * addB) / N_NEW) * BAR_MAX_W
 
                 const lCur = L_A * scaleFactor + L_B * addB
                 const nCur = N_A * scaleFactor + N_B * addB
@@ -340,28 +340,23 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 return nodes
             })
 
-            const flashHbmTraffic = segmentedBar(
-                [{ name: 'Q_i', value: 1, color: 'blue' }],
-                {
-                    width: 760,
-                    height: 62,
-                    capacity: 8,
-                    max: 14,
-                    title: 'Flash HBM I/O',
-                    free: 'saved',
-                    size: 24,
-                },
-            )
+            const flashHbmTraffic = segmentedBar([{ name: 'Q_i', value: 1, color: 'blue' }], {
+                width: 760,
+                height: 62,
+                capacity: 8,
+                max: 14,
+                title: 'Flash HBM I/O',
+                free: 'saved',
+                size: 24,
+            })
             place(flashHbmTraffic, rightBottom!, 'center')
 
             // ── Chapter 1: Standard Attention Bottleneck ──
             s.chapter('Standard attention: O(N^2) HBM traffic')
             s.add(sramZone, hbmZone, busLink, busNote, stdPanel, hbmTraffic)
-            s.play(
-                fadeIn([sramZone, hbmZone, busLink, busNote, stdPanel]),
-                hbmTraffic.enter(),
-                { duration: 1.2 },
-            )
+            s.play(fadeIn([sramZone, hbmZone, busLink, busNote, stdPanel]), hbmTraffic.enter(), {
+                duration: 1.2,
+            })
             s.caption(
                 'Standard attention computes the full N by N score matrix S and writes it across the slow HBM bus.',
                 4.2,
@@ -382,10 +377,7 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 hbmTraffic.insert({ name: 'P rw', value: 5, color: 'red' }),
                 { duration: 1.2 },
             )
-            s.play(
-                hbmTraffic.insert({ name: 'V,O', value: 2, color: 'purple' }),
-                { duration: 0.8 },
-            )
+            s.play(hbmTraffic.insert({ name: 'V,O', value: 2, color: 'purple' }), { duration: 0.8 })
             s.caption(
                 'Materializing S and P in HBM swamps memory bandwidth with O(N^2) traffic while tensor cores wait idle.',
                 4.2,
@@ -433,12 +425,7 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 'Tile B raises the running max from 2 to 3. Multiply the old denominator and numerator by alpha = exp(-1) = 0.368.',
                 4.6,
             )
-            s.play(
-                rescaleT.to(1),
-                lVal.to(L_SCALED),
-                nVal.to(N_SCALED),
-                { duration: 1.8 },
-            )
+            s.play(rescaleT.to(1), lVal.to(L_SCALED), nVal.to(N_SCALED), { duration: 1.8 })
             s.wait(1.6)
 
             // Add Tile B contribution and write ONLY O_i back to HBM

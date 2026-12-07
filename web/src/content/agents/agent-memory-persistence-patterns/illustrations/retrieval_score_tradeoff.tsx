@@ -16,7 +16,11 @@ export function create(theme: ThemeMode = 'dark') {
     const warm = fig.tone('warm')
 
     // Left: Stacked weighted horizontal contribution bars (frameless!)
-    fig.text(24, 22, 'Weighted Score Decomposition', { size: 15, weight: 700, color: c.textPrimary })
+    fig.text(24, 22, 'Weighted Score Decomposition', {
+        size: 15,
+        weight: 700,
+        color: c.textPrimary,
+    })
     fig.math(24, 46, 's = 0.50\\,\\text{sim} + 0.30\\,\\text{rec} + 0.20\\,\\text{imp}', {
         size: 13.5,
         color: c.textSecondary,
@@ -111,7 +115,12 @@ export function create(theme: ThemeMode = 'dark') {
     for (const tk of [0, 0.25, 0.5, 0.75, 1.0]) {
         const tx = barX + tk * barW
         fig.line(tx, ry, tx, ry + 5, { color: c.textMuted, width: 1 })
-        fig.text(tx, ry + 18, tk.toFixed(2), { size: 12, mono: true, color: c.textSecondary, align: 'center' })
+        fig.text(tx, ry + 18, tk.toFixed(2), {
+            size: 12,
+            mono: true,
+            color: c.textSecondary,
+            align: 'center',
+        })
     }
 
     // Compact legend swatches

@@ -181,9 +181,19 @@ export function create(theme: ThemeMode = 'dark') {
         // Short per-row reference vertical rails (clear of text headers and h readouts)
         const railTop = yTop - 9
         const railBot = yMix + 12
-        fig.line(xCand, railTop, xCand, railBot, { color: green, width: 1.5, dash: '4 4', opacity: 0.75 })
+        fig.line(xCand, railTop, xCand, railBot, {
+            color: green,
+            width: 1.5,
+            dash: '4 4',
+            opacity: 0.75,
+        })
         fig.line(xZero, railTop, xZero, railBot, { color: c.border, width: 1.2 })
-        fig.line(xOld, railTop, xOld, railBot, { color: blue, width: 1.5, dash: '4 4', opacity: 0.75 })
+        fig.line(xOld, railTop, xOld, railBot, {
+            color: blue,
+            width: 1.5,
+            dash: '4 4',
+            opacity: 0.75,
+        })
 
         // Header above slider: z keep fraction
         fig.text(444, yTop - 22, `z = ${row.z.toFixed(2)} (${Math.round(row.z * 100)}% keep)`, {

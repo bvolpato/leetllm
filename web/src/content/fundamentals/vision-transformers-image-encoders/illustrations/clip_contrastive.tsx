@@ -28,7 +28,8 @@ const logits: number[][] = imageEmbs.map((img) =>
 const rowProbs = logits.map((row) => stableSoftmax(row))
 const colProbs = [0, 1, 2].map((colIdx) => stableSoftmax(logits.map((row) => row[colIdx]!)))
 
-const imageLoss = -rowProbs.reduce((acc, probs, i) => acc + Math.log(probs[i]!), 0) / rowProbs.length
+const imageLoss =
+    -rowProbs.reduce((acc, probs, i) => acc + Math.log(probs[i]!), 0) / rowProbs.length
 const textLoss = -colProbs.reduce((acc, probs, i) => acc + Math.log(probs[i]!), 0) / colProbs.length
 const symmetricLoss = (imageLoss + textLoss) / 2
 

@@ -123,11 +123,11 @@ export function createFilm(theme: ThemeMode = 'dark') {
             const rolloutCardH = 96
 
             const fanArrows = rowYs.map((y) =>
-                arrow(
-                    [promptCol!.right - 4, mainArea!.cy - 20],
-                    [rolloutCol!.left + 4, y],
-                    { stroke: 'dim', width: 2.5, tip: 14 },
-                ),
+                arrow([promptCol!.right - 4, mainArea!.cy - 20], [rolloutCol!.left + 4, y], {
+                    stroke: 'dim',
+                    width: 2.5,
+                    tip: 14,
+                }),
             )
 
             const rolloutCards = ROLLOUTS.map((r, i) => {
@@ -533,17 +533,17 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 6.0,
             )
             s.play(
-                indicate(
-                    [rolloutCards[0]!.card, rolloutCards[2]!.card],
-                    { color: 'green', scale: 1.03 },
-                ),
+                indicate([rolloutCards[0]!.card, rolloutCards[2]!.card], {
+                    color: 'green',
+                    scale: 1.03,
+                }),
                 { duration: 0.9 },
             )
             s.play(
-                indicate(
-                    [rolloutCards[1]!.card, rolloutCards[3]!.card],
-                    { color: 'red', scale: 1.03 },
-                ),
+                indicate([rolloutCards[1]!.card, rolloutCards[3]!.card], {
+                    color: 'red',
+                    scale: 1.03,
+                }),
                 { duration: 0.9 },
             )
             s.wait(3.8)

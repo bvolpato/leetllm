@@ -15,10 +15,7 @@ export function create(theme: ThemeMode = 'dark') {
     const red = fig.tone('critical')
     const blue = fig.tone('blue')
 
-    const plot = fig.plot(
-        { x: 74, y: 44, width: 672, height: 248 },
-        { x: [1, 20], y: [40, 86] },
-    )
+    const plot = fig.plot({ x: 74, y: 44, width: 672, height: 248 }, { x: [1, 20], y: [40, 86] })
 
     // Soft tinted vertical bands encoding primacy, middle trough, and recency zones
     const bandAlpha = theme === 'light' ? 0.08 : 0.11

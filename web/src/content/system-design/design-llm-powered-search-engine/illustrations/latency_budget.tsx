@@ -17,10 +17,7 @@ export function create(theme: ThemeMode = 'dark') {
 
     const fill = (color: string, amt = 0.2) => tint(color, c.bg, amt)
 
-    const plot = fig.plot(
-        { x: 136, y: 66, width: 696, height: 274 },
-        { x: [0, 1000], y: [0, 5] },
-    )
+    const plot = fig.plot({ x: 136, y: 66, width: 696, height: 274 }, { x: [0, 1000], y: [0, 5] })
 
     plot.axes({
         xTicks: [0, 200, 400, 600, 800, 1000],
@@ -108,11 +105,16 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Section B header: Serial rewrite-dependent path
-    fig.text(136, plot.py(1.92), 'Serial rewrite-dependent path (retrieval waits for 40 ms rewrite)', {
-        size: 13.5,
-        color: warm,
-        weight: 700,
-    })
+    fig.text(
+        136,
+        plot.py(1.92),
+        'Serial rewrite-dependent path (retrieval waits for 40 ms rewrite)',
+        {
+            size: 13.5,
+            color: warm,
+            weight: 700,
+        },
+    )
 
     // Row 3 (y = 1.05): Serial path
     fig.text(124, plot.py(1.05), 'Rewrite path', {

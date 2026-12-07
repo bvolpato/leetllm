@@ -20,12 +20,17 @@ export function create(theme: ThemeMode = 'dark') {
     const critical = fig.tone('critical')
 
     // Subtle context subtitle at top
-    fig.text(width / 2, 14, 'IVF trade-off on 1,000 vectors (D = 16, nlist = 20 cells, 100 queries)', {
-        size: 13.5,
-        weight: 600,
-        color: c.textSecondary,
-        align: 'center',
-    })
+    fig.text(
+        width / 2,
+        14,
+        'IVF trade-off on 1,000 vectors (D = 16, nlist = 20 cells, 100 queries)',
+        {
+            size: 13.5,
+            weight: 600,
+            color: c.textSecondary,
+            align: 'center',
+        },
+    )
 
     // ─── LEFT PANEL: RECALL VS PROBED CELLS ───
     fig.text(204, 36, 'Recall vs probed cells (nprobe)', {
@@ -134,7 +139,12 @@ export function create(theme: ThemeMode = 'dark') {
         const h = rightPlot.bottom - topY
         const barColor = i === 5 ? critical : i === 4 ? green : blue
         fig.rect(cx - barW / 2, topY, barW, h, {
-            fill: i === 4 ? green : i === 5 ? critical : tint(blue, c.bg, theme === 'dark' ? 0.72 : 0.78),
+            fill:
+                i === 4
+                    ? green
+                    : i === 5
+                      ? critical
+                      : tint(blue, c.bg, theme === 'dark' ? 0.72 : 0.78),
             radius: 4,
         })
         fig.text(cx, topY - 12, String(Math.round(val)), {

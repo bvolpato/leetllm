@@ -68,7 +68,13 @@ export function create(theme: ThemeMode = 'dark') {
     fig.text(28, 260, 'Plug-in (w/ repl.)', { size: 12, color: c.textSecondary })
     fig.text(258, 260, '0.672', { size: 14, weight: 700, color: warm, align: 'right', mono: true })
     fig.text(28, 286, 'Downward bias', { size: 12, color: c.textSecondary })
-    fig.text(258, 286, '−10.6 pp', { size: 14, weight: 700, color: warm, align: 'right', mono: true })
+    fig.text(258, 286, '−10.6 pp', {
+        size: 14,
+        weight: 700,
+        color: warm,
+        align: 'right',
+        mono: true,
+    })
 
     fig.math(28, 336, '1 - \\frac{\\binom{8}{5}}{\\binom{10}{5}} = \\frac{196}{252}', {
         size: 14,

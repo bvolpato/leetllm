@@ -54,11 +54,17 @@ export function create(theme: ThemeMode = 'dark') {
             align: 'center',
         })
         if (i < stages.length - 1) {
-            fig.arrow(s.x + stageW + 3, stageY + stageH / 2, s.x + stageW + 21, stageY + stageH / 2, {
-                color: c.textMuted,
-                width: 1.8,
-                head: 6,
-            })
+            fig.arrow(
+                s.x + stageW + 3,
+                stageY + stageH / 2,
+                s.x + stageW + 21,
+                stageY + stageH / 2,
+                {
+                    color: c.textMuted,
+                    width: 1.8,
+                    head: 6,
+                },
+            )
         }
     }
 
@@ -69,10 +75,7 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textPrimary,
     })
 
-    const plot = fig.plot(
-        { x: 68, y: 170, width: 656, height: 266 },
-        { x: [0, 3000], y: [0, 120] },
-    )
+    const plot = fig.plot({ x: 68, y: 170, width: 656, height: 266 }, { x: [0, 3000], y: [0, 120] })
 
     // Subtle shaded PASS region drawn first under gridlines and marks
     const passW = plot.px(1500) - plot.area.x

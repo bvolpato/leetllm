@@ -20,11 +20,20 @@ export function create(theme: ThemeMode = 'dark') {
     const fill = (col: string) => tint(col, c.bg, isLight ? 0.22 : 0.36)
 
     // Top legend swatches (single source of color meaning)
-    fig.rect(24, 14, 14, 14, { fill: fill(denseCol), stroke: denseCol, strokeWidth: 1.5, radius: 3 })
+    fig.rect(24, 14, 14, 14, {
+        fill: fill(denseCol),
+        stroke: denseCol,
+        strokeWidth: 1.5,
+        radius: 3,
+    })
     fig.text(46, 21, 'Dense baseline', { size: 13.5, weight: 700, color: denseCol })
 
     fig.rect(192, 14, 14, 14, { fill: fill(moeCol), stroke: moeCol, strokeWidth: 1.5, radius: 3 })
-    fig.text(214, 21, 'MoE candidate (+34.1% TPS, +7 ms p95)', { size: 13.5, weight: 700, color: moeCol })
+    fig.text(214, 21, 'MoE candidate (+34.1% TPS, +7 ms p95)', {
+        size: 13.5,
+        weight: 700,
+        color: moeCol,
+    })
 
     const chartY = 76
     const chartH = 212
@@ -39,7 +48,10 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textPrimary,
         align: 'center',
     })
-    const qPlot = fig.plot({ x: qX, y: chartY, width: qW, height: chartH }, { x: [0, 2], y: [0.75, 0.88] })
+    const qPlot = fig.plot(
+        { x: qX, y: chartY, width: qW, height: chartH },
+        { x: [0, 2], y: [0.75, 0.88] },
+    )
     qPlot.axes({
         xTicks: [],
         yTicks: [0.76, 0.8, 0.84, 0.88],
@@ -87,7 +99,10 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textPrimary,
         align: 'center',
     })
-    const tPlot = fig.plot({ x: tX, y: chartY, width: tW, height: chartH }, { x: [0, 2], y: [0, 1300] })
+    const tPlot = fig.plot(
+        { x: tX, y: chartY, width: tW, height: chartH },
+        { x: [0, 2], y: [0, 1300] },
+    )
     tPlot.axes({
         xTicks: [],
         yTicks: [0, 400, 800, 1200],
@@ -138,7 +153,10 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textPrimary,
         align: 'center',
     })
-    const lPlot = fig.plot({ x: lX, y: chartY, width: lW, height: chartH }, { x: [0, 2], y: [0, 80] })
+    const lPlot = fig.plot(
+        { x: lX, y: chartY, width: lW, height: chartH },
+        { x: [0, 2], y: [0, 80] },
+    )
     lPlot.axes({
         xTicks: [],
         yTicks: [0, 20, 40, 60, 80],

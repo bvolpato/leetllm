@@ -21,15 +21,33 @@ export function create(theme: ThemeMode = 'dark') {
     fig.arrow(120, 34, 868, 34, { color: c.textMuted, width: 1.3, head: 6 })
     fig.text(868, 18, 'time →', { size: 12.5, color: c.textSecondary, align: 'right' })
 
-    const bar = (x: number, y: number, w: number, h: number, title: string, sub: string, tone: string) => {
+    const bar = (
+        x: number,
+        y: number,
+        w: number,
+        h: number,
+        title: string,
+        sub: string,
+        tone: string,
+    ) => {
         fig.rect(x, y, w, h, {
             fill: tint(tone, c.bg, theme === 'light' ? 0.13 : 0.2),
             stroke: tone,
             strokeWidth: 1.6,
             radius: 7,
         })
-        fig.text(x + w / 2, y + 18, title, { size: 13.5, weight: 700, color: tone, align: 'center' })
-        fig.text(x + w / 2, y + 38, sub, { size: 12, mono: true, color: c.textPrimary, align: 'center' })
+        fig.text(x + w / 2, y + 18, title, {
+            size: 13.5,
+            weight: 700,
+            color: tone,
+            align: 'center',
+        })
+        fig.text(x + w / 2, y + 38, sub, {
+            size: 12,
+            mono: true,
+            color: c.textPrimary,
+            align: 'center',
+        })
     }
 
     bar(124, 52, 200, 52, '1. worker-7 Exits', 'confirmed kill', blue)

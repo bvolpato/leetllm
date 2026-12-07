@@ -34,7 +34,10 @@ function buildLatentGrid(): { clean: number[][]; noise: number[][] } {
         Array.from({ length: 8 }, () => {
             const u1 = Math.max(1e-6, rand())
             const u2 = rand()
-            return Math.max(-1.6, Math.min(1.6, Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2)))
+            return Math.max(
+                -1.6,
+                Math.min(1.6, Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2)),
+            )
         }),
     )
     return { clean, noise }
@@ -79,7 +82,11 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 size: 32,
                 color: 'orange',
             })
-            place(column([latentHeader, stepCounter], { gap: 10, align: 'center' }), leftZone!, 'top')
+            place(
+                column([latentHeader, stepCounter], { gap: 10, align: 'center' }),
+                leftZone!,
+                'top',
+            )
 
             const gridCenter: [number, number] = [leftZone!.cx, leftZone!.cy + 30]
             const cellSize = 42
@@ -104,7 +111,10 @@ export function createFilm(theme: ThemeMode = 'dark') {
                                 stroke: null,
                                 radius: 5,
                                 opacity,
-                            }).at(x0 + c * cellSize + cellSize / 2, y0 + r * cellSize + cellSize / 2),
+                            }).at(
+                                x0 + c * cellSize + cellSize / 2,
+                                y0 + r * cellSize + cellSize / 2,
+                            ),
                         )
                     }
                 }
@@ -152,10 +162,10 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 width: 2.5,
                 radius: 12,
             }).at(midZone!.cx + 140, midZone!.cy - 102)
-            const nullEq = tex('\\epsilon_\\theta(z_t, \\emptyset)', { size: 34, color: 'purple' }).at(
-                midZone!.cx + 140,
-                midZone!.cy - 102,
-            )
+            const nullEq = tex('\\epsilon_\\theta(z_t, \\emptyset)', {
+                size: 34,
+                color: 'purple',
+            }).at(midZone!.cx + 140, midZone!.cy - 102)
 
             const cfgBox = rect(530, 126, {
                 fill: 'surface',
@@ -294,7 +304,10 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 outBox,
                 rgbPreview,
             )
-            s.caption('Start from a 64x64x4 Gaussian noise latent z_T: 48x smaller than 512x512 RGB.', 3.2)
+            s.caption(
+                'Start from a 64x64x4 Gaussian noise latent z_T: 48x smaller than 512x512 RGB.',
+                3.2,
+            )
             s.wait(2.4)
 
             // ─── Chapter 2: Iterative CFG Reverse Steps ──────────────────

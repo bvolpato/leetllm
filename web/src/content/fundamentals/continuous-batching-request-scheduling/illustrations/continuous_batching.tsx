@@ -172,12 +172,17 @@ export function create(theme: ThemeMode = 'dark') {
         opacity: 0.7,
     })
 
-    fig.text(380, 350, '96 decode + 928 prefill = 1,024 step positions · 872 prompt tokens remain queued', {
-        size: 13,
-        color: c.textSecondary,
-        align: 'center',
-        mono: true,
-    })
+    fig.text(
+        380,
+        350,
+        '96 decode + 928 prefill = 1,024 step positions · 872 prompt tokens remain queued',
+        {
+            size: 13,
+            color: c.textSecondary,
+            align: 'center',
+            mono: true,
+        },
+    )
 
     return fig.render()
 }

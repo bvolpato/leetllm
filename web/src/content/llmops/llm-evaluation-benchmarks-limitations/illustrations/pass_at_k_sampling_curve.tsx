@@ -70,10 +70,7 @@ export function create(theme: ThemeMode = 'dark') {
     )
 
     // Bottom section: Smooth pass@k curve on clean 0, 25, 50, 75, 100% scale
-    const plot = fig.plot(
-        { x: 64, y: 196, width: 660, height: 248 },
-        { x: [0, 20.4], y: [0, 100] },
-    )
+    const plot = fig.plot({ x: 64, y: 196, width: 660, height: 248 }, { x: [0, 20.4], y: [0, 100] })
     plot.axes({
         xTicks: [1, 5, 10, 15, 20],
         xFormat: (k) => `k=${k}`,

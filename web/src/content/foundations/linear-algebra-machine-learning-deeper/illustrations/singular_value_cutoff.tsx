@@ -111,13 +111,18 @@ export function create(theme: ThemeMode = 'dark') {
         color: green,
         align: 'right',
     })
-    fig.callout([plot.px(0.53), plot.py(0.47)], [plot.px(0.76), plot.py(0.32)], 'collapsed [0.5, 0.5]', {
-        color: warm,
-        size: 15,
-        weight: 600,
-        bend: 0.2,
-        align: 'left',
-    })
+    fig.callout(
+        [plot.px(0.53), plot.py(0.47)],
+        [plot.px(0.76), plot.py(0.32)],
+        'collapsed [0.5, 0.5]',
+        {
+            color: warm,
+            size: 15,
+            weight: 600,
+            bend: 0.2,
+            align: 'left',
+        },
+    )
 
     // Right: Original A -> Rank-1 A1 matrices (unified sequential palette)
     const mX = 458

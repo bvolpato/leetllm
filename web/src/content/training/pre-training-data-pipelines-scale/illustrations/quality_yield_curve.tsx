@@ -55,7 +55,11 @@ export function create(theme: ThemeMode = 'dark') {
         const col = colors[d.id]!
         fig.rect(lx, 15, 12, 12, { fill: col, radius: 3 })
         const lbl = `${d.label} ${d.score.toFixed(2)}`
-        fig.text(lx + 16, 21, lbl, { size: 14, weight: 600, color: d.id === 'scrape' ? muted : col })
+        fig.text(lx + 16, 21, lbl, {
+            size: 14,
+            weight: 600,
+            color: d.id === 'scrape' ? muted : col,
+        })
         lx += lbl.length * 8.1 + 30
     })
 
@@ -149,14 +153,7 @@ export function create(theme: ThemeMode = 'dark') {
             color: isSel ? colors['api-doc']! : colors.purple!,
             r: isSel ? 6 : 4.2,
         })
-        const dx =
-            s.threshold === 0
-                ? -8
-                : s.threshold === 0.7
-                  ? -10
-                  : isSel
-                    ? 10
-                    : 10
+        const dx = s.threshold === 0 ? -8 : s.threshold === 0.7 ? -10 : isSel ? 10 : 10
         const dy =
             s.threshold === 0
                 ? 18

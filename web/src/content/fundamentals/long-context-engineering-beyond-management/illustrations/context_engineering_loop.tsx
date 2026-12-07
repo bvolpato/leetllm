@@ -31,7 +31,13 @@ export function create(theme: ThemeMode = 'dark') {
     const rawH = 44
     const segs = [
         { label: 'PR + test_log_17', pct: '20%', w: totalW * 0.2, color: blue, keep: true },
-        { label: 'Old pytest dump (8,200 tok)', pct: '40%', w: totalW * 0.4, color: red, keep: false },
+        {
+            label: 'Old pytest dump (8,200 tok)',
+            pct: '40%',
+            w: totalW * 0.4,
+            color: red,
+            keep: false,
+        },
         { label: 'diff_summary', pct: '15%', w: totalW * 0.15, color: warm, keep: true },
         { label: 'Unused + BPE', pct: '25%', w: totalW * 0.25, color: c.textMuted, keep: false },
     ]
@@ -40,7 +46,11 @@ export function create(theme: ThemeMode = 'dark') {
     const segCenters: number[] = []
     segs.forEach((s) => {
         fig.rect(curX, rawY, s.w - 2, rawH, {
-            fill: tint(s.color, c.bg, theme === 'light' ? (s.keep ? 0.28 : 0.16) : s.keep ? 0.38 : 0.22),
+            fill: tint(
+                s.color,
+                c.bg,
+                theme === 'light' ? (s.keep ? 0.28 : 0.16) : s.keep ? 0.38 : 0.22,
+            ),
             stroke: s.color,
             strokeWidth: s.keep ? 1.75 : 1.25,
             radius: 5,
@@ -195,12 +205,17 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.25,
         radius: 5,
     })
-    fig.text(x0 + keptTotalW + prunedW / 2, curY + curH / 2, '9,090 tokens pruned (−73.1% smaller context)', {
-        size: 14,
-        weight: 600,
-        color: c.textMuted,
-        align: 'center',
-    })
+    fig.text(
+        x0 + keptTotalW + prunedW / 2,
+        curY + curH / 2,
+        '9,090 tokens pruned (−73.1% smaller context)',
+        {
+            size: 14,
+            weight: 600,
+            color: c.textMuted,
+            align: 'center',
+        },
+    )
 
     // Arrows feeding curated call from Select & Write+Reload (cleanly clear of section heading)
     fig.arrow(x0 + moveW / 2, moveY + moveH + 2, x0 + activeW / 2, curY - 36, {
@@ -221,15 +236,22 @@ export function create(theme: ThemeMode = 'dark') {
     )
 
     // Clean dimension braces below bottom bar
-    fig.brace(x0, curY + curH + 6, x0 + keptTotalW, curY + curH + 6, '3,160 active + 186 notes = 3,346 tok', {
-        side: 1,
-        depth: 8,
-        color: green,
-        labelColor: green,
-        labelSize: 14,
-        labelGap: 14,
-        weight: 600,
-    })
+    fig.brace(
+        x0,
+        curY + curH + 6,
+        x0 + keptTotalW,
+        curY + curH + 6,
+        '3,160 active + 186 notes = 3,346 tok',
+        {
+            side: 1,
+            depth: 8,
+            color: green,
+            labelColor: green,
+            labelSize: 14,
+            labelGap: 14,
+            weight: 600,
+        },
+    )
 
     return fig.render()
 }

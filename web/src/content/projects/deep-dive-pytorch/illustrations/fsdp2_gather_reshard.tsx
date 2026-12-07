@@ -22,10 +22,7 @@ export function create(theme: ThemeMode = 'dark') {
     const gridW = 8 * cellW + 7 * cellGap // 182px
     const gridTop = 94
 
-    const drawGrid = (
-        x: number,
-        mode: 'sharded' | 'gathered' | 'resharded',
-    ) => {
+    const drawGrid = (x: number, mode: 'sharded' | 'gathered' | 'resharded') => {
         for (let row = 0; row < 4; row++) {
             const ry = gridTop + row * (cellH + 6)
             const isLocal = row === 0

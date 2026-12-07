@@ -19,9 +19,24 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Column headers (frameless, subtle accent)
     fig.text(105, 24, '1. Ingestion', { size: 13, color: blue, align: 'center', weight: 700 })
-    fig.text(305, 24, '2. Hybrid Retrieval', { size: 13, color: purple, align: 'center', weight: 700 })
-    fig.text(500, 24, '3. Synthesis + Gate', { size: 13, color: warm, align: 'center', weight: 700 })
-    fig.text(725, 24, '4. Verified Stream', { size: 13, color: green, align: 'center', weight: 700 })
+    fig.text(305, 24, '2. Hybrid Retrieval', {
+        size: 13,
+        color: purple,
+        align: 'center',
+        weight: 700,
+    })
+    fig.text(500, 24, '3. Synthesis + Gate', {
+        size: 13,
+        color: warm,
+        align: 'center',
+        weight: 700,
+    })
+    fig.text(725, 24, '4. Verified Stream', {
+        size: 13,
+        color: green,
+        align: 'center',
+        weight: 700,
+    })
 
     // Stage 1: Two versioned source chunks with digests
     const docs = [
@@ -59,7 +74,12 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.2,
         radius: 6,
     })
-    fig.text(306, 98, 'BM25 Lexical', { size: 13, color: c.textPrimary, align: 'center', weight: 600 })
+    fig.text(306, 98, 'BM25 Lexical', {
+        size: 13,
+        color: c.textPrimary,
+        align: 'center',
+        weight: 600,
+    })
 
     fig.rect(234, 128, 144, 40, {
         fill: stageFill(purple, 0.14),
@@ -67,7 +87,12 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.2,
         radius: 6,
     })
-    fig.text(306, 148, 'Dense HNSW', { size: 13, color: c.textPrimary, align: 'center', weight: 600 })
+    fig.text(306, 148, 'Dense HNSW', {
+        size: 13,
+        color: c.textPrimary,
+        align: 'center',
+        weight: 600,
+    })
 
     fig.rect(234, 178, 144, 38, {
         fill: stageFill(blue, 0.12),
@@ -88,7 +113,12 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.25,
         radius: 8,
     })
-    fig.text(500, 81, 'Grounded LLM', { size: 13, color: c.textPrimary, align: 'center', weight: 700 })
+    fig.text(500, 81, 'Grounded LLM', {
+        size: 13,
+        color: c.textPrimary,
+        align: 'center',
+        weight: 700,
+    })
     fig.text(500, 103, 'Pack + draft claims', { size: 12, color: c.textSecondary, align: 'center' })
 
     fig.rect(424, 150, 152, 76, {
@@ -99,7 +129,12 @@ export function create(theme: ThemeMode = 'dark') {
     })
     fig.text(500, 172, 'Verification Gate', { size: 13, color: red, align: 'center', weight: 700 })
     fig.text(500, 193, 'Live RBAC + rev', { size: 12, color: c.textPrimary, align: 'center' })
-    fig.text(500, 211, 'SHA-256 + span', { size: 12, color: c.textSecondary, align: 'center', mono: true })
+    fig.text(500, 211, 'SHA-256 + span', {
+        size: 12,
+        color: c.textSecondary,
+        align: 'center',
+        mono: true,
+    })
 
     fig.arrow(392, 138, 424, 96, { color: c.textMuted, width: 1.5, head: 6 })
     fig.arrow(500, 124, 500, 150, { color: warm, width: 1.6, head: 6 })
@@ -111,7 +146,12 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.5,
         radius: 10,
     })
-    fig.text(725, 81, 'Published Citations', { size: 13, color: green, align: 'center', weight: 700 })
+    fig.text(725, 81, 'Published Citations', {
+        size: 13,
+        color: green,
+        align: 'center',
+        weight: 700,
+    })
 
     fig.rect(626, 102, 198, 50, {
         fill: stageFill(green, 0.14),
@@ -119,7 +159,12 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1,
         radius: 6,
     })
-    fig.text(638, 119, 'policy@2 [0-80]', { size: 13, color: c.textPrimary, weight: 700, mono: true })
+    fig.text(638, 119, 'policy@2 [0-80]', {
+        size: 13,
+        color: c.textPrimary,
+        weight: 700,
+        mono: true,
+    })
     fig.text(638, 138, '30-day rule · 91e45d8e', { size: 12, color: c.textSecondary })
 
     fig.rect(626, 162, 198, 50, {
@@ -128,7 +173,12 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1,
         radius: 6,
     })
-    fig.text(638, 179, 'exception@1 [0-101]', { size: 13, color: c.textPrimary, weight: 700, mono: true })
+    fig.text(638, 179, 'exception@1 [0-101]', {
+        size: 13,
+        color: c.textPrimary,
+        weight: 700,
+        mono: true,
+    })
     fig.text(638, 198, '60d + security approval', { size: 12, color: c.textSecondary })
 
     fig.arrow(576, 188, 612, 164, { color: green, width: 1.75, head: 6 })

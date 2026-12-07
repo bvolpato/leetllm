@@ -122,14 +122,19 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Callout on crossover point (61, 96)
-    fig.callout([plot.px(61) - 4, plot.py(96) - 10], [plot.px(46), plot.py(132)], 'Equal at (61 ms, 96 ms)', {
-        color: warm,
-        labelColor: warm,
-        size: 13,
-        weight: 700,
-        align: 'right',
-        bend: 0.18,
-    })
+    fig.callout(
+        [plot.px(61) - 4, plot.py(96) - 10],
+        [plot.px(46), plot.py(132)],
+        'Equal at (61 ms, 96 ms)',
+        {
+            color: warm,
+            labelColor: warm,
+            size: 13,
+            weight: 700,
+            align: 'right',
+            bend: 0.18,
+        },
+    )
 
     // Ensure unused helper import isn't flagged
     void tint

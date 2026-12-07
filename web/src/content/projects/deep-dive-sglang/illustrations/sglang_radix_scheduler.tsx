@@ -192,15 +192,22 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Curly brace under the 6 admitted tokens
     const stripEnd = rx + 6 * slotW + 5 * slotGap
-    fig.brace(rx, stripY + slotH + 8, stripEnd, stripY + slotH + 8, 'Budget filled: 1 R0 + 5 R1 = 6 tokens', {
-        side: 1,
-        depth: 10,
-        color: green,
-        labelColor: green,
-        labelSize: 13,
-        weight: 600,
-        labelGap: 16,
-    })
+    fig.brace(
+        rx,
+        stripY + slotH + 8,
+        stripEnd,
+        stripY + slotH + 8,
+        'Budget filled: 1 R0 + 5 R1 = 6 tokens',
+        {
+            side: 1,
+            depth: 10,
+            color: green,
+            labelColor: green,
+            labelSize: 13,
+            weight: 600,
+            labelGap: 16,
+        },
+    )
 
     // Deferred queue section
     const defY = 238
@@ -235,13 +242,18 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Bottom clean summary line
     fig.line(24, 386, 816, 386, { color: c.borderSubtle, width: 1 })
-    fig.text(420, 408, '4 shared KV slots reused (A, B, C, D)  ·  6 tokens scheduled now  ·  4 deferred', {
-        size: 13,
-        weight: 600,
-        color: c.textSecondary,
-        align: 'center',
-        width: 760,
-    })
+    fig.text(
+        420,
+        408,
+        '4 shared KV slots reused (A, B, C, D)  ·  6 tokens scheduled now  ·  4 deferred',
+        {
+            size: 13,
+            weight: 600,
+            color: c.textSecondary,
+            align: 'center',
+            width: 760,
+        },
+    )
 
     return fig.render()
 }

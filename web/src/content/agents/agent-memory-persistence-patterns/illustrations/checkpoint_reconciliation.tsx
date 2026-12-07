@@ -48,8 +48,27 @@ export function create(theme: ThemeMode = 'dark') {
     }
 
     // Left: Two inputs (Advisory Note vs Authoritative Checkpoint)
-    box(24, 42, 248, 92, 'Recalled Memory Note', '"Merge approved earlier"', 'advisory context · stale risk', warm, true)
-    box(24, 212, 248, 96, 'Workflow Checkpoint', 'node: open_pr (pending)', 'key: merge-run-42', blue)
+    box(
+        24,
+        42,
+        248,
+        92,
+        'Recalled Memory Note',
+        '"Merge approved earlier"',
+        'advisory context · stale risk',
+        warm,
+        true,
+    )
+    box(
+        24,
+        212,
+        248,
+        96,
+        'Workflow Checkpoint',
+        'node: open_pr (pending)',
+        'key: merge-run-42',
+        blue,
+    )
 
     // Dotted advisory arrow (not trusted for execution) + solid authoritative arrow
     fig.path('M 272 88 H 338 V 172 H 362', { color: warm, width: 1.5, dash: '4 4' })
@@ -57,7 +76,12 @@ export function create(theme: ThemeMode = 'dark') {
 
     fig.path('M 272 260 H 338 V 202 H 362', { color: blue, width: 2.2 })
     fig.arrow(348, 202, 364, 202, { color: blue, width: 2.2, head: 7 })
-    fig.text(300, 322, 'authoritative state', { size: 12.5, weight: 700, color: blue, align: 'center' })
+    fig.text(300, 322, 'authoritative state', {
+        size: 12.5,
+        weight: 700,
+        color: blue,
+        align: 'center',
+    })
 
     // Center: Reconcile against live systems
     fig.rect(366, 136, 208, 108, {
@@ -66,9 +90,23 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 2,
         radius: 10,
     })
-    fig.text(470, 162, 'Reconcile Live State', { size: 14.5, weight: 700, color: purple, align: 'center' })
-    fig.text(470, 188, 'Query CI + branch HEAD', { size: 13, color: c.textPrimary, align: 'center' })
-    fig.text(470, 212, 'Lookup key: merge-run-42', { size: 12.5, mono: true, color: c.textSecondary, align: 'center' })
+    fig.text(470, 162, 'Reconcile Live State', {
+        size: 14.5,
+        weight: 700,
+        color: purple,
+        align: 'center',
+    })
+    fig.text(470, 188, 'Query CI + branch HEAD', {
+        size: 13,
+        color: c.textPrimary,
+        align: 'center',
+    })
+    fig.text(470, 212, 'Lookup key: merge-run-42', {
+        size: 12.5,
+        mono: true,
+        color: c.textSecondary,
+        align: 'center',
+    })
 
     // Right: Two safe outcomes
     fig.path('M 574 172 H 614 V 104 H 646', { color: green, width: 2 })
@@ -79,8 +117,26 @@ export function create(theme: ThemeMode = 'dark') {
     fig.arrow(632, 268, 648, 268, { color: blue, width: 2, head: 6.5 })
     fig.text(612, 290, 'no effect', { size: 12.5, weight: 700, color: blue, align: 'center' })
 
-    box(650, 56, 226, 94, 'Upstream Key Found', 'Skip duplicate call', 'mark checkpoint committed', green)
-    box(650, 222, 226, 94, 'No Upstream Effect', 'Retry once safely', 'only if live CI checks pass', blue)
+    box(
+        650,
+        56,
+        226,
+        94,
+        'Upstream Key Found',
+        'Skip duplicate call',
+        'mark checkpoint committed',
+        green,
+    )
+    box(
+        650,
+        222,
+        226,
+        94,
+        'No Upstream Effect',
+        'Retry once safely',
+        'only if live CI checks pass',
+        blue,
+    )
 
     return fig.render()
 }

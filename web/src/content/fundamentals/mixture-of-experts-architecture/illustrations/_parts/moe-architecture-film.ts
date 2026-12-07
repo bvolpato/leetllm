@@ -299,22 +299,37 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 { size: 26, color: 'dim' },
             ).moveTo([0, 390])
 
-            s.add(heading, subtitle, ...colHeaders, tokenBox, tokenTitle, tokenVec, stageLayer, footer)
+            s.add(
+                heading,
+                subtitle,
+                ...colHeaders,
+                tokenBox,
+                tokenTitle,
+                tokenVec,
+                stageLayer,
+                footer,
+            )
 
             s.caption('Token x enters the 4-expert router and scores every expert via softmax.')
             s.play(fadeIn(heading, { duration: 0.5 }), fadeIn(subtitle, { duration: 0.5 }))
             s.play(barGrow.to(1, { duration: 1.5, ease: smoother }))
             s.wait(0.6)
 
-            s.caption('Top-2 selects E1 (0.521) and E3 (0.259), renormalizing weights to 0.668 and 0.332.')
+            s.caption(
+                'Top-2 selects E1 (0.521) and E3 (0.259), renormalizing weights to 0.668 and 0.332.',
+            )
             s.play(gateSelect.to(1, { duration: 1.2, ease: smoother }))
             s.wait(0.7)
 
-            s.caption('Only E1 and E3 execute; E2 and E4 remain resident in memory without running.')
+            s.caption(
+                'Only E1 and E3 execute; E2 and E4 remain resident in memory without running.',
+            )
             s.play(dispatchPulse.to(1, { duration: 1.4, ease: smoother }))
             s.wait(0.5)
 
-            s.caption('Outputs blend by gate weight: 0.668·[2,0,0,0] + 0.332·[0,3,0,0] = [1.336, 0.995, 0, 0].')
+            s.caption(
+                'Outputs blend by gate weight: 0.668·[2,0,0,0] + 0.332·[0,3,0,0] = [1.336, 0.995, 0, 0].',
+            )
             s.play(
                 combinePulse.to(1, { duration: 1.4, ease: smoother }),
                 showOutput.to(1, { duration: 1.0, ease: smoother }),
@@ -323,6 +338,5 @@ export function createFilm(theme: ThemeMode = 'dark') {
         },
     )
 }
-
 
 export default createFilm()

@@ -68,16 +68,24 @@ export function create(theme: ThemeMode = 'dark') {
     const yTicks = [-1.5, -1.0, -0.5, 0, 0.5, 1.0, 1.5]
 
     // Left shared y-axis labels
-    const refPlot = fig.plot({ x: panels[0]!.x, y: plotY, width: panelW, height: plotH }, { x: [0, 4], y: [-1.7, 2.0] })
+    const refPlot = fig.plot(
+        { x: panels[0]!.x, y: plotY, width: panelW, height: plotH },
+        { x: [0, 4], y: [-1.7, 2.0] },
+    )
     for (const tick of yTicks) {
         const py = refPlot.py(tick)
-        fig.text(panels[0]!.x - 10, py, tick === 0 ? '0' : tick < 0 ? `−${Math.abs(tick).toFixed(1)}` : `+${tick.toFixed(1)}`, {
-            size: 14.5,
-            color: tick === 0 ? c.textPrimary : c.textSecondary,
-            align: 'right',
-            mono: true,
-            weight: tick === 0 ? 700 : 400,
-        })
+        fig.text(
+            panels[0]!.x - 10,
+            py,
+            tick === 0 ? '0' : tick < 0 ? `−${Math.abs(tick).toFixed(1)}` : `+${tick.toFixed(1)}`,
+            {
+                size: 14.5,
+                color: tick === 0 ? c.textPrimary : c.textSecondary,
+                align: 'right',
+                mono: true,
+                weight: tick === 0 ? 700 : 400,
+            },
+        )
     }
 
     // Shift arrow between the two panels
@@ -95,7 +103,10 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     for (const panel of panels) {
-        const p = fig.plot({ x: panel.x, y: plotY, width: panelW, height: plotH }, { x: [0, 4], y: [-1.7, 2.0] })
+        const p = fig.plot(
+            { x: panel.x, y: plotY, width: panelW, height: plotH },
+            { x: [0, 4], y: [-1.7, 2.0] },
+        )
 
         fig.text(panel.x + panelW / 2, 52, panel.title, {
             size: 14.5,

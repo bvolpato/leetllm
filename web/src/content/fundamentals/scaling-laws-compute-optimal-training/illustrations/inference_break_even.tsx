@@ -19,10 +19,7 @@ export function create(theme: ThemeMode = 'dark') {
     const green = fig.tone('green')
 
     // Left plot: Total FLOPs vs Served Tokens
-    const plot = fig.plot(
-        { x: 64, y: 42, width: 396, height: 316 },
-        { x: [0, 3], y: [5, 10.5] },
-    )
+    const plot = fig.plot({ x: 64, y: 42, width: 396, height: 316 }, { x: [0, 3], y: [5, 10.5] })
 
     plot.axes({
         xTicks: [0, 1, 3],
@@ -193,9 +190,19 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Compact legend below stacked bars
     const legY = barPlot.bottom + 46
-    fig.rect(bx + 12, legY - 6, 12, 12, { fill: trainFill, stroke: blue, strokeWidth: 1.5, radius: 2 })
+    fig.rect(bx + 12, legY - 6, 12, 12, {
+        fill: trainFill,
+        stroke: blue,
+        strokeWidth: 1.5,
+        radius: 2,
+    })
     fig.text(bx + 30, legY, 'Training', { size: 13.5, color: c.textSecondary, weight: 600 })
-    fig.rect(bx + 114, legY - 6, 12, 12, { fill: serveFill, stroke: warm, strokeWidth: 1.5, radius: 2 })
+    fig.rect(bx + 114, legY - 6, 12, 12, {
+        fill: serveFill,
+        stroke: warm,
+        strokeWidth: 1.5,
+        radius: 2,
+    })
     fig.text(bx + 132, legY, 'Serving', { size: 13.5, color: c.textSecondary, weight: 600 })
 
     return fig.render()

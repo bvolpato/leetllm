@@ -33,7 +33,10 @@ export function create(theme: ThemeMode = 'dark') {
         weight: 700,
     })
 
-    const plot = fig.plot({ x: 64, y: 52, width: 378, height: 278 }, { x: [-12, 318], y: [0, 1.62] })
+    const plot = fig.plot(
+        { x: 64, y: 52, width: 378, height: 278 },
+        { x: [-12, 318], y: [0, 1.62] },
+    )
 
     plot.axes({
         xTicks: [0, 100, 200, 300],
@@ -86,7 +89,11 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Direct legend inside open upper-right space of plot
     fig.line(plot.px(178), plot.py(1.38), plot.px(206), plot.py(1.38), { color: green, width: 2.8 })
-    fig.text(plot.px(214), plot.py(1.38), 'Reconstruction MSE', { size: 13.5, color: green, weight: 700 })
+    fig.text(plot.px(214), plot.py(1.38), 'Reconstruction MSE', {
+        size: 13.5,
+        color: green,
+        weight: 700,
+    })
     fig.line(plot.px(178), plot.py(1.2), plot.px(206), plot.py(1.2), {
         color: warm,
         width: 2.6,

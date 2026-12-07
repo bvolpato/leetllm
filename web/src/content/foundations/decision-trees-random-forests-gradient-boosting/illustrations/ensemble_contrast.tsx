@@ -103,7 +103,10 @@ export function create(theme: ThemeMode = 'dark') {
             strokeWidth: 1,
             radius: 5,
         })
-        const p = fig.plot({ x: miniX + 8, y: y0 + 6, width: miniW - 16, height: miniH - 12 }, { x: [0, 4], y: [0, 1] })
+        const p = fig.plot(
+            { x: miniX + 8, y: y0 + 6, width: miniW - 16, height: miniH - 12 },
+            { x: [0, 4], y: [0, 1] },
+        )
         p.fn(trueFn, { color: c.textMuted, width: 1.2, dash: '3 3', opacity: 0.7 }, 40)
         p.curve(steps, { color: purple, width: 1.8 })
         fig.text(miniX + miniW + 10, cy, `Tree ${idx + 1}`, {
@@ -304,8 +307,16 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Sequential arrows between the 4 stages
     const arrowY = boxY + boxH / 2
-    fig.arrow(boxXs[0]! + boxW + 4, arrowY, boxXs[1]! - 4, arrowY, { color: warm, width: 2, head: 6 })
-    fig.arrow(boxXs[1]! + boxW + 4, arrowY, boxXs[2]! - 4, arrowY, { color: purple, width: 2, head: 6 })
+    fig.arrow(boxXs[0]! + boxW + 4, arrowY, boxXs[1]! - 4, arrowY, {
+        color: warm,
+        width: 2,
+        head: 6,
+    })
+    fig.arrow(boxXs[1]! + boxW + 4, arrowY, boxXs[2]! - 4, arrowY, {
+        color: purple,
+        width: 2,
+        head: 6,
+    })
     fig.arrow(boxXs[2]! + boxW + 4, arrowY, boxXs[3]! - 4, arrowY, {
         color: green,
         width: 2,

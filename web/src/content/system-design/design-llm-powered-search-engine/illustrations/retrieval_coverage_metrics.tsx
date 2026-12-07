@@ -52,10 +52,7 @@ export function create(theme: ThemeMode = 'dark') {
     fig.text(699, 26, 'nDCG@2', { size: 13, color: c.textPrimary, weight: 600 })
 
     // Right calibrated 0..1 metric plot
-    const plot = fig.plot(
-        { x: 430, y: 60, width: 376, height: 266 },
-        { x: [0, 1.05], y: [0, 3.6] },
-    )
+    const plot = fig.plot({ x: 430, y: 60, width: 376, height: 266 }, { x: [0, 1.05], y: [0, 3.6] })
     plot.axes({
         xTicks: [0, 0.25, 0.5, 0.75, 1.0],
         xFormat: (v) => v.toFixed(2),

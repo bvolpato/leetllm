@@ -180,11 +180,7 @@ function interactionGeometryPanel(c: ThemeColors) {
                                         width={30}
                                         height={26}
                                         rx={4}
-                                        fill={
-                                            isPeak
-                                                ? blue
-                                                : withColorAlpha(c.borderSubtle, 0.55)
-                                        }
+                                        fill={isPeak ? blue : withColorAlpha(c.borderSubtle, 0.55)}
                                         stroke={isPeak ? blue : c.borderLight}
                                         strokeWidth={1}
                                     />
@@ -243,11 +239,7 @@ function interactionGeometryPanel(c: ThemeColors) {
                                         width={13}
                                         height={11}
                                         rx={2}
-                                        fill={
-                                            crossBlock
-                                                ? warm
-                                                : withColorAlpha(warm, 0.35)
-                                        }
+                                        fill={crossBlock ? warm : withColorAlpha(warm, 0.35)}
                                         stroke="none"
                                     />
                                 </React.Fragment>
@@ -410,13 +402,7 @@ const illustration = defineIllustration((c: ThemeColors) =>
                         xAxisLabel: 'Query latency (log scale)',
                         yAxisLabel: 'Retrieval precision',
                         formatX: (v) =>
-                            v <= 0.1
-                                ? '1ms'
-                                : v <= 1.1
-                                  ? '10ms'
-                                  : v <= 2.1
-                                    ? '100ms'
-                                    : '1s',
+                            v <= 0.1 ? '1ms' : v <= 1.1 ? '10ms' : v <= 2.1 ? '100ms' : '1s',
                         formatY: (v) => `${Math.round(v * 100)}%`,
                         showGrid: true,
                         points: [

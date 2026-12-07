@@ -19,7 +19,10 @@ export function create(theme: ThemeMode = 'dark') {
     // Left: Aligned Gantt waterfall on shared 0..350 ms scale
     fig.text(28, 22, 'Serial Edit-to-Paint Budget', { size: 15, weight: 700 })
 
-    const plotLeft = fig.plot({ x: 32, y: 58, width: 420, height: 196 }, { x: [0, 350], y: [0, 10] })
+    const plotLeft = fig.plot(
+        { x: 32, y: 58, width: 420, height: 196 },
+        { x: [0, 350], y: [0, 10] },
+    )
 
     // Grid & 200 ms SLO line
     for (const tick of [0, 100, 200, 300]) {
@@ -206,7 +209,10 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Visual bar comparison of the two p95 calculations (0..110 ms)
-    const barPlot = fig.plot({ x: 514, y: 230, width: 308, height: 112 }, { x: [0, 115], y: [0, 10] })
+    const barPlot = fig.plot(
+        { x: 514, y: 230, width: 308, height: 112 },
+        { x: [0, 115], y: [0, 10] },
+    )
 
     // Bar 1: Sum of stage p95s = 2 ms
     fig.text(514, 240, 'Sum of stage p95s (1 + 1)', {

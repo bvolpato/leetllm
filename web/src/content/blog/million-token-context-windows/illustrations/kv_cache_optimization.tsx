@@ -106,19 +106,14 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Curved callout from 1M 8-head to 1M 32-head -> ×4 KV heads
-    fig.callout(
-        [sx(410), y3 - 20],
-        [sx(385), y2 + 12],
-        '×4 more KV heads (8 → 32)',
-        {
-            color: warm,
-            labelColor: warm,
-            size: 13.5,
-            weight: 700,
-            bend: -0.25,
-            align: 'left',
-        },
-    )
+    fig.callout([sx(410), y3 - 20], [sx(385), y2 + 12], '×4 more KV heads (8 → 32)', {
+        color: warm,
+        labelColor: warm,
+        size: 13.5,
+        weight: 700,
+        bend: -0.25,
+        align: 'left',
+    })
 
     fig.text(leftX + plotW / 2, axisY + 42, 'KV cache payload (GB, zero-based scale)', {
         size: 13,

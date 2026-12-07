@@ -20,10 +20,7 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textPrimary,
     })
 
-    const plot = fig.plot(
-        { x: 112, y: 58, width: 392, height: 224 },
-        { x: [2.5, 6.5], y: [0, 3] },
-    )
+    const plot = fig.plot({ x: 112, y: 58, width: 392, height: 224 }, { x: [2.5, 6.5], y: [0, 3] })
     plot.axes({
         xTicks: [3.0, 4.0, 5.0, 6.0],
         xFormat: (v) => `+${v.toFixed(1)}`,

@@ -53,7 +53,10 @@ export function create(theme: ThemeMode = 'dark') {
     const plotH = 266
 
     // Shared horizontal gridlines across all three calibrated plots
-    const refPlot = fig.plot({ x: panelXs[0]!, y: plotY, width: panelW, height: plotH }, { x: [0, 4], y: [-3.6, 6.2] })
+    const refPlot = fig.plot(
+        { x: panelXs[0]!, y: plotY, width: panelW, height: plotH },
+        { x: [0, 4], y: [-3.6, 6.2] },
+    )
     for (const tick of [-3, 0, 3, 6]) {
         const py = refPlot.py(tick)
         fig.text(panelXs[0]! - 10, py, tick < 0 ? `−${Math.abs(tick)}` : String(tick), {
@@ -67,7 +70,10 @@ export function create(theme: ThemeMode = 'dark') {
 
     stages.forEach((stage, sIdx) => {
         const px = panelXs[sIdx]!
-        const p = fig.plot({ x: px, y: plotY, width: panelW, height: plotH }, { x: [0, 4], y: [-3.6, 6.2] })
+        const p = fig.plot(
+            { x: px, y: plotY, width: panelW, height: plotH },
+            { x: [0, 4], y: [-3.6, 6.2] },
+        )
 
         // Stage headers (frameless)
         fig.text(px + panelW / 2, 20, stage.title, {
@@ -91,18 +97,13 @@ export function create(theme: ThemeMode = 'dark') {
             fig.rect(px, yTop, panelW, yBot - yTop, {
                 fill: tint(bandCol, c.bg, theme === 'dark' ? 0.14 : 0.1),
             })
-            fig.text(
-                sIdx === 2 ? px + 96 : px + 56,
-                yTop - 13,
-                sIdx === 2 ? '±1σ (unit)' : '±√5',
-                {
-                    size: 13.5,
-                    color: bandCol,
-                    align: 'center',
-                    mono: true,
-                    weight: 600,
-                },
-            )
+            fig.text(sIdx === 2 ? px + 96 : px + 56, yTop - 13, sIdx === 2 ? '±1σ (unit)' : '±√5', {
+                size: 13.5,
+                color: bandCol,
+                align: 'center',
+                mono: true,
+                weight: 600,
+            })
         }
 
         // Gridlines & axes

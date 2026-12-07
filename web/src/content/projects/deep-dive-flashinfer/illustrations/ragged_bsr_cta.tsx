@@ -65,11 +65,7 @@ export function create(theme: ThemeMode = 'dark') {
             const isHl = idx === highlightIdx
             const isEmpty = val === null
             fig.rect(sx, sy, slotW, slotH, {
-                fill: isHl
-                    ? tint(purple, c.bg, 0.28)
-                    : isEmpty
-                      ? 'none'
-                      : tint(tone, c.bg, 0.14),
+                fill: isHl ? tint(purple, c.bg, 0.28) : isEmpty ? 'none' : tint(tone, c.bg, 0.14),
                 stroke: isHl ? purple : isEmpty ? c.borderSubtle : tone,
                 strokeWidth: isHl ? 2.25 : isEmpty ? 1 : 1.25,
                 radius: 6,
@@ -170,19 +166,20 @@ export function create(theme: ThemeMode = 'dark') {
     const x2 = physX - 8
     const y1Cyan = rowY[1] + 26
     const y2Cyan = rowY[2] + 26
-    fig.path(
-        `M${x1} ${y1Cyan}C${x1 + 36} ${y1Cyan},${x2 - 36} ${y2Cyan},${x2} ${y2Cyan}`,
-        { color: cyan, width: 2.25 },
-    )
+    fig.path(`M${x1} ${y1Cyan}C${x1 + 36} ${y1Cyan},${x2 - 36} ${y2Cyan},${x2} ${y2Cyan}`, {
+        color: cyan,
+        width: 2.25,
+    })
     fig.arrow(x2 - 8, y2Cyan, physX - 4, y2Cyan, { color: cyan, width: 2.25, head: 6 })
 
     // p[2] (row 2) -> Page 6 (row 1)
     const y1Warm = rowY[2] + 26
     const y2Warm = rowY[1] + 26
-    fig.path(
-        `M${x1} ${y1Warm}C${x1 + 36} ${y1Warm},${x2 - 36} ${y2Warm},${x2} ${y2Warm}`,
-        { color: warm, width: 2, dash: '5 4' },
-    )
+    fig.path(`M${x1} ${y1Warm}C${x1 + 36} ${y1Warm},${x2 - 36} ${y2Warm},${x2} ${y2Warm}`, {
+        color: warm,
+        width: 2,
+        dash: '5 4',
+    })
     fig.arrow(x2 - 8, y2Warm, physX - 4, y2Warm, { color: warm, width: 2, head: 6 })
 
     // Bottom indexing formula + token 5 callout (frameless)
@@ -193,12 +190,11 @@ export function create(theme: ThemeMode = 'dark') {
         '\\mathrm{addr}(j) = \\bigl(\\mathrm{page\\_ids}[\\lfloor j/4 \\rfloor],\\; j \\bmod 4\\bigr)',
         { size: 15, color: c.textPrimary },
     )
-    fig.math(
-        816,
-        394,
-        'j = 5 \\;\\Rightarrow\\; (\\text{page } 14,\\; \\text{slot } 1)',
-        { size: 15, color: purple, align: 'right' },
-    )
+    fig.math(816, 394, 'j = 5 \\;\\Rightarrow\\; (\\text{page } 14,\\; \\text{slot } 1)', {
+        size: 15,
+        color: purple,
+        align: 'right',
+    })
 
     return fig.render()
 }

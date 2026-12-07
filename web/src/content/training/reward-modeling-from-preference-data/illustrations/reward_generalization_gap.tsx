@@ -60,11 +60,17 @@ function panel(k: Kit, L: Layout, x0: number, y0: number, head: (typeof heads)[n
             color: c.textSecondary,
         })
         if (v > 0)
-            k.t(map(0, v)[0] - (L.print ? 20 : 24), map(0, v)[1] - L.S * 0.7, L.print ? 16 : 18, String(v), {
-                size: L.print ? L.S : L.S - 1,
-                align: 'right',
-                color: c.textSecondary,
-            })
+            k.t(
+                map(0, v)[0] - (L.print ? 20 : 24),
+                map(0, v)[1] - L.S * 0.7,
+                L.print ? 16 : 18,
+                String(v),
+                {
+                    size: L.print ? L.S : L.S - 1,
+                    align: 'right',
+                    color: c.textSecondary,
+                },
+            )
     })
     k.t(ox, oy + size + (L.print ? 2 + L.S * 1.2 : L.S * 1.45), size, 'correctness', {
         size: L.print ? L.S : L.S - 1,

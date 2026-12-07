@@ -27,10 +27,7 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textPrimary,
     })
 
-    const plot = fig.plot(
-        { x: 64, y: 46, width: 392, height: 278 },
-        { x: [0, 50], y: [100, 300] },
-    )
+    const plot = fig.plot({ x: 64, y: 46, width: 392, height: 278 }, { x: [0, 50], y: [100, 300] })
     plot.axes({
         xTicks: [0, 10, 20, 30, 40, 50],
         yTicks: [100, 150, 200, 250, 300],
@@ -81,13 +78,18 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Crossover dot & callout
     plot.point(crossN, crossMs, { color: c.textPrimary, r: 5.5, ring: true })
-    fig.callout([plot.px(crossN) + 4, plot.py(crossMs) + 5], [plot.px(32), plot.py(138)], 'N = 22.4 (189 ms)', {
-        color: c.textPrimary,
-        size: 13.5,
-        weight: 700,
-        bend: 0.15,
-        align: 'left',
-    })
+    fig.callout(
+        [plot.px(crossN) + 4, plot.py(crossMs) + 5],
+        [plot.px(32), plot.py(138)],
+        'N = 22.4 (189 ms)',
+        {
+            color: c.textPrimary,
+            size: 13.5,
+            weight: 700,
+            bend: 0.15,
+            align: 'left',
+        },
+    )
 
     // Direct curve labels placed cleanly in open space (zero collision with curve or top zone)
     fig.text(plot.px(39), plot.py(attnTotal(39)) - 18, 'Attn (+3.2/tok)', {

@@ -136,9 +136,7 @@ export function create(theme: ThemeMode = 'dark') {
             const y = gridY + r * (cell + gap)
             const isSameRank = r === 1 && col === 2
             fig.rect(x, y, cell, cell, {
-                fill: isSameRank
-                    ? warm
-                    : tint(purple, c.bg, theme === 'light' ? 0.36 : 0.45),
+                fill: isSameRank ? warm : tint(purple, c.bg, theme === 'light' ? 0.36 : 0.45),
                 stroke: isSameRank ? warm : purple,
                 strokeWidth: isSameRank ? 1.8 : 1.1,
                 radius: 4,

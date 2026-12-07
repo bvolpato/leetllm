@@ -60,20 +60,30 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Direct curve labels inside/beside plot
-    fig.callout([mainPlot.px(32768), mainPlot.py(16)], [mainPlot.px(4096), mainPlot.py(23)], '32L Attn KV: 32 GiB @ 64K', {
-        color: red,
-        size: 13,
-        weight: 700,
-        bend: -0.15,
-        align: 'right',
-    })
-    fig.callout([mainPlot.px(45000), mainPlot.py(2.9)], [mainPlot.px(12000), mainPlot.py(11.5)], 'Hybrid (4 Attn + 28 SSM): 4.0 GiB', {
-        color: warm,
-        size: 13,
-        weight: 700,
-        bend: -0.15,
-        align: 'right',
-    })
+    fig.callout(
+        [mainPlot.px(32768), mainPlot.py(16)],
+        [mainPlot.px(4096), mainPlot.py(23)],
+        '32L Attn KV: 32 GiB @ 64K',
+        {
+            color: red,
+            size: 13,
+            weight: 700,
+            bend: -0.15,
+            align: 'right',
+        },
+    )
+    fig.callout(
+        [mainPlot.px(45000), mainPlot.py(2.9)],
+        [mainPlot.px(12000), mainPlot.py(11.5)],
+        'Hybrid (4 Attn + 28 SSM): 4.0 GiB',
+        {
+            color: warm,
+            size: 13,
+            weight: 700,
+            bend: -0.15,
+            align: 'right',
+        },
+    )
 
     // Right zoom inset: 32-layer SSM constant 5 MiB state (0 .. 10 MiB)
     const zoomX = 526

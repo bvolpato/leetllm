@@ -1,12 +1,5 @@
 import React from 'react'
-import {
-    Board,
-    CanvasItem,
-    Scene,
-    TextLabel,
-    defineIllustration,
-    getReadableColor,
-} from 'vizmatic'
+import { Board, CanvasItem, Scene, TextLabel, defineIllustration, getReadableColor } from 'vizmatic'
 
 export const width = 720
 export const height = 396
@@ -162,10 +155,8 @@ const illustration = defineIllustration((base) => {
                 {ticks.map((tick, idx) => {
                     const x = scaleX(tick)
                     const labelText = tick === 1 ? '1.00' : tick.toFixed(2)
-                    const align =
-                        idx === 0 ? 'left' : idx === ticks.length - 1 ? 'right' : 'center'
-                    const xPos =
-                        idx === 0 ? x : idx === ticks.length - 1 ? x - 64 : x - 32
+                    const align = idx === 0 ? 'left' : idx === ticks.length - 1 ? 'right' : 'center'
+                    const xPos = idx === 0 ? x : idx === ticks.length - 1 ? x - 64 : x - 32
                     return (
                         <CanvasItem key={`xtick-${tick}`} x={xPos} y={298} width={64} height={24}>
                             <TextLabel

@@ -159,10 +159,12 @@ export function create(theme: ThemeMode = 'dark') {
                 strokeWidth: 1.25,
                 radius: 9,
             })
-            fig.path(
-                `M${expX + 5} ${ey + 5}H${expX + expW - 5}V${ey + expH - 5}H${expX + 5}Z`,
-                { color: c.textMuted, width: 1, dash: '4 4', opacity: 0.5 },
-            )
+            fig.path(`M${expX + 5} ${ey + 5}H${expX + expW - 5}V${ey + expH - 5}H${expX + 5}Z`, {
+                color: c.textMuted,
+                width: 1,
+                dash: '4 4',
+                opacity: 0.5,
+            })
             fig.text(expX + expW / 2, ey + 23, ex.id, {
                 size: 14.5,
                 weight: 600,

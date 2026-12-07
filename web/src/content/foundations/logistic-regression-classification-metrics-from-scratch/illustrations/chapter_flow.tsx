@@ -41,10 +41,7 @@ export function create(theme: ThemeMode = 'dark') {
     fig.circle(492, 22, 6, { fill: c.bg, stroke: warm, width: 2.2 })
     fig.text(504, 22, 'Misclassified at t = 0.50 (R3, R7)', { size: 13, weight: 600, color: warm })
 
-    const plot = fig.plot(
-        { x: 74, y: 56, width: 704, height: 312 },
-        { x: [0.5, 5.0], y: [0, 9] },
-    )
+    const plot = fig.plot({ x: 74, y: 56, width: 704, height: 312 }, { x: [0.5, 5.0], y: [0, 9] })
 
     // Subtle shaded verification region to the right of t = 0.50 contour
     const x50Bot = xAtSupport(0.5, 0)

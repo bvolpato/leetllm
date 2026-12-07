@@ -26,15 +26,35 @@ export function create(theme: ThemeMode = 'dark') {
     const plot = fig.plot(area, { x: [0, 8], y: [0, 5.2] })
 
     for (let gx = 1; gx <= 7; gx++) {
-        fig.line(plot.px(gx), area.y, plot.px(gx), plot.bottom, { color: c.borderSubtle, width: 0.75, opacity: 0.6 })
+        fig.line(plot.px(gx), area.y, plot.px(gx), plot.bottom, {
+            color: c.borderSubtle,
+            width: 0.75,
+            opacity: 0.6,
+        })
     }
     for (let gy = 1; gy <= 5; gy++) {
-        fig.line(area.x, plot.py(gy), plot.right, plot.py(gy), { color: c.borderSubtle, width: 0.75, opacity: 0.6 })
+        fig.line(area.x, plot.py(gy), plot.right, plot.py(gy), {
+            color: c.borderSubtle,
+            width: 0.75,
+            opacity: 0.6,
+        })
     }
-    fig.arrow(area.x, plot.bottom, plot.right + 8, plot.bottom, { color: c.textMuted, width: 1.25, head: 6 })
+    fig.arrow(area.x, plot.bottom, plot.right + 8, plot.bottom, {
+        color: c.textMuted,
+        width: 1.25,
+        head: 6,
+    })
     fig.arrow(area.x, plot.bottom, area.x, area.y - 8, { color: c.textMuted, width: 1.25, head: 6 })
-    fig.text(plot.right, plot.bottom + 22, 'Score dim 1', { size: 15, color: c.textSecondary, align: 'right' })
-    fig.text(area.x + 8, area.y - 12, 'Score dim 2', { size: 15, color: c.textSecondary, align: 'left' })
+    fig.text(plot.right, plot.bottom + 22, 'Score dim 1', {
+        size: 15,
+        color: c.textSecondary,
+        align: 'right',
+    })
+    fig.text(area.x + 8, area.y - 12, 'Score dim 2', {
+        size: 15,
+        color: c.textSecondary,
+        align: 'left',
+    })
 
     const u: [number, number] = [1.15, 0.85]
     const d: [number, number] = [0.8, 0.5]
@@ -52,9 +72,21 @@ export function create(theme: ThemeMode = 'dark') {
         cap: 'round',
     })
 
-    fig.arrow(plot.px(0), plot.py(0), plot.px(p0[0]), plot.py(p0[1]), { color: purple, width: 2.2, head: 7 })
-    fig.arrow(plot.px(p0[0]), plot.py(p0[1]), plot.px(p1[0]), plot.py(p1[1]), { color: blue, width: 2.4, head: 7 })
-    fig.arrow(plot.px(p1[0]), plot.py(p1[1]), plot.px(p75[0]), plot.py(p75[1]), { color: green, width: 2.6, head: 7.5 })
+    fig.arrow(plot.px(0), plot.py(0), plot.px(p0[0]), plot.py(p0[1]), {
+        color: purple,
+        width: 2.2,
+        head: 7,
+    })
+    fig.arrow(plot.px(p0[0]), plot.py(p0[1]), plot.px(p1[0]), plot.py(p1[1]), {
+        color: blue,
+        width: 2.4,
+        head: 7,
+    })
+    fig.arrow(plot.px(p1[0]), plot.py(p1[1]), plot.px(p75[0]), plot.py(p75[1]), {
+        color: green,
+        width: 2.6,
+        head: 7.5,
+    })
     fig.arrow(plot.px(p75[0]), plot.py(p75[1]), plot.px(p12[0]), plot.py(p12[1]), {
         color: red,
         width: 2.2,
@@ -78,22 +110,32 @@ export function create(theme: ThemeMode = 'dark') {
         color: blue,
         align: 'left',
     })
-    fig.callout([plot.px(4.5), plot.py(3.05)], [plot.px(2.4), plot.py(3.85)], 'Sweet spot: w = 4–7.5', {
-        color: green,
-        labelColor: green,
-        size: 15.5,
-        weight: 700,
-        align: 'center',
-        bend: -0.14,
-    })
-    fig.callout([plot.px(p12[0]) - 6, plot.py(p12[1]) - 8], [plot.px(5.1), plot.py(4.9)], 'w ≥ 12: clipping', {
-        color: red,
-        labelColor: red,
-        size: 15.5,
-        weight: 700,
-        align: 'right',
-        bend: 0.12,
-    })
+    fig.callout(
+        [plot.px(4.5), plot.py(3.05)],
+        [plot.px(2.4), plot.py(3.85)],
+        'Sweet spot: w = 4–7.5',
+        {
+            color: green,
+            labelColor: green,
+            size: 15.5,
+            weight: 700,
+            align: 'center',
+            bend: -0.14,
+        },
+    )
+    fig.callout(
+        [plot.px(p12[0]) - 6, plot.py(p12[1]) - 8],
+        [plot.px(5.1), plot.py(4.9)],
+        'w ≥ 12: clipping',
+        {
+            color: red,
+            labelColor: red,
+            size: 15.5,
+            weight: 700,
+            align: 'right',
+            bend: 0.12,
+        },
+    )
 
     // Right: Guided Vector Norm Scaling
     const rx = 520
@@ -116,7 +158,10 @@ export function create(theme: ThemeMode = 'dark') {
             align: 'right',
         })
         const barY = y + 18
-        fig.rect(rx, barY, rw, 18, { fill: tint(c.borderSubtle, c.bg, theme === 'light' ? 0.55 : 0.45), radius: 4 })
+        fig.rect(rx, barY, rw, 18, {
+            fill: tint(c.borderSubtle, c.bg, theme === 'light' ? 0.55 : 0.45),
+            radius: 4,
+        })
         fig.rect(rx, barY, Math.max(8, (r.norm / maxNorm) * rw), 18, { fill: r.color, radius: 4 })
     })
 

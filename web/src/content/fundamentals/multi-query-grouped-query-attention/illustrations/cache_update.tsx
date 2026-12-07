@@ -108,7 +108,11 @@ export function create(theme: ThemeMode = 'dark') {
             const isNew = t === 1
             fig.rect(x, y, cW, cH, {
                 fill: filled
-                    ? tint(rm.color, c.bg, theme === 'light' ? (isNew ? 0.72 : 0.45) : isNew ? 0.82 : 0.56)
+                    ? tint(
+                          rm.color,
+                          c.bg,
+                          theme === 'light' ? (isNew ? 0.72 : 0.45) : isNew ? 0.82 : 0.56,
+                      )
                     : tint(c.textMuted, c.bg, 0.06),
                 stroke: isNew ? green : filled ? rm.color : c.borderSubtle,
                 strokeWidth: isNew ? 2.25 : 1.25,

@@ -86,12 +86,7 @@ const illustration = defineIllustration((c) => {
 
                         {/* Circular deadlock arrows between SM slots and Queue */}
                         {/* Left arrow: B0..B3 wait on B4..B7 (down) */}
-                        <path
-                            d="M 162 206 L 162 282"
-                            fill="none"
-                            stroke={red}
-                            strokeWidth={2.5}
-                        />
+                        <path d="M 162 206 L 162 282" fill="none" stroke={red} strokeWidth={2.5} />
                         <polygon points="162,290 156,279 168,279" fill={red} />
 
                         {/* Right arrow: B4..B7 wait for free SM slot (up, blocked by X) */}
@@ -206,14 +201,7 @@ const illustration = defineIllustration((c) => {
                                 </g>
                             )
                         })}
-                        <line
-                            x1={496}
-                            y1={308}
-                            x2={878}
-                            y2={308}
-                            stroke={green}
-                            strokeWidth={3}
-                        />
+                        <line x1={496} y1={308} x2={878} y2={308} stroke={green} strokeWidth={3} />
                         {/* Clean pill backing for grid.sync() label so arrows do not cut through text */}
                         <rect
                             x={586}

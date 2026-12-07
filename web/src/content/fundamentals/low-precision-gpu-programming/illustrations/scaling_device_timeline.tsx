@@ -194,14 +194,11 @@ export function create(theme: ThemeMode = 'dark') {
     const rightRail = 728
     const botRail = 424
     const ringFeedX = 135
-    fig.path(
-        `M588 ${upY + bH / 2} H${rightRail} V${botRail} H${ringFeedX} V${ringY + ringH + 4}`,
-        {
-            color: warm,
-            width: 1.75,
-            dash: '6 4',
-        },
-    )
+    fig.path(`M588 ${upY + bH / 2} H${rightRail} V${botRail} H${ringFeedX} V${ringY + ringH + 4}`, {
+        color: warm,
+        width: 1.75,
+        dash: '6 4',
+    })
     fig.arrow(ringFeedX, ringY + ringH + 12, ringFeedX, ringY + ringH + 2, {
         color: warm,
         width: 1.75,

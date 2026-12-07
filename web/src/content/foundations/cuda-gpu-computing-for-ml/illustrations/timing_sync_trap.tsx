@@ -43,7 +43,12 @@ export function create(theme: ThemeMode = 'dark') {
         }
     }
     // 42 ms end tick
-    fig.line(mapT(42), topY, mapT(42), axisY, { color: green, width: 1.2, dash: '3 3', opacity: 0.6 })
+    fig.line(mapT(42), topY, mapT(42), axisY, {
+        color: green,
+        width: 1.2,
+        dash: '3 3',
+        opacity: 0.6,
+    })
     fig.text(mapT(42), axisY + 18, '42 ms', {
         size: 12,
         weight: 700,
@@ -75,11 +80,16 @@ export function create(theme: ThemeMode = 'dark') {
         dash: '5 4',
         head: 7,
     })
-    fig.text(mapT(2) + 18, 86, '2 ms enqueue → Python returns immediately while GPU keeps running', {
-        size: 12.5,
-        weight: 600,
-        color: warm,
-    })
+    fig.text(
+        mapT(2) + 18,
+        86,
+        '2 ms enqueue → Python returns immediately while GPU keeps running',
+        {
+            size: 12.5,
+            weight: 600,
+            color: warm,
+        },
+    )
 
     // Track 2: CUDA stream event interval (40 ms)
     fig.text(leftX + 4, 150, 'CUDA stream · event-timed GPU execution', {

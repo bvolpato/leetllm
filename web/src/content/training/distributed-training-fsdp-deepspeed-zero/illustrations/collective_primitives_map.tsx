@@ -40,15 +40,7 @@ function lbl(
     })
 }
 
-function cell(
-    c: Colors,
-    x: number,
-    y: number,
-    color: string,
-    dashed = false,
-    w = 56,
-    h = 34,
-) {
+function cell(c: Colors, x: number, y: number, color: string, dashed = false, w = 56, h = 34) {
     return createElement('rect', {
         key: `cell-${x}-${y}-${dashed}`,
         x,
@@ -71,9 +63,33 @@ export function create(theme: ThemeMode = 'dark') {
     const muted = c.textSecondary
 
     const cols = [
-        { x: 14, w: 236, title: 'All-Reduce', tone: blue, op: 'Sum & copy', vol: '2(N−1)/N · S', role: 'DDP, TP Row' },
-        { x: 262, w: 236, title: 'Reduce-Scatter', tone: purple, op: 'Sum & shard', vol: '(N−1)/N · S', role: 'ZeRO-2/3 grads' },
-        { x: 510, w: 236, title: 'All-Gather', tone: green, op: 'Concat shards', vol: '(N−1)/N · S', role: 'FSDP / ZeRO-3' },
+        {
+            x: 14,
+            w: 236,
+            title: 'All-Reduce',
+            tone: blue,
+            op: 'Sum & copy',
+            vol: '2(N−1)/N · S',
+            role: 'DDP, TP Row',
+        },
+        {
+            x: 262,
+            w: 236,
+            title: 'Reduce-Scatter',
+            tone: purple,
+            op: 'Sum & shard',
+            vol: '(N−1)/N · S',
+            role: 'ZeRO-2/3 grads',
+        },
+        {
+            x: 510,
+            w: 236,
+            title: 'All-Gather',
+            tone: green,
+            op: 'Concat shards',
+            vol: '(N−1)/N · S',
+            role: 'FSDP / ZeRO-3',
+        },
     ]
 
     const inY = 58
@@ -204,7 +220,19 @@ export function create(theme: ThemeMode = 'dark') {
             lbl(c, 'Result', col.x + 24, outY + 8, 90, 22, 16, col.tone, 700),
             lbl(c, 'R0', rX, out0Y + 6, 48, 22, 16, green, 700, 'left', true),
             lbl(c, 'R1', rX, out1Y + 6, 48, 22, 16, green, 700, 'left', true),
-            lbl(c, col.vol, col.x + 16, 380, col.w - 32, 24, 16, c.textPrimary, 700, 'center', true),
+            lbl(
+                c,
+                col.vol,
+                col.x + 16,
+                380,
+                col.w - 32,
+                24,
+                16,
+                c.textPrimary,
+                700,
+                'center',
+                true,
+            ),
             lbl(c, col.role, col.x + 16, 406, col.w - 32, 22, 16, muted, 600, 'center'),
         ]
 
@@ -245,7 +273,13 @@ export function create(theme: ThemeMode = 'dark') {
 
     const svg = createElement(
         'svg',
-        { width, height, viewBox: `0 0 ${width} ${height}`, role: 'presentation', 'aria-hidden': true },
+        {
+            width,
+            height,
+            viewBox: `0 0 ${width} ${height}`,
+            role: 'presentation',
+            'aria-hidden': true,
+        },
         ...geometry,
     )
     return Board({

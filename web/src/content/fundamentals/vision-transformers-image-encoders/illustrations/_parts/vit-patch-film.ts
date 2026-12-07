@@ -66,10 +66,13 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 'center',
             )
             const subtitle = place(
-                text('Slice 4×4 RGB crop into 2×2 patches, flatten, project into Z₀, prepend [CLS]', {
-                    size: 27,
-                    color: 'dim',
-                }),
+                text(
+                    'Slice 4×4 RGB crop into 2×2 patches, flatten, project into Z₀, prepend [CLS]',
+                    {
+                        size: 27,
+                        color: 'dim',
+                    },
+                ),
                 subArea,
                 'center',
             )
@@ -144,9 +147,7 @@ export function createFilm(theme: ThemeMode = 'dark') {
                     })
                 }
 
-                nodes.push(
-                    text('H × W × 3', { size: 26, color: 'dim' }).moveTo([imgCX, 240]),
-                )
+                nodes.push(text('H × W × 3', { size: 26, color: 'dim' }).moveTo([imgCX, 240]))
 
                 // Stage 2: 4 flattened 4-pixel patch strips (P1..P4)
                 const rowYs = [-115, -10, 95, 200] as const
@@ -291,7 +292,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
             s.play(fadeIn(heading, { duration: 0.5 }), fadeIn(subtitle, { duration: 0.5 }))
             s.wait(0.6)
 
-            s.caption('Slice the image into four non-overlapping 2x2 patches (sky, red sign, foliage, road).')
+            s.caption(
+                'Slice the image into four non-overlapping 2x2 patches (sky, red sign, foliage, road).',
+            )
             s.play(explode.to(1, { duration: 1.4, ease: smoother }))
             s.wait(0.6)
 
@@ -309,6 +312,5 @@ export function createFilm(theme: ThemeMode = 'dark') {
         },
     )
 }
-
 
 export default createFilm()

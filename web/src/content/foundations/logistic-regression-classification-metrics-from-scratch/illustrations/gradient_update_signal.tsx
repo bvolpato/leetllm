@@ -22,9 +22,7 @@ const GRID_DATA = ROWS.map((row) => {
     return [err, err * row.x[0], err * row.x[1], err * row.x[2]]
 })
 
-const MEANS = [0, 1, 2].map(
-    (j) => GRID_DATA.reduce((s, r) => s + r[j + 1]!, 0) / GRID_DATA.length,
-)
+const MEANS = [0, 1, 2].map((j) => GRID_DATA.reduce((s, r) => s + r[j + 1]!, 0) / GRID_DATA.length)
 const WEIGHTS_NEXT = MEANS.map((g) => -0.2 * g)
 
 export function create(theme: ThemeMode = 'dark') {
@@ -119,13 +117,18 @@ export function create(theme: ThemeMode = 'dark') {
         } else {
             fig.circle(x0G, y, 4.5, { fill: c.textMuted })
         }
-        fig.text(val < 0 ? leftX - 8 : x0G + 10, y, val === 0 ? '0.000' : `−${Math.abs(val).toFixed(3)}`, {
-            size: 12,
-            weight: 700,
-            color: val === 0 ? c.textMuted : blue,
-            align: val < 0 ? 'right' : 'left',
-            mono: true,
-        })
+        fig.text(
+            val < 0 ? leftX - 8 : x0G + 10,
+            y,
+            val === 0 ? '0.000' : `−${Math.abs(val).toFixed(3)}`,
+            {
+                size: 12,
+                weight: 700,
+                color: val === 0 ? c.textMuted : blue,
+                align: val < 0 ? 'right' : 'left',
+                mono: true,
+            },
+        )
     })
 
     // Right bottom: First weight update w+ = w - 0.2 * g

@@ -44,10 +44,7 @@ export function create(theme: ThemeMode = 'dark') {
         align: 'center',
     })
 
-    const plot = fig.plot(
-        { x: 52, y: 46, width: 444, height: 316 },
-        { x: [0, 10], y: [0, 5.2] },
-    )
+    const plot = fig.plot({ x: 52, y: 46, width: 444, height: 316 }, { x: [0, 10], y: [0, 5.2] })
     plot.axes({
         xTicks: [0, 2, 4, 6, 8, 10],
         yTicks: [0, 1, 2, 3, 4, 5],

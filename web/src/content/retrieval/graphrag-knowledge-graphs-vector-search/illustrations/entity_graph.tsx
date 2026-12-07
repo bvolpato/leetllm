@@ -64,7 +64,12 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.35,
         radius: 8,
     })
-    fig.text(r2X + 12, recY + 17, 'Record 2031', { size: 13, mono: true, weight: 700, color: purple })
+    fig.text(r2X + 12, recY + 17, 'Record 2031', {
+        size: 13,
+        mono: true,
+        weight: 700,
+        color: purple,
+    })
     fig.rect(r2X + 12, recY + 31, 112, 24, {
         fill: withColorAlpha(green, 0.2),
         stroke: green,

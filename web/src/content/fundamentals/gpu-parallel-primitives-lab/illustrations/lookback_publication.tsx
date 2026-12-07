@@ -22,10 +22,15 @@ export function create(theme: ThemeMode = 'dark') {
         weight: 700,
         color: c.textPrimary,
     })
-    fig.text(24, 42, 'State flags: X = not ready · A = tile aggregate ready · P = inclusive prefix ready', {
-        size: 12,
-        color: c.textSecondary,
-    })
+    fig.text(
+        24,
+        42,
+        'State flags: X = not ready · A = tile aggregate ready · P = inclusive prefix ready',
+        {
+            size: 12,
+            color: c.textSecondary,
+        },
+    )
 
     const tiles = [
         { id: 'Tile 0', state: 'P: 7', walk: '9 + 7 = 16 (stop)', tone: green },
@@ -124,11 +129,16 @@ export function create(theme: ThemeMode = 'dark') {
     // === Bottom Band: Acquire/Release Memory Ordering ===
     const sepY = 248
     fig.line(24, sepY, width - 24, sepY, { color: c.borderSubtle, width: 1 })
-    fig.text(24, sepY + 22, '2. Release / acquire memory ordering (required for cross-block visibility)', {
-        size: 14,
-        weight: 700,
-        color: c.textPrimary,
-    })
+    fig.text(
+        24,
+        sepY + 22,
+        '2. Release / acquire memory ordering (required for cross-block visibility)',
+        {
+            size: 14,
+            weight: 700,
+            color: c.textPrimary,
+        },
+    )
 
     const stages = [
         { title: '1. Store', sub: 'write A / P value', tone: blue },

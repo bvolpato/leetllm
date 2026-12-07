@@ -24,10 +24,7 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textPrimary,
     })
 
-    const plot = fig.plot(
-        { x: 56, y: 40, width: 396, height: 196 },
-        { x: [0, 5], y: [0, 72] },
-    )
+    const plot = fig.plot({ x: 56, y: 40, width: 396, height: 196 }, { x: [0, 5], y: [0, 72] })
     plot.axes({
         xTicks: [],
         yTicks: [0, 16, 32, 48, 64],
@@ -165,7 +162,12 @@ export function create(theme: ThemeMode = 'dark') {
         34,
         118,
         'Why R32 -> R33 drops 25%',
-        ['33 × 32 = 1,056 -> 1,280/warp', '1,280 × 8 = 10,240 / block', 'floor(65536/10240) = 6 blks', '4,096 regs left stranded'],
+        [
+            '33 × 32 = 1,056 -> 1,280/warp',
+            '1,280 × 8 = 10,240 / block',
+            'floor(65536/10240) = 6 blks',
+            '4,096 regs left stranded',
+        ],
         warm,
     )
 
@@ -181,7 +183,11 @@ export function create(theme: ThemeMode = 'dark') {
         288,
         106,
         '96 KiB shared-mem limit',
-        ['32 KiB / block -> max 3 blks', '24 / 64 warps (37.5%)', 'Overrides R32 register headroom'],
+        [
+            '32 KiB / block -> max 3 blks',
+            '24 / 64 warps (37.5%)',
+            'Overrides R32 register headroom',
+        ],
         purple,
     )
 

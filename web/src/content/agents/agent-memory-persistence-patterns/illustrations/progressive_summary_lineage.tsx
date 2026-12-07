@@ -62,9 +62,23 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.7,
         radius: 9,
     })
-    fig.text(l0a.x + l0a.w / 2, l0a.y + 20, 'Level-0 Summary A', { size: 14, weight: 700, color: cyan, align: 'center' })
-    fig.text(l0a.x + l0a.w / 2, l0a.y + 42, 'fp16 overflow at seq > 4k', { size: 13, color: c.textPrimary, align: 'center' })
-    fig.text(l0a.x + l0a.w / 2, l0a.y + 60, 'src: [t1, t2, t3, t4]', { size: 12, mono: true, color: c.textSecondary, align: 'center' })
+    fig.text(l0a.x + l0a.w / 2, l0a.y + 20, 'Level-0 Summary A', {
+        size: 14,
+        weight: 700,
+        color: cyan,
+        align: 'center',
+    })
+    fig.text(l0a.x + l0a.w / 2, l0a.y + 42, 'fp16 overflow at seq > 4k', {
+        size: 13,
+        color: c.textPrimary,
+        align: 'center',
+    })
+    fig.text(l0a.x + l0a.w / 2, l0a.y + 60, 'src: [t1, t2, t3, t4]', {
+        size: 12,
+        mono: true,
+        color: c.textSecondary,
+        align: 'center',
+    })
 
     fig.rect(l0b.x, l0b.y, l0b.w, l0b.h, {
         fill: tint(blue, c.bg, theme === 'light' ? 0.1 : 0.16),
@@ -72,9 +86,23 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.7,
         radius: 9,
     })
-    fig.text(l0b.x + l0b.w / 2, l0b.y + 20, 'Level-0 Summary B', { size: 14, weight: 700, color: blue, align: 'center' })
-    fig.text(l0b.x + l0b.w / 2, l0b.y + 42, 'Upcast softmax, 14/14 pass', { size: 13, color: c.textPrimary, align: 'center' })
-    fig.text(l0b.x + l0b.w / 2, l0b.y + 60, 'src: [t5, t6, t7, t8]', { size: 12, mono: true, color: c.textSecondary, align: 'center' })
+    fig.text(l0b.x + l0b.w / 2, l0b.y + 20, 'Level-0 Summary B', {
+        size: 14,
+        weight: 700,
+        color: blue,
+        align: 'center',
+    })
+    fig.text(l0b.x + l0b.w / 2, l0b.y + 42, 'Upcast softmax, 14/14 pass', {
+        size: 13,
+        color: c.textPrimary,
+        align: 'center',
+    })
+    fig.text(l0b.x + l0b.w / 2, l0b.y + 60, 'src: [t5, t6, t7, t8]', {
+        size: 12,
+        mono: true,
+        color: c.textSecondary,
+        align: 'center',
+    })
 
     // Converging fold arrows Tier 1 -> Tier 2
     fig.arrow(222, 86, 286, 150, { color: cyan, width: 1.7, head: 6 })
@@ -90,7 +118,12 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 2,
         radius: 10,
     })
-    fig.text(l1.x + l1.w / 2, l1.y + 22, 'Level-1 Session Summary', { size: 14.5, weight: 700, color: purple, align: 'center' })
+    fig.text(l1.x + l1.w / 2, l1.y + 22, 'Level-1 Session Summary', {
+        size: 14.5,
+        weight: 700,
+        color: purple,
+        align: 'center',
+    })
     fig.text(l1.x + l1.w / 2, l1.y + 45, 'Attention kernel overflow fixed via fp32 accumulation', {
         size: 13.5,
         color: c.textPrimary,
@@ -110,7 +143,12 @@ export function create(theme: ThemeMode = 'dark') {
     // Right margin: dashed lineage drill-down back-pointer with clean text pill
     fig.path('M 716 329 H 852 V 57 H 824', { color: warm, width: 1.6, dash: '5 4' })
     fig.arrow(836, 57, 822, 57, { color: warm, width: 1.6, head: 6.5 })
-    fig.rect(810, 174, 84, 38, { fill: c.bg, stroke: tint(warm, c.bg, 0.5), strokeWidth: 1, radius: 6 })
+    fig.rect(810, 174, 84, 38, {
+        fill: c.bg,
+        stroke: tint(warm, c.bg, 0.5),
+        strokeWidth: 1,
+        radius: 6,
+    })
     fig.text(852, 186, 'drill down', { size: 12, weight: 700, color: warm, align: 'center' })
     fig.text(852, 202, 'via src IDs', { size: 11.5, color: warm, align: 'center' })
 

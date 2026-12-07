@@ -43,7 +43,7 @@ export function create(theme: ThemeMode = 'dark') {
         xFormat: (v) => `i=${v}`,
         yFormat: (v) => v.toFixed(2),
         xLabel: 'Rotary pair index i  (d = 128, 4K → 16K, s = 4)',
-        yLabel: "Frequency multiplier θ′ / θ",
+        yLabel: 'Frequency multiplier θ′ / θ',
         labelSize: 13.5,
         grid: true,
     })

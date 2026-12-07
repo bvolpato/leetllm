@@ -39,9 +39,21 @@ export function create(theme: ThemeMode = 'dark') {
     const topY = 20
     const topH = 66
     const clauses = [
-        { x: x1, w: c1W - 3, tag: 'Clause 1 · Setup', text: 'Stale keys qualify for rotation', color: blue },
+        {
+            x: x1,
+            w: c1W - 3,
+            tag: 'Clause 1 · Setup',
+            text: 'Stale keys qualify for rotation',
+            color: blue,
+        },
         { x: x2 + 2, w: c2W - 4, tag: 'Clause 2 · Limit', text: 'up to 14 days,', color: warm },
-        { x: x3 + 2, w: c3W - 2, tag: 'Clause 3 · Condition', text: 'if risk signal ≤ 48 h.', color: purple },
+        {
+            x: x3 + 2,
+            w: c3W - 2,
+            tag: 'Clause 3 · Condition',
+            text: 'if risk signal ≤ 48 h.',
+            color: purple,
+        },
     ] as const
 
     for (const cl of clauses) {
@@ -137,12 +149,17 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.6,
         radius: 6,
     })
-    fig.text(x2 + 2 + (c2W + c3W - 2) / 2, r2Y + 59, "Chunk B' · Clauses 2 + 3 (duplicates Clause 2)", {
-        size: 13,
-        weight: 600,
-        color: warm,
-        align: 'center',
-    })
+    fig.text(
+        x2 + 2 + (c2W + c3W - 2) / 2,
+        r2Y + 59,
+        "Chunk B' · Clauses 2 + 3 (duplicates Clause 2)",
+        {
+            size: 13,
+            weight: 600,
+            color: warm,
+            align: 'center',
+        },
+    )
 
     // Subtle overlap bracket shading in Clause 2 region
     fig.rect(x2 + 2, r2Y + 36, c2W - 6, 6, { fill: withColorAlpha(warm, 0.35), radius: 2 })

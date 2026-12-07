@@ -184,7 +184,12 @@ export function create(theme: ThemeMode = 'dark') {
         mono: true,
     })
     fig.text(tlX0, 362, '00:00', { size: 11, color: c.textMuted, align: 'center', mono: true })
-    fig.text(tlX0 + tlW, 362, '13:00', { size: 11, color: c.textMuted, align: 'center', mono: true })
+    fig.text(tlX0 + tlW, 362, '13:00', {
+        size: 11,
+        color: c.textMuted,
+        align: 'center',
+        mono: true,
+    })
 
     // 4 pings with event circle -> availability diamond/square
     const pings = [

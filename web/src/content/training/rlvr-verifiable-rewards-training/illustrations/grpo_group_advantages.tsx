@@ -182,7 +182,19 @@ const illustration = defineIllustration((c: ThemeColors) => {
                 const isPos = item.adv > 0
                 return (
                     <React.Fragment key={item.id}>
-                        {lbl(c, `y${item.id} = ${item.answer}`, 28, y, 106, 22, 16, c.textPrimary, 700, 'left', true)}
+                        {lbl(
+                            c,
+                            `y${item.id} = ${item.answer}`,
+                            28,
+                            y,
+                            106,
+                            22,
+                            16,
+                            c.textPrimary,
+                            700,
+                            'left',
+                            true,
+                        )}
                         {lbl(
                             c,
                             isPos ? '+1.0' : '−1.0',

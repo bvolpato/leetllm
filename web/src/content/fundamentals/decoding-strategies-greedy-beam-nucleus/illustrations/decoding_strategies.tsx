@@ -20,9 +20,24 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Column headers (frameless)
     fig.text(78, 18, 'Prefix', { size: 13.5, color: c.textSecondary, align: 'center', weight: 700 })
-    fig.text(240, 18, 'Step 1 (B = 2)', { size: 13.5, color: c.textSecondary, align: 'center', weight: 700 })
-    fig.text(422, 18, 'Step 2 continuation', { size: 13.5, color: c.textSecondary, align: 'center', weight: 700 })
-    fig.text(628, 18, 'Joint path probability', { size: 13.5, color: c.textSecondary, align: 'center', weight: 700 })
+    fig.text(240, 18, 'Step 1 (B = 2)', {
+        size: 13.5,
+        color: c.textSecondary,
+        align: 'center',
+        weight: 700,
+    })
+    fig.text(422, 18, 'Step 2 continuation', {
+        size: 13.5,
+        color: c.textSecondary,
+        align: 'center',
+        weight: 700,
+    })
+    fig.text(628, 18, 'Joint path probability', {
+        size: 13.5,
+        color: c.textSecondary,
+        align: 'center',
+        weight: 700,
+    })
 
     // Root node
     const rootX = 14
@@ -84,18 +99,13 @@ export function create(theme: ThemeMode = 'dark') {
         const labelY = n.y < rootY ? n.y - 26 : n.kept ? n.y - 26 : n.y
         const labelX = n.kept ? s1X + s1W / 2 : s1X + s1W + 12
         const labelAlign = n.kept ? 'center' : 'left'
-        fig.text(
-            labelX,
-            labelY,
-            n.kept ? `p = ${n.p}` : `p = ${n.p}  (${n.tag})`,
-            {
-                size: 13,
-                color: n.kept ? n.col : muted,
-                align: labelAlign,
-                mono: true,
-                weight: n.kept ? 700 : 500,
-            },
-        )
+        fig.text(labelX, labelY, n.kept ? `p = ${n.p}` : `p = ${n.p}  (${n.tag})`, {
+            size: 13,
+            color: n.kept ? n.col : muted,
+            align: labelAlign,
+            mono: true,
+            weight: n.kept ? 700 : 500,
+        })
     }
 
     // Step 2 terminal leaves + aligned right score bars
@@ -179,9 +189,7 @@ export function create(theme: ThemeMode = 'dark') {
 
         // Conditional probability label midway along edge, clear of Bezier curves
         const edgeMidX =
-            leaf.y === leaf.parentY
-                ? (s1X + s1W + s2X) / 2 + 16
-                : (s1X + s1W + s2X) / 2 - 4
+            leaf.y === leaf.parentY ? (s1X + s1W + s2X) / 2 + 16 : (s1X + s1W + s2X) / 2 - 4
         const edgeMidY =
             leaf.y < leaf.parentY
                 ? (leaf.parentY + leaf.y) / 2 - 16

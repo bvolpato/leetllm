@@ -30,9 +30,21 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Top compact ingress funnel (3 clean tinted pills + arrows, zero heavy card stacks)
     const stages = [
-        { x: 24, w: 236, label: '5,000 typing editors', sub: '0.4 req/s -> 2,000 raw req/s', tone: blue },
+        {
+            x: 24,
+            w: 236,
+            label: '5,000 typing editors',
+            sub: '0.4 req/s -> 2,000 raw req/s',
+            tone: blue,
+        },
         { x: 300, w: 234, label: 'Debounce & cancel', sub: '-1,200 canceled (60%)', tone: warm },
-        { x: 574, w: 262, label: '800 surviving req/s', sub: '400 hits (75% skip) + 400 misses', tone: green },
+        {
+            x: 574,
+            w: 262,
+            label: '800 surviving req/s',
+            sub: '400 hits (75% skip) + 400 misses',
+            tone: green,
+        },
     ]
     stages.forEach((s, i) => {
         fig.rect(s.x, 20, s.w, 54, {
@@ -45,7 +57,11 @@ export function create(theme: ThemeMode = 'dark') {
         fig.text(s.x + 14, 58, s.sub, { size: 12, color: c.textSecondary, mono: true })
         if (i < stages.length - 1) {
             const next = stages[i + 1]!
-            fig.arrow(s.x + s.w + 4, 47, next.x - 4, 47, { color: c.textMuted, width: 1.6, head: 6 })
+            fig.arrow(s.x + s.w + 4, 47, next.x - 4, 47, {
+                color: c.textMuted,
+                width: 1.6,
+                head: 6,
+            })
         }
     })
 
@@ -70,7 +86,8 @@ export function create(theme: ThemeMode = 'dark') {
         const tx = plot.px(k)
         fig.line(tx, 124, tx, 310, { color: c.borderSubtle, width: 1 })
         fig.line(tx, 310, tx, 315, { color: c.textMuted, width: 1 })
-        const label = k === 0 ? '0' : k >= 1000 ? `${(k / 1000).toFixed(k % 1000 === 0 ? 0 : 1)}M` : `${k}k`
+        const label =
+            k === 0 ? '0' : k >= 1000 ? `${(k / 1000).toFixed(k % 1000 === 0 ? 0 : 1)}M` : `${k}k`
         fig.text(tx, 329, label, {
             size: 12,
             color: c.textSecondary,

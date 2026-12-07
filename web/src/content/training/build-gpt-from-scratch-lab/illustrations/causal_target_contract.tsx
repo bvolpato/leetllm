@@ -45,9 +45,19 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Legend under grid
-    fig.rect(66, 356, 14, 14, { fill: tint(warm, c.bg, 0.55), stroke: warm, strokeWidth: 1.5, radius: 3 })
+    fig.rect(66, 356, 14, 14, {
+        fill: tint(warm, c.bg, 0.55),
+        stroke: warm,
+        strokeWidth: 1.5,
+        radius: 3,
+    })
     fig.text(86, 363, 'q₂ visible (0..2)', { size: 12, weight: 600, color: warm })
-    fig.rect(206, 356, 14, 14, { fill: tint(c.textMuted, c.bg, 0.1), stroke: c.borderSubtle, strokeWidth: 1, radius: 3 })
+    fig.rect(206, 356, 14, 14, {
+        fill: tint(c.textMuted, c.bg, 0.1),
+        stroke: c.borderSubtle,
+        strokeWidth: 1,
+        radius: 3,
+    })
     fig.line(209, 367, 217, 359, { color: c.textMuted, width: 1.1 })
     fig.text(226, 363, 'masked (−∞)', { size: 12, color: muted })
 

@@ -54,7 +54,12 @@ export function create(theme: ThemeMode = 'dark') {
     for (const col of cols) {
         const cx = col.x + colW / 2
         fig.text(cx, 24, col.title, { size: 15, weight: 700, color: col.tone, align: 'center' })
-        fig.text(cx, 46, col.code, { size: 12.5, mono: true, color: c.textSecondary, align: 'center' })
+        fig.text(cx, 46, col.code, {
+            size: 12.5,
+            mono: true,
+            color: c.textSecondary,
+            align: 'center',
+        })
 
         // Step axis header S1 | S2 | S3 with progression arrow
         const gx = col.x + 56
@@ -111,12 +116,17 @@ export function create(theme: ThemeMode = 'dark') {
                     strokeWidth: 1.4,
                     radius: 5,
                 })
-                fig.text(gx + (r.start + r.span / 2) * sW, r.y + 15, r.span === 1 ? 'fast' : '2 steps', {
-                    size: 12,
-                    color: r.tone,
-                    weight: 600,
-                    align: 'center',
-                })
+                fig.text(
+                    gx + (r.start + r.span / 2) * sW,
+                    r.y + 15,
+                    r.span === 1 ? 'fast' : '2 steps',
+                    {
+                        size: 12,
+                        color: r.tone,
+                        weight: 600,
+                        align: 'center',
+                    },
+                )
             }
         }
 

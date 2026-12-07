@@ -233,11 +233,16 @@ export function create(theme: ThemeMode = 'dark') {
     // Bottom traffic breakdown bar (replaces colliding DataTable)
     const sepY = 304
     fig.line(24, sepY, width - 24, sepY, { color: c.borderSubtle, width: 1 })
-    fig.text(24, sepY + 22, 'Round-trip interconnect payload (8 KiB dispatch + 8 KiB combine per remote token)', {
-        size: 13.5,
-        weight: 700,
-        color: c.textPrimary,
-    })
+    fig.text(
+        24,
+        sepY + 22,
+        'Round-trip interconnect payload (8 KiB dispatch + 8 KiB combine per remote token)',
+        {
+            size: 13.5,
+            weight: 700,
+            color: c.textPrimary,
+        },
+    )
 
     const barY = sepY + 42
     const barH = 34
@@ -270,11 +275,16 @@ export function create(theme: ThemeMode = 'dark') {
         align: 'right',
         mono: true,
     })
-    fig.text(24, barY + barH + 18, 'Local tokens (t0, t2) stay on their home GPU: 0 KiB network transfer', {
-        size: 12.5,
-        color: green,
-        weight: 600,
-    })
+    fig.text(
+        24,
+        barY + barH + 18,
+        'Local tokens (t0, t2) stay on their home GPU: 0 KiB network transfer',
+        {
+            size: 12.5,
+            color: green,
+            weight: 600,
+        },
+    )
 
     return fig.render()
 }

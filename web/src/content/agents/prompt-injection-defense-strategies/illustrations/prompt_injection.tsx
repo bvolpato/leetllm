@@ -72,11 +72,51 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     const rows = [
-        { name: 'Static Delimiters', cells: [['Fail', 0], ['Fail', 0], ['Fail', 0], ['Fail', 0]] as const },
-        { name: 'Spotlighting', cells: [['Strong', 1], ['Partial', 1], ['Open', 0], ['Partial', 1]] as const },
-        { name: 'Input Classifier', cells: [['Partial', 1], ['Fail', 0], ['Open', 0], ['Fail', 0]] as const },
-        { name: 'Taint + Rules', cells: [['Host', 2], ['Blocked', 2], ['Blocked', 2], ['Blocked', 2]] as const },
-        { name: 'Dual-LLM Split', cells: [['Isolated', 2], ['Isolated', 2], ['Blocked', 2], ['Blocked', 2]] as const },
+        {
+            name: 'Static Delimiters',
+            cells: [
+                ['Fail', 0],
+                ['Fail', 0],
+                ['Fail', 0],
+                ['Fail', 0],
+            ] as const,
+        },
+        {
+            name: 'Spotlighting',
+            cells: [
+                ['Strong', 1],
+                ['Partial', 1],
+                ['Open', 0],
+                ['Partial', 1],
+            ] as const,
+        },
+        {
+            name: 'Input Classifier',
+            cells: [
+                ['Partial', 1],
+                ['Fail', 0],
+                ['Open', 0],
+                ['Fail', 0],
+            ] as const,
+        },
+        {
+            name: 'Taint + Rules',
+            cells: [
+                ['Host', 2],
+                ['Blocked', 2],
+                ['Blocked', 2],
+                ['Blocked', 2],
+            ] as const,
+        },
+        {
+            name: 'Dual-LLM Split',
+            cells: [
+                ['Isolated', 2],
+                ['Isolated', 2],
+                ['Blocked', 2],
+                ['Blocked', 2],
+            ] as const,
+        },
     ]
     const cols = ['Breakout', 'Encoded', 'Exfiltration', 'Adaptive']
 

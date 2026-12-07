@@ -97,10 +97,7 @@ export function create(theme: ThemeMode = 'dark') {
     )
 
     // Right panel: zoomed bar chart on clean 0..7% integer scale
-    const barPlot = fig.plot(
-        { x: 538, y: 58, width: 204, height: 314 },
-        { x: [0, 3], y: [0, 7] },
-    )
+    const barPlot = fig.plot({ x: 538, y: 58, width: 204, height: 314 }, { x: [0, 3], y: [0, 7] })
     barPlot.axes({
         yTicks: [0, 1, 2, 3, 4, 5, 6, 7],
         yFormat: (v) => `${v}%`,

@@ -50,10 +50,7 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textPrimary,
     })
 
-    const plot = fig.plot(
-        { x: 74, y: 74, width: 344, height: 298 },
-        { x: [0, 12], y: [0, 1.05] },
-    )
+    const plot = fig.plot({ x: 74, y: 74, width: 344, height: 298 }, { x: [0, 12], y: [0, 1.05] })
     plot.axes({
         xTicks: [0, 3, 6, 9, 12],
         yTicks: [0, 0.25, 0.5, 0.75, 1.0],

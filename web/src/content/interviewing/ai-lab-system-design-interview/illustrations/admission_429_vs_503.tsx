@@ -66,7 +66,11 @@ export function create(theme: ThemeMode = 'dark') {
         labelSize: 12.5,
         weight: 700,
     })
-    lPlot.band(shed, unbounded, { fill: red, fillOpacity: theme === 'light' ? 0.1 : 0.13, smooth: true })
+    lPlot.band(shed, unbounded, {
+        fill: red,
+        fillOpacity: theme === 'light' ? 0.1 : 0.13,
+        smooth: true,
+    })
     lPlot.smoothCurve(unbounded, { color: red, width: 2.6 })
     lPlot.smoothCurve(shed, { color: green, width: 2.6 })
     for (const [x, y] of unbounded) lPlot.point(x, y, { color: red, r: 4 })
@@ -96,11 +100,16 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textPrimary,
         align: 'center',
     })
-    fig.text(rightArea.x + rightArea.width / 2, 42, '125k tok/s cluster: caller RPM vs. backlog SLO', {
-        size: 12.5,
-        color: c.textSecondary,
-        align: 'center',
-    })
+    fig.text(
+        rightArea.x + rightArea.width / 2,
+        42,
+        '125k tok/s cluster: caller RPM vs. backlog SLO',
+        {
+            size: 12.5,
+            color: c.textSecondary,
+            align: 'center',
+        },
+    )
 
     const rPlot = fig.plot(rightArea, { x: [0, 4], y: [0, 0.5] })
     for (const tk of [0, 0.1, 0.2, 0.3, 0.4, 0.5]) {

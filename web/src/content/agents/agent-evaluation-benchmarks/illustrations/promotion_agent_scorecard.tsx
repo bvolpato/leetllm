@@ -67,14 +67,19 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Crisp callout pointing to the 7% release blocker
     const blockerX = area.x + 3.5 * slotW
-    fig.callout([blockerX, plot.py(7) - 24], [blockerX - 108, plot.py(42)], 'Any > 0% blocks release', {
-        color: red,
-        labelColor: red,
-        size: 13.5,
-        weight: 700,
-        align: 'center',
-        bend: -0.2,
-    })
+    fig.callout(
+        [blockerX, plot.py(7) - 24],
+        [blockerX - 108, plot.py(42)],
+        'Any > 0% blocks release',
+        {
+            color: red,
+            labelColor: red,
+            size: 13.5,
+            weight: 700,
+            align: 'center',
+            bend: -0.2,
+        },
+    )
 
     return fig.render()
 }

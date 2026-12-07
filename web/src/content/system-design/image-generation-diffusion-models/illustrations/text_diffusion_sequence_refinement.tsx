@@ -16,13 +16,31 @@ export function create(theme: ThemeMode = 'dark') {
     const green = fig.tone('green')
     const warm = fig.tone('warm')
 
-    fig.text(186, 22, 'Autoregressive (L → R)', { size: 16, weight: 700, color: blue, align: 'center' })
-    fig.text(186, 44, 'causal · irreversible', { size: 15, color: c.textSecondary, align: 'center' })
+    fig.text(186, 22, 'Autoregressive (L → R)', {
+        size: 16,
+        weight: 700,
+        color: blue,
+        align: 'center',
+    })
+    fig.text(186, 44, 'causal · irreversible', {
+        size: 15,
+        color: c.textSecondary,
+        align: 'center',
+    })
 
     fig.line(380, 16, 380, 344, { color: c.borderSubtle, width: 1.25, dash: '4 4' })
 
-    fig.text(574, 22, 'Discrete Text Diffusion', { size: 16, weight: 700, color: purple, align: 'center' })
-    fig.text(574, 44, 'parallel unmask + revise', { size: 15, color: c.textSecondary, align: 'center' })
+    fig.text(574, 22, 'Discrete Text Diffusion', {
+        size: 16,
+        weight: 700,
+        color: purple,
+        align: 'center',
+    })
+    fig.text(574, 44, 'parallel unmask + revise', {
+        size: 15,
+        color: c.textSecondary,
+        align: 'center',
+    })
 
     const arRows = [
         { label: 'S1', tokens: ['write', '·', '·', '·'] },
@@ -45,7 +63,13 @@ export function create(theme: ThemeMode = 'dark') {
 
     arRows.forEach((r, idx) => {
         const y = startY + idx * rowStep
-        fig.text(28, y + tileH / 2, r.label, { size: 15, mono: true, weight: 700, color: c.textSecondary, align: 'center' })
+        fig.text(28, y + tileH / 2, r.label, {
+            size: 15,
+            mono: true,
+            weight: 700,
+            color: c.textSecondary,
+            align: 'center',
+        })
         r.tokens.forEach((tok, pos) => {
             const tx = 58 + pos * (tileW + tileGap)
             const isEmpty = tok === '·'
@@ -57,7 +81,12 @@ export function create(theme: ThemeMode = 'dark') {
                   : tint(blue, c.bg, theme === 'light' ? 0.09 : 0.14)
             const stroke = isNew ? green : isEmpty ? c.borderSubtle : tint(blue, c.bg, 0.55)
             const color = isNew ? green : isEmpty ? c.textMuted : c.textPrimary
-            fig.rect(tx, y, tileW, tileH, { fill, stroke, strokeWidth: isNew ? 1.8 : 1.2, radius: 7 })
+            fig.rect(tx, y, tileW, tileH, {
+                fill,
+                stroke,
+                strokeWidth: isNew ? 1.8 : 1.2,
+                radius: 7,
+            })
             fig.text(tx + tileW / 2, y + tileH / 2, tok, {
                 size: 15,
                 mono: true,
@@ -67,13 +96,23 @@ export function create(theme: ThemeMode = 'dark') {
             })
         })
         if (idx < arRows.length - 1) {
-            fig.arrow(28, y + tileH + 4, 28, y + rowStep - 4, { color: blue, width: 1.5, head: 5.5 })
+            fig.arrow(28, y + tileH + 4, 28, y + rowStep - 4, {
+                color: blue,
+                width: 1.5,
+                head: 5.5,
+            })
         }
     })
 
     diffRows.forEach((r, idx) => {
         const y = startY + idx * rowStep
-        fig.text(412, y + tileH / 2, r.label, { size: 15, mono: true, weight: 700, color: c.textSecondary, align: 'center' })
+        fig.text(412, y + tileH / 2, r.label, {
+            size: 15,
+            mono: true,
+            weight: 700,
+            color: c.textSecondary,
+            align: 'center',
+        })
         r.tokens.forEach((tok, pos) => {
             const tx = 442 + pos * (tileW + tileGap)
             const isMask = tok === '[M]'
@@ -86,9 +125,20 @@ export function create(theme: ThemeMode = 'dark') {
                   : isMask
                     ? tint(c.borderSubtle, c.bg, theme === 'light' ? 0.25 : 0.22)
                     : tint(purple, c.bg, theme === 'light' ? 0.09 : 0.14)
-            const stroke = isRevised ? warm : isNew ? green : isMask ? c.borderSubtle : tint(purple, c.bg, 0.55)
+            const stroke = isRevised
+                ? warm
+                : isNew
+                  ? green
+                  : isMask
+                    ? c.borderSubtle
+                    : tint(purple, c.bg, 0.55)
             const color = isRevised ? warm : isNew ? green : isMask ? c.textMuted : c.textPrimary
-            fig.rect(tx, y, tileW, tileH, { fill, stroke, strokeWidth: isRevised || isNew ? 1.8 : 1.2, radius: 7 })
+            fig.rect(tx, y, tileW, tileH, {
+                fill,
+                stroke,
+                strokeWidth: isRevised || isNew ? 1.8 : 1.2,
+                radius: 7,
+            })
             fig.text(tx + tileW / 2, y + tileH / 2, tok, {
                 size: 15,
                 mono: true,
@@ -98,7 +148,11 @@ export function create(theme: ThemeMode = 'dark') {
             })
         })
         if (idx < diffRows.length - 1) {
-            fig.arrow(412, y + tileH + 4, 412, y + rowStep - 4, { color: purple, width: 1.5, head: 5.5 })
+            fig.arrow(412, y + tileH + 4, 412, y + rowStep - 4, {
+                color: purple,
+                width: 1.5,
+                head: 5.5,
+            })
         }
     })
 
@@ -116,13 +170,28 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     const footY = 368
-    fig.rect(72, footY - 8, 14, 14, { fill: tint(green, c.bg, 0.22), stroke: green, strokeWidth: 1.5, radius: 3 })
+    fig.rect(72, footY - 8, 14, 14, {
+        fill: tint(green, c.bg, 0.22),
+        stroke: green,
+        strokeWidth: 1.5,
+        radius: 3,
+    })
     fig.text(94, footY, 'emitted / unmasked', { size: 15, color: c.textSecondary })
 
-    fig.rect(284, footY - 8, 14, 14, { fill: tint(warm, c.bg, 0.25), stroke: warm, strokeWidth: 1.5, radius: 3 })
+    fig.rect(284, footY - 8, 14, 14, {
+        fill: tint(warm, c.bg, 0.25),
+        stroke: warm,
+        strokeWidth: 1.5,
+        radius: 3,
+    })
     fig.text(306, footY, 'revised in place', { size: 15, color: warm, weight: 700 })
 
-    fig.text(468, footY, 'L passes vs. K rounds', { size: 15, mono: true, weight: 700, color: purple })
+    fig.text(468, footY, 'L passes vs. K rounds', {
+        size: 15,
+        mono: true,
+        weight: 700,
+        color: purple,
+    })
 
     return fig.render()
 }

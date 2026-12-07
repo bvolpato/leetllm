@@ -168,10 +168,7 @@ export function createFilm(theme: ThemeMode = 'dark') {
                             .glow(8),
                     )
                     const mid = (aq + ak) / 2
-                    const labelPos = graph.world(
-                        Math.cos(mid) * 0.74,
-                        Math.sin(mid) * 0.74,
-                    )
+                    const labelPos = graph.world(Math.cos(mid) * 0.74, Math.sin(mid) * 0.74)
                     const deltaLabel = text('3θ', { size: 30, color: 'teal' }).moveTo(labelPos)
                     const b = deltaLabel.bounds()
                     nodes.push(
@@ -218,18 +215,20 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 // Draw k arrow slightly under q if overlapping at t=0, else full crisp arrows
                 nodes.push(
                     arrow(origin, kTip, { stroke: 'orange', width: 6, tip: 18 }),
-                    dot(10, 'orange').at(...kTip).glow(8),
+                    dot(10, 'orange')
+                        .at(...kTip)
+                        .glow(8),
                     arrow(origin, qTip, { stroke: 'blue', width: 6, tip: 18 }),
-                    dot(10, 'blue').at(...qTip).glow(8),
+                    dot(10, 'blue')
+                        .at(...qTip)
+                        .glow(8),
                 )
 
                 // Vector tip labels placed radially outside the unit circle
                 const sep = Math.abs(ak - aq)
                 if (sep < 0.12) {
                     nodes.push(
-                        text('q, k', { size: 32, color: 'ink' }).moveTo(
-                            graph.world(1.16, 0.14),
-                        ),
+                        text('q, k', { size: 32, color: 'ink' }).moveTo(graph.world(1.16, 0.14)),
                     )
                 } else {
                     const qTagPos = graph.world(Math.cos(aq) * 1.18, Math.sin(aq) * 1.18)
@@ -344,7 +343,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
             // ----------------------------------------------------------------
             s.chapter('Rotate q by mθ and k by nθ')
             let heading = makeHeading('RoPE encodes position as a 2D rotation')
-            let sub = makeSub('Start with identical content vectors q = k = [1, 0], dot product = 1.000')
+            let sub = makeSub(
+                'Start with identical content vectors q = k = [1, 0], dot product = 1.000',
+            )
 
             s.add(
                 heading,
@@ -581,11 +582,7 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 const d = deltaVal.value
                 const nodes: Node[] = []
 
-                const drawMovingKey = (
-                    panel: typeof fastPanel,
-                    freq: number,
-                    color: string,
-                ) => {
+                const drawMovingKey = (panel: typeof fastPanel, freq: number, color: string) => {
                     const ang = d * freq
                     const kv = rotate2D([1, 0], ang)
                     const kTip = panel.g.world(kv[0], kv[1])
@@ -605,7 +602,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
                     }
                     nodes.push(
                         arrow(panel.o, kTip, { stroke: color, width: 5.5, tip: 16 }),
-                        dot(9, color).at(...kTip).glow(8),
+                        dot(9, color)
+                            .at(...kTip)
+                            .glow(8),
                         text(
                             `angle = ${ang.toFixed(2)} rad   |   cos(Δθ) = ${(Math.abs(score) < 0.0005 ? 0 : score).toFixed(3)}`,
                             { font: 'mono', size: 26, color },

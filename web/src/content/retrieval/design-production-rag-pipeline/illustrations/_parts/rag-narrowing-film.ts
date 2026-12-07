@@ -95,7 +95,11 @@ const STAGES: readonly StageDef[] = [
 export function createFilm(theme: ThemeMode = 'dark') {
     const totalLatency = STAGES.reduce((acc, s) => acc + s.latencyMs, 0)
     assertEqual(totalLatency, 375, 'End-to-end RAG TTFT equals 375 ms')
-    assertEqual(STAGES[0]!.count / STAGES[3]!.count, 20_000, 'Candidate reduction factor is 20,000x')
+    assertEqual(
+        STAGES[0]!.count / STAGES[3]!.count,
+        20_000,
+        'Candidate reduction factor is 20,000x',
+    )
 
     return film(
         {
@@ -163,12 +167,16 @@ export function createFilm(theme: ThemeMode = 'dark') {
             const innerPanel = panelArea!.inset(30)
             const [stageBox, countBox, latBox, invBox] = innerPanel.rows([1.0, 1.15, 1.15, 1.1], 18)
 
-            const makePhase = (t1: string, t2: string, color: 'dim' | 'purple' | 'teal' | 'gold' | 'green') =>
+            const makePhase = (
+                t1: string,
+                t2: string,
+                color: 'dim' | 'purple' | 'teal' | 'gold' | 'green',
+            ) =>
                 place(
-                    column(
-                        [text(t1, { size: 34, color }), text(t2, { size: 26, color: 'dim' })],
-                        { gap: 10, align: 'center' },
-                    ),
+                    column([text(t1, { size: 34, color }), text(t2, { size: 26, color: 'dim' })], {
+                        gap: 10,
+                        align: 'center',
+                    }),
                     stageBox!,
                     'center',
                 )
@@ -248,7 +256,10 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 const leftCol = place(
                     column(
                         [
-                            text(st.name, { size: 30, color: st.color === 'dim' ? 'ink' : st.color }),
+                            text(st.name, {
+                                size: 30,
+                                color: st.color === 'dim' ? 'ink' : st.color,
+                            }),
                             text(st.sub, { size: 24, color: 'dim' }),
                         ],
                         { gap: 6, align: 'right' },

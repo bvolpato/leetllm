@@ -136,9 +136,21 @@ export function create(theme: ThemeMode = 'dark') {
 
     fig.line(width / 2, trunkY, width / 2, splitY, { color: c.border, width: 1.6 })
     fig.line(colCenters[0], splitY, colCenters[2], splitY, { color: c.border, width: 1.6 })
-    fig.arrow(colCenters[0], splitY, colCenters[0], cardTop - 2, { color: green, width: 1.8, head: 6 })
-    fig.arrow(colCenters[1], splitY, colCenters[1], cardTop - 2, { color: purple, width: 1.8, head: 6 })
-    fig.arrow(colCenters[2], splitY, colCenters[2], cardTop - 2, { color: warm, width: 1.8, head: 6 })
+    fig.arrow(colCenters[0], splitY, colCenters[0], cardTop - 2, {
+        color: green,
+        width: 1.8,
+        head: 6,
+    })
+    fig.arrow(colCenters[1], splitY, colCenters[1], cardTop - 2, {
+        color: purple,
+        width: 1.8,
+        head: 6,
+    })
+    fig.arrow(colCenters[2], splitY, colCenters[2], cardTop - 2, {
+        color: warm,
+        width: 1.8,
+        head: 6,
+    })
 
     // === Three Single-Variable Branches ===
     const cardW = 220

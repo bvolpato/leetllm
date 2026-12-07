@@ -146,12 +146,17 @@ export function create(theme: ThemeMode = 'dark') {
             width: 30,
         })
     }
-    fig.text(startX + 3 * scaleX, chartBot + 44, 'Tokens scheduled per engine step (max budget = 6)', {
-        size: 13,
-        color: muted,
-        align: 'center',
-        width: 440,
-    })
+    fig.text(
+        startX + 3 * scaleX,
+        chartBot + 44,
+        'Tokens scheduled per engine step (max budget = 6)',
+        {
+            size: 13,
+            color: muted,
+            align: 'center',
+            width: 440,
+        },
+    )
 
     return fig.render()
 }

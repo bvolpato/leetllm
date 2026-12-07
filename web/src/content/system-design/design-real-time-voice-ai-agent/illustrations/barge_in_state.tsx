@@ -167,11 +167,16 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textSecondary,
         width: rW - 30,
     })
-    fig.text(rLeft + 18, outY + 96, 'Unconfirmed tail purged -> model never assumes caller heard it', {
-        size: 12,
-        color: muted,
-        width: rW - 30,
-    })
+    fig.text(
+        rLeft + 18,
+        outY + 96,
+        'Unconfirmed tail purged -> model never assumes caller heard it',
+        {
+            size: 12,
+            color: muted,
+            width: rW - 30,
+        },
+    )
 
     return fig.render()
 }

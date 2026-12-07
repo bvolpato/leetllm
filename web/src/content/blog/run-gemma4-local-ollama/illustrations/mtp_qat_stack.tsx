@@ -27,7 +27,12 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Legend swatches
-    f.rect(470, 19, 18, 14, { fill: tint(blue, c.bg, 0.78), stroke: blue, strokeWidth: 1.2, radius: 3 })
+    f.rect(470, 19, 18, 14, {
+        fill: tint(blue, c.bg, 0.78),
+        stroke: blue,
+        strokeWidth: 1.2,
+        radius: 3,
+    })
     f.text(496, 26, 'Q4_K_M', { size: 14, weight: 600, color: blue, mono: true })
 
     f.rect(592, 19, 18, 14, {

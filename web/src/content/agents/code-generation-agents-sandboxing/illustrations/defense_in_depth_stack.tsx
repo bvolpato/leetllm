@@ -43,7 +43,15 @@ export function create(theme: ThemeMode = 'dark') {
         radius: 12,
     })
 
-    const wall = (x: number, y: number, w: number, h: number, title: string, detail: string, tone: string) => {
+    const wall = (
+        x: number,
+        y: number,
+        w: number,
+        h: number,
+        title: string,
+        detail: string,
+        tone: string,
+    ) => {
         fig.rect(x, y, w, h, {
             fill: tint(tone, c.bg, theme === 'light' ? 0.11 : 0.17),
             stroke: tone,
@@ -51,7 +59,12 @@ export function create(theme: ThemeMode = 'dark') {
             radius: 8,
         })
         fig.text(x + w / 2, y + 22, title, { size: 14, weight: 700, color: tone, align: 'center' })
-        fig.text(x + w / 2, y + 44, detail, { size: 12.5, mono: true, color: c.textPrimary, align: 'center' })
+        fig.text(x + w / 2, y + 44, detail, {
+            size: 12.5,
+            mono: true,
+            color: c.textPrimary,
+            align: 'center',
+        })
     }
 
     // 4 Containment Walls framing the worker core

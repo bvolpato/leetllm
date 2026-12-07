@@ -179,14 +179,21 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Curly brace spanning 14..38 GB
-    fig.brace(px(14) + 2, gridBot + 10, px(38), gridBot + 10, 'Sparse compute ≠ sparse VRAM residency', {
-        side: 1,
-        depth: 10,
-        color: red,
-        labelColor: red,
-        labelSize: 14.5,
-        labelGap: 16,
-    })
+    fig.brace(
+        px(14) + 2,
+        gridBot + 10,
+        px(38),
+        gridBot + 10,
+        'Sparse compute ≠ sparse VRAM residency',
+        {
+            side: 1,
+            depth: 10,
+            color: red,
+            labelColor: red,
+            labelSize: 14.5,
+            labelGap: 16,
+        },
+    )
 
     return fig.render()
 }

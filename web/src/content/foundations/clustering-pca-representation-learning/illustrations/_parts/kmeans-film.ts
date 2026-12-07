@@ -136,11 +136,7 @@ export function createFilm(theme: ThemeMode = 'dark') {
                     }
 
                     // Moving centroid ring
-                    nodes.push(
-                        dot(22, cl.color)
-                            .at(cWorld)
-                            .glow(10),
-                    )
+                    nodes.push(dot(22, cl.color).at(cWorld).glow(10))
                     nodes.push(dot(10, 'white').at(cWorld))
                 }
 

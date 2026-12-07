@@ -132,7 +132,10 @@ export function create(theme: ThemeMode = 'dark') {
         align: 'center',
     })
 
-    const plot = fig.plot({ x: chartX, y: gY, width: chartW, height: 224 }, { x: [0, 3], y: [0, 75] })
+    const plot = fig.plot(
+        { x: chartX, y: gY, width: chartW, height: 224 },
+        { x: [0, 3], y: [0, 75] },
+    )
     plot.axes({
         xTicks: [],
         yTicks: [0, 20, 40, 60],

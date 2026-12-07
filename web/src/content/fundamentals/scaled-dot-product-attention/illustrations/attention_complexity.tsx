@@ -41,11 +41,16 @@ export function create(theme: ThemeMode = 'dark') {
             })
         }
     }
-    fig.math(lx + gridSpan / 2, gridY + gridSpan + 22, String.raw`\text{Full } N \times N \;\cdot\; O(N^2)`, {
-        size: 14,
-        color: warm,
-        align: 'center',
-    })
+    fig.math(
+        lx + gridSpan / 2,
+        gridY + gridSpan + 22,
+        String.raw`\text{Full } N \times N \;\cdot\; O(N^2)`,
+        {
+            size: 14,
+            color: warm,
+            align: 'center',
+        },
+    )
 
     // Right: FlashAttention (single active B_r x B_c tile in on-chip SRAM)
     const rx = 444
@@ -101,11 +106,16 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textSecondary,
     })
 
-    fig.math(rx + gridSpan / 2, gridY + gridSpan + 22, String.raw`\text{One } B_r \times B_c \text{ tile} \;\cdot\; O(N)`, {
-        size: 14,
-        color: purple,
-        align: 'center',
-    })
+    fig.math(
+        rx + gridSpan / 2,
+        gridY + gridSpan + 22,
+        String.raw`\text{One } B_r \times B_c \text{ tile} \;\cdot\; O(N)`,
+        {
+            size: 14,
+            color: purple,
+            align: 'center',
+        },
+    )
 
     // Subtle divider
     fig.line(24, 218, width - 24, 218, { color: c.borderSubtle, width: 1 })
@@ -138,7 +148,13 @@ export function create(theme: ThemeMode = 'dark') {
     plot.fn((k) => 0.25 * k, { color: purple, width: 2.8 }, 80, [0, 16])
 
     // Key points along Standard O(N^2) curve with direct labels
-    const pts: Array<{ k: number; mb: number; dx: number; dy: number; align: 'left' | 'center' | 'right' }> = [
+    const pts: Array<{
+        k: number
+        mb: number
+        dx: number
+        dy: number
+        align: 'left' | 'center' | 'right'
+    }> = [
         { k: 1, mb: 2, dx: -4, dy: -16, align: 'left' },
         { k: 4, mb: 32, dx: 6, dy: -20, align: 'center' },
         { k: 8, mb: 128, dx: -10, dy: -14, align: 'right' },

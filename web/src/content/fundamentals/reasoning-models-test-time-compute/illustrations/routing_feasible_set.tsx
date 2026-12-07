@@ -229,7 +229,12 @@ const illustration = defineIllustration((base) => {
                         align="center"
                     />
                 </CanvasItem>
-                <CanvasItem x={midX + 12} y={plotY + 12} width={plotX + plotW - midX - 24} height={24}>
+                <CanvasItem
+                    x={midX + 12}
+                    y={plotY + 12}
+                    width={plotX + plotW - midX - 24}
+                    height={24}
+                >
                     <TextLabel
                         c={c}
                         text="Over Latency"
@@ -240,7 +245,12 @@ const illustration = defineIllustration((base) => {
                         align="center"
                     />
                 </CanvasItem>
-                <CanvasItem x={plotX + 8} y={plotY + plotH - 36} width={midX - plotX - 16} height={24}>
+                <CanvasItem
+                    x={plotX + 8}
+                    y={plotY + plotH - 36}
+                    width={midX - plotX - 16}
+                    height={24}
+                >
                     <TextLabel
                         c={c}
                         text="Under Quality"
@@ -251,7 +261,12 @@ const illustration = defineIllustration((base) => {
                         align="center"
                     />
                 </CanvasItem>
-                <CanvasItem x={midX + 12} y={plotY + plotH - 36} width={plotX + plotW - midX - 24} height={24}>
+                <CanvasItem
+                    x={midX + 12}
+                    y={plotY + plotH - 36}
+                    width={plotX + plotW - midX - 24}
+                    height={24}
+                >
                     <TextLabel
                         c={c}
                         text="Suboptimal"
@@ -318,7 +333,13 @@ const illustration = defineIllustration((base) => {
                     const align = i === 0 ? 'left' : i === xTicks.length - 1 ? 'right' : 'center'
                     const xPos = i === 0 ? sx(t) : i === xTicks.length - 1 ? sx(t) - 64 : sx(t) - 32
                     return (
-                        <CanvasItem key={`xlbl-${t}`} x={xPos} y={plotY + plotH + 12} width={64} height={24}>
+                        <CanvasItem
+                            key={`xlbl-${t}`}
+                            x={xPos}
+                            y={plotY + plotH + 12}
+                            width={64}
+                            height={24}
+                        >
                             <TextLabel
                                 c={c}
                                 text={`${t}s`}

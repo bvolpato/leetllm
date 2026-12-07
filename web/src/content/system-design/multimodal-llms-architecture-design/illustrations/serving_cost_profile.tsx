@@ -160,7 +160,13 @@ export function create(theme: ThemeMode = 'dark') {
 
     const svg = createElement(
         'svg',
-        { width, height, viewBox: `0 0 ${width} ${height}`, role: 'presentation', 'aria-hidden': true },
+        {
+            width,
+            height,
+            viewBox: `0 0 ${width} ${height}`,
+            role: 'presentation',
+            'aria-hidden': true,
+        },
         ...geometry,
     )
     return Board({

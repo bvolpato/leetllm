@@ -44,7 +44,11 @@ export function create(theme: ThemeMode = 'dark') {
         [6, 12],
     ]
 
-    plot.band(passPowK, passAtK, { fill: c.textMuted, fillOpacity: theme === 'light' ? 0.08 : 0.09, smooth: true })
+    plot.band(passPowK, passAtK, {
+        fill: c.textMuted,
+        fillOpacity: theme === 'light' ? 0.08 : 0.09,
+        smooth: true,
+    })
     plot.smoothCurve(passAtK, { color: green, width: 2.8 })
     plot.smoothCurve(passPowK, { color: red, width: 2.8 })
 

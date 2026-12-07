@@ -168,16 +168,17 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Smooth curved crossing connectors showing rank recovery
     const mx = (fx1 + fx2) / 2
-    fig.path(
-        `M${fx1} ${c2Y}C${mx} ${c2Y},${mx} ${res1Y},${fx2 - 6} ${res1Y}`,
-        { color: green, width: 2.4 },
-    )
+    fig.path(`M${fx1} ${c2Y}C${mx} ${c2Y},${mx} ${res1Y},${fx2 - 6} ${res1Y}`, {
+        color: green,
+        width: 2.4,
+    })
     fig.path(`M${fx2} ${res1Y}L${fx2 - 8} ${res1Y - 4}L${fx2 - 8} ${res1Y + 4}Z`, { fill: green })
 
-    fig.path(
-        `M${fx1} ${c1Y}C${mx} ${c1Y},${mx} ${res2Y},${fx2 - 6} ${res2Y}`,
-        { color: warm, width: 2.0, dash: '5 3' },
-    )
+    fig.path(`M${fx1} ${c1Y}C${mx} ${c1Y},${mx} ${res2Y},${fx2 - 6} ${res2Y}`, {
+        color: warm,
+        width: 2.0,
+        dash: '5 3',
+    })
     fig.path(`M${fx2} ${res2Y}L${fx2 - 8} ${res2Y - 4}L${fx2 - 8} ${res2Y + 4}Z`, { fill: warm })
 
     fig.text((fx1 + fx2) / 2, 102, 'FP32', {

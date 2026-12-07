@@ -302,10 +302,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 xBase,
                 yTop + 62,
             ])
-            const mergedOutLabel = tex('W_{\\text{merged}} x', { size: 32, color: 'green' }).moveTo([
-                (xBase + w0W / 2 + xPlus) / 2,
-                yTop - 34,
-            ])
+            const mergedOutLabel = tex('W_{\\text{merged}} x', { size: 32, color: 'green' }).moveTo(
+                [(xBase + w0W / 2 + xPlus) / 2, yTop - 34],
+            )
 
             // ── Footer Panels (Equations + Parameter Budget) ──────────────────
             const eqBg = rect(eqBox!.width, eqBox!.height, {
@@ -347,10 +346,13 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 column(
                     [
                         text('Linearity folds the adapter into W₀', { size: 26, color: 'green' }),
-                        tex('h = \\left(W_0 + \\frac{\\alpha}{r} B A\\right) x = W_{\\text{merged}} x', {
-                            size: 38,
-                            color: 'green',
-                        }),
+                        tex(
+                            'h = \\left(W_0 + \\frac{\\alpha}{r} B A\\right) x = W_{\\text{merged}} x',
+                            {
+                                size: 38,
+                                color: 'green',
+                            },
+                        ),
                     ],
                     { gap: 14, align: 'center' },
                 ),
@@ -440,7 +442,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
             )
 
             // Pulse traveling through frozen W0.
-            const pBase = dot(12, 'blue').at(xIn + 28, yMid).glow(10)
+            const pBase = dot(12, 'blue')
+                .at(xIn + 28, yMid)
+                .glow(10)
             s.add(pBase)
             s.play(
                 seq(
@@ -459,14 +463,7 @@ export function createFilm(theme: ThemeMode = 'dark') {
             s.chapter('Low-rank adapter bypass')
             s.play(
                 fadeOut([topDirectOut2, eq1, stats1]),
-                fadeIn([
-                    ...adapterNodes,
-                    plusCircle,
-                    plusSign,
-                    topToPlusArrow,
-                    eq2,
-                    stats2,
-                ]),
+                fadeIn([...adapterNodes, plusCircle, plusSign, topToPlusArrow, eq2, stats2]),
                 { duration: 1.0 },
             )
             s.caption(
@@ -578,7 +575,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
             )
 
             // Fast single-path merged inference pulse.
-            const pMerged = dot(13, 'green').at(xIn + 28, yMid).glow(12)
+            const pMerged = dot(13, 'green')
+                .at(xIn + 28, yMid)
+                .glow(12)
             s.add(pMerged)
             s.play(
                 seq(

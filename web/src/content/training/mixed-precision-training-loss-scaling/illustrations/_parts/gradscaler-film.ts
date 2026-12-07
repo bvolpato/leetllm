@@ -93,7 +93,10 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 const tx = mapX(10 ** p)
                 return [
                     line([tx, yAxis], [tx, yAxis + 12], { stroke: 'dim', width: 2 }),
-                    text(`1e${p}`, { font: 'mono', size: 24, color: 'dim' }).moveTo([tx, yAxis + 36]),
+                    text(`1e${p}`, { font: 'mono', size: 24, color: 'dim' }).moveTo([
+                        tx,
+                        yAxis + 36,
+                    ]),
                 ]
             })
 
@@ -175,7 +178,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
                         text('Spike', { size: 24, color: col })
                             .moveTo([axLeft - 56, ySpike])
                             .opacity(sp),
-                        dot(10, col).at(sx0, ySpike).opacity(sp * 0.45),
+                        dot(10, col)
+                            .at(sx0, ySpike)
+                            .opacity(sp * 0.45),
                         arrow([sx0 + 12, ySpike], [sxCur - 12, ySpike], {
                             stroke: col,
                             width: 4,
@@ -199,10 +204,34 @@ export function createFilm(theme: ThemeMode = 'dark') {
             // Controller state badges row (y = 140)
             const yCtrl = 140
             const stepData = [
-                { batch: '1 · quiet', scale: 'S = 1024', act: 'UPDATE', col: 'green' as const, x: -570 },
-                { batch: '2 · spike', scale: 'S = 1024 → 512', act: 'SKIP STEP', col: 'red' as const, x: -190 },
-                { batch: '3 · quiet', scale: 'S = 512 (clean 1)', act: 'UPDATE', col: 'blue' as const, x: 190 },
-                { batch: '4 · quiet', scale: 'S = 512 → 1024', act: 'RECOVER', col: 'purple' as const, x: 570 },
+                {
+                    batch: '1 · quiet',
+                    scale: 'S = 1024',
+                    act: 'UPDATE',
+                    col: 'green' as const,
+                    x: -570,
+                },
+                {
+                    batch: '2 · spike',
+                    scale: 'S = 1024 → 512',
+                    act: 'SKIP STEP',
+                    col: 'red' as const,
+                    x: -190,
+                },
+                {
+                    batch: '3 · quiet',
+                    scale: 'S = 512 (clean 1)',
+                    act: 'UPDATE',
+                    col: 'blue' as const,
+                    x: 190,
+                },
+                {
+                    batch: '4 · quiet',
+                    scale: 'S = 512 → 1024',
+                    act: 'RECOVER',
+                    col: 'purple' as const,
+                    x: 570,
+                },
             ]
             const stepCards = stepData.map((st) => {
                 const bg = rect(340, 114, {
@@ -238,10 +267,13 @@ export function createFilm(theme: ThemeMode = 'dark') {
                             size: 30,
                             color: 'green',
                         }),
-                        text('Tiny gradients (1.2e-8) shift right into FP16 subnormals instead of flushing to zero.', {
-                            size: 25,
-                            color: 'dim',
-                        }),
+                        text(
+                            'Tiny gradients (1.2e-8) shift right into FP16 subnormals instead of flushing to zero.',
+                            {
+                                size: 25,
+                                color: 'dim',
+                            },
+                        ),
                     ],
                     { gap: 10, align: 'center' },
                 ),
@@ -255,10 +287,13 @@ export function createFilm(theme: ThemeMode = 'dark') {
                             size: 30,
                             color: 'red',
                         }),
-                        text('GradScaler skips AdamW completely (weights & moments untouched) and halves S to 512.', {
-                            size: 25,
-                            color: 'ink',
-                        }),
+                        text(
+                            'GradScaler skips AdamW completely (weights & moments untouched) and halves S to 512.',
+                            {
+                                size: 25,
+                                color: 'ink',
+                            },
+                        ),
                     ],
                     { gap: 10, align: 'center' },
                 ),
@@ -272,10 +307,13 @@ export function createFilm(theme: ThemeMode = 'dark') {
                             size: 30,
                             color: 'purple',
                         }),
-                        text('After consecutive finite steps, the controller grows S back to keep tiny gradients alive.', {
-                            size: 25,
-                            color: 'dim',
-                        }),
+                        text(
+                            'After consecutive finite steps, the controller grows S back to keep tiny gradients alive.',
+                            {
+                                size: 25,
+                                color: 'dim',
+                            },
+                        ),
                     ],
                     { gap: 10, align: 'center' },
                 ),
@@ -300,9 +338,12 @@ export function createFilm(theme: ThemeMode = 'dark') {
             )
             s.wait(0.8)
             s.play(scaleShiftT.to(1, { ease: smoother }), { duration: 1.6 })
-            s.play(fadeIn([stepCards[0]!.bg, stepCards[0]!.l1, stepCards[0]!.l2, stepCards[0]!.l3]), {
-                duration: 0.6,
-            })
+            s.play(
+                fadeIn([stepCards[0]!.bg, stepCards[0]!.l1, stepCards[0]!.l2, stepCards[0]!.l3]),
+                {
+                    duration: 0.6,
+                },
+            )
             s.caption(
                 'Multiplying loss by 1024 shifts tiny 1.2e-8 gradients right into FP16 range so the first clean batch updates normally.',
                 4.8,
@@ -311,11 +352,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
 
             // Chapter 2: Spike overflows 65504 -> skip + halve S
             s.chapter('Skip optimizer step and halve S on Inf')
-            s.play(
-                showSpike.to(1, { ease: smoother }),
-                seq(fadeOut(foot1), fadeIn(foot2)),
-                { duration: 1.1 },
-            )
+            s.play(showSpike.to(1, { ease: smoother }), seq(fadeOut(foot1), fadeIn(foot2)), {
+                duration: 1.1,
+            })
             s.play(
                 fadeIn([stepCards[1]!.bg, stepCards[1]!.l1, stepCards[1]!.l2, stepCards[1]!.l3]),
                 indicate([stepCards[1]!.bg, stepCards[1]!.l3], { color: 'red', scale: 1.05 }),

@@ -133,10 +133,12 @@ export function create(theme: ThemeMode = 'dark') {
                     strokeWidth: 1.2,
                     radius: 7,
                 })
-                fig.path(
-                    `M${x + 4} ${y + 4}H${x + cell - 4}V${y + cell - 4}H${x + 4}Z`,
-                    { color: c.textMuted, width: 1, dash: '4 3', opacity: 0.55 },
-                )
+                fig.path(`M${x + 4} ${y + 4}H${x + cell - 4}V${y + cell - 4}H${x + 4}Z`, {
+                    color: c.textMuted,
+                    width: 1,
+                    dash: '4 3',
+                    opacity: 0.55,
+                })
                 fig.text(x + cell / 2, y + cell / 2, 'free', {
                     size: 11.5,
                     color: c.textMuted,
@@ -226,11 +228,16 @@ export function create(theme: ThemeMode = 'dark') {
     }
 
     // Subtle note on bottom row right-aligned or centered
-    fig.text(400, 408, 'Same 18-block KV pool: non-contiguous paging eliminates internal reservation fragmentation', {
-        size: 12.5,
-        color: c.textMuted,
-        align: 'center',
-    })
+    fig.text(
+        400,
+        408,
+        'Same 18-block KV pool: non-contiguous paging eliminates internal reservation fragmentation',
+        {
+            size: 12.5,
+            color: c.textMuted,
+            align: 'center',
+        },
+    )
 
     return fig.render()
 }

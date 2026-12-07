@@ -156,7 +156,10 @@ export function create(theme: ThemeMode = 'dark') {
         width: 360,
     })
 
-    const costPlot = fig.plot({ x: 244, y: 256, width: 520, height: 126 }, { x: [0, 0.002], y: [0, 3] })
+    const costPlot = fig.plot(
+        { x: 244, y: 256, width: 520, height: 126 },
+        { x: [0, 0.002], y: [0, 3] },
+    )
     for (const tick of [0, 0.0005, 0.001, 0.0015, 0.002]) {
         const x = costPlot.px(tick)
         fig.line(x, 256, x, 382, { color: c.borderSubtle, width: 1, opacity: 0.7 })

@@ -275,8 +275,7 @@ export function create(theme: ThemeMode = 'dark') {
 
         items.forEach((it, idx) => {
             const ry = topY + 84 + idx * 42
-            const col =
-                it.state === 'hit' ? green : it.state === 'wrong' ? warm : red
+            const col = it.state === 'hit' ? green : it.state === 'wrong' ? warm : red
             const isMissed = it.state === 'missed'
 
             fig.text(sx, ry, `${it.id}`, {

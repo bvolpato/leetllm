@@ -157,14 +157,36 @@ export const create = (theme: ThemeMode = 'dark') => {
 
     const labels = [
         // Top header
-        lbl(c, '1 · Peak Live Activation Sets (p = 4, m = 8)', 30, 22, 690, 24, 17, c.textPrimary, 800),
+        lbl(
+            c,
+            '1 · Peak Live Activation Sets (p = 4, m = 8)',
+            30,
+            22,
+            690,
+            24,
+            17,
+            c.textPrimary,
+            800,
+        ),
         lbl(c, 'GPipe (all m = 8)', 136, 54, 210, 22, 16, warm, 700),
         lbl(c, 'Plain 1F1B (min(m, p−i))', 436, 54, 240, 22, 16, blue, 700),
 
         ...stageYs.flatMap((y, s) => [
             lbl(c, `Stage ${s}`, 30, y + 1, 96, 22, 16, c.textPrimary, 700),
             lbl(c, '8 sets', 336, y + 1, 82, 22, 16, warm, 700, 'left', true),
-            lbl(c, `${oneFOneB[s]} ${oneFOneB[s] === 1 ? 'set' : 'sets'}`, 636, y + 1, 90, 22, 16, blue, 700, 'left', true),
+            lbl(
+                c,
+                `${oneFOneB[s]} ${oneFOneB[s] === 1 ? 'set' : 'sets'}`,
+                636,
+                y + 1,
+                90,
+                22,
+                16,
+                blue,
+                700,
+                'left',
+                true,
+            ),
         ]),
 
         // Bottom header
@@ -193,7 +215,13 @@ export const create = (theme: ThemeMode = 'dark') => {
                 height,
                 children: createElement(
                     'svg',
-                    { width, height, viewBox: `0 0 ${width} ${height}`, role: 'presentation', 'aria-hidden': true },
+                    {
+                        width,
+                        height,
+                        viewBox: `0 0 ${width} ${height}`,
+                        role: 'presentation',
+                        'aria-hidden': true,
+                    },
                     ...geometry,
                 ),
             }),

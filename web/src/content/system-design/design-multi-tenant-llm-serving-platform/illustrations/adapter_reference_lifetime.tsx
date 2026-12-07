@@ -110,13 +110,10 @@ export function create(theme: ThemeMode = 'dark') {
         ],
         { color: purple, width: 2.8 },
     )
-    fig.rect(
-        plot.px(tSwap),
-        plot.py(1),
-        plot.px(10) - plot.px(tSwap),
-        plot.py(0) - plot.py(1),
-        { fill: purple, opacity: theme === 'light' ? 0.1 : 0.16 },
-    )
+    fig.rect(plot.px(tSwap), plot.py(1), plot.px(10) - plot.px(tSwap), plot.py(0) - plot.py(1), {
+        fill: purple,
+        opacity: theme === 'light' ? 0.1 : 0.16,
+    })
 
     // Key transition dots
     plot.point(tAuth, 1, { color: blue, r: 5 })
@@ -281,11 +278,16 @@ export function create(theme: ThemeMode = 'dark') {
         align: 'center',
         width: 160,
     })
-    fig.text(plot.px(0), 372, 'Permission verified before cache lookup · Eviction waits for ref = 0', {
-        size: 13,
-        color: c.textSecondary,
-        width: 520,
-    })
+    fig.text(
+        plot.px(0),
+        372,
+        'Permission verified before cache lookup · Eviction waits for ref = 0',
+        {
+            size: 13,
+            color: c.textSecondary,
+            width: 520,
+        },
+    )
 
     return fig.render()
 }

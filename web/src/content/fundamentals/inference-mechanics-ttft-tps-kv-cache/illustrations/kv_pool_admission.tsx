@@ -171,7 +171,11 @@ export function create(theme: ThemeMode = 'dark') {
         })
         const used = i === 0
         fig.rect(p2X + i * (cellW + cellGap), pY, cellW, 28, {
-            fill: tint(used ? green : c.textMuted, c.bg, isLight ? (used ? 0.28 : 0.09) : used ? 0.44 : 0.16),
+            fill: tint(
+                used ? green : c.textMuted,
+                c.bg,
+                isLight ? (used ? 0.28 : 0.09) : used ? 0.44 : 0.16,
+            ),
             stroke: used ? green : c.border,
             strokeWidth: used ? 1.4 : 1,
             radius: 3,

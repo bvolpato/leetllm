@@ -136,9 +136,12 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 return nodes
             })
 
-            const matrixEq = tex(String.raw`G = A^{\top}A = \begin{bmatrix}2 & 1 \\ 1 & 2\end{bmatrix}`, {
-                size: 52,
-            })
+            const matrixEq = tex(
+                String.raw`G = A^{\top}A = \begin{bmatrix}2 & 1 \\ 1 & 2\end{bmatrix}`,
+                {
+                    size: 52,
+                },
+            )
             const plusEq = tex(String.raw`G\mathbf{v}_+ = 3\mathbf{v}_+`, {
                 size: 54,
                 color: 'purple',
@@ -151,10 +154,10 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 size: 38,
                 color: 'orange',
             })
-            const sigmaEq = tex(
-                String.raw`\sigma_1 = \sqrt{3},\quad \sigma_2 = 1`,
-                { size: 48, color: 'green' },
-            )
+            const sigmaEq = tex(String.raw`\sigma_1 = \sqrt{3},\quad \sigma_2 = 1`, {
+                size: 48,
+                color: 'green',
+            })
 
             const infoCol = column([matrixEq, plusEq, minusEq, nonEigenTag, sigmaEq], { gap: 40 })
             place(infoCol, panelArea, 'center')
@@ -199,11 +202,10 @@ export function createFilm(theme: ThemeMode = 'dark') {
             )
             s.wait(1.5)
             const box = boxOf(sigmaEq)
-            const underline = line(
-                [box.left, box.bottom + 20],
-                [box.right, box.bottom + 20],
-                { stroke: 'green', width: 4 },
-            )
+            const underline = line([box.left, box.bottom + 20], [box.right, box.bottom + 20], {
+                stroke: 'green',
+                width: 4,
+            })
             s.play(fadeIn(sigmaEq), draw(underline), { duration: 1.1 })
             s.caption(
                 'The shared direction stretches 3x and the contrast direction stays at 1x, giving singular values sqrt(3) and 1.',

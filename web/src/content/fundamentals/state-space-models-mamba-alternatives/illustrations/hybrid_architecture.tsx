@@ -152,9 +152,27 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     const rows = [
-        { name: 'Pure Transformer', frac: 1.0, badge: '100% (1× baseline)', color: c.textMuted, fill: isLight ? '#e8e4da' : '#252a36' },
-        { name: 'Jamba (1 / 8)', frac: 1 / 8, badge: '12.5% (8× less KV)', color: attn, fill: attnFill },
-        { name: 'Nemotron-H (4/52)', frac: 4 / 52, badge: '7.7% (13× less KV)', color: ssm, fill: ssmFill },
+        {
+            name: 'Pure Transformer',
+            frac: 1.0,
+            badge: '100% (1× baseline)',
+            color: c.textMuted,
+            fill: isLight ? '#e8e4da' : '#252a36',
+        },
+        {
+            name: 'Jamba (1 / 8)',
+            frac: 1 / 8,
+            badge: '12.5% (8× less KV)',
+            color: attn,
+            fill: attnFill,
+        },
+        {
+            name: 'Nemotron-H (4/52)',
+            frac: 4 / 52,
+            badge: '7.7% (13× less KV)',
+            color: ssm,
+            fill: ssmFill,
+        },
     ]
     const labelW = 166
     const trackX = left + labelW

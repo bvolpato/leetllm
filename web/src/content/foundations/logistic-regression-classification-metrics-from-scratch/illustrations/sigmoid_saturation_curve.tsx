@@ -4,7 +4,7 @@ import { Figure, tint } from '../../../../../tools/illustrations/lib/plot-kit'
 export const width = 840
 export const height = 430
 export const alt =
-    'Aligned sigmoid curve sigma(z) above its derivative sigma\'(z) across logits z from -6 to +6. Shaded intervals highlight how an equal two-unit logit step produces a large probability shift of Delta p = 0.462 near the center (-1 to +1, where slope peaks at 0.25) versus only Delta p = 0.016 in the saturated positive tail (+4 to +6).'
+    "Aligned sigmoid curve sigma(z) above its derivative sigma'(z) across logits z from -6 to +6. Shaded intervals highlight how an equal two-unit logit step produces a large probability shift of Delta p = 0.462 near the center (-1 to +1, where slope peaks at 0.25) versus only Delta p = 0.016 in the saturated positive tail (+4 to +6)."
 
 const sigmoid = (z: number) => 1 / (1 + Math.exp(-z))
 const slope = (z: number) => {
@@ -102,10 +102,7 @@ export function create(theme: ThemeMode = 'dark') {
     // Bottom plot: Derivative curve σ'(z) = p(1 - p) on exact same x-axis
     fig.text(70, 268, 'Slope σ′(z) = p(1 − p)', { size: 14, weight: 700, color: green })
 
-    const bot = fig.plot(
-        { x: 70, y: 288, width: 734, height: 96 },
-        { x: [-6, 6], y: [0, 0.28] },
-    )
+    const bot = fig.plot({ x: 70, y: 288, width: 734, height: 96 }, { x: [-6, 6], y: [0, 0.28] })
 
     // Area under derivative curve for [-1, 1] and [4, 6] (= exact probability integrals!)
     bot.fillArea(slope, {

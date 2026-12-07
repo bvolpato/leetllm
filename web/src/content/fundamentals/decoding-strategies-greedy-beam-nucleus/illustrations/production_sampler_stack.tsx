@@ -29,7 +29,10 @@ export function create(theme: ThemeMode = 'dark') {
     const xs = [48, 280, 520]
 
     // ─── STAGE 1: Raw logits ───
-    const s1 = fig.plot({ x: xs[0]!, y: plotY, width: stageW, height: plotH }, { x: [0, 4], y: [0, 2.8] })
+    const s1 = fig.plot(
+        { x: xs[0]!, y: plotY, width: stageW, height: plotH },
+        { x: [0, 4], y: [0, 2.8] },
+    )
     fig.text(xs[0]! + stageW / 2, 20, '1. Raw logits', {
         size: 14.5,
         color: c.textPrimary,
@@ -102,7 +105,10 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // ─── STAGE 2: Penalized logits (theta = 1.2) ───
-    const s2 = fig.plot({ x: xs[1]!, y: plotY, width: stageW, height: plotH }, { x: [0, 4], y: [0, 2.8] })
+    const s2 = fig.plot(
+        { x: xs[1]!, y: plotY, width: stageW, height: plotH },
+        { x: [0, 4], y: [0, 2.8] },
+    )
     fig.text(xs[1]! + stageW / 2, 20, '2. Penalty (θ = 1.2)', {
         size: 14.5,
         color: c.textPrimary,
@@ -197,7 +203,10 @@ export function create(theme: ThemeMode = 'dark') {
 
     // ─── STAGE 3: Sorted softmax probs + CDF + top-p = 0.90 cut ───
     const s3W = 204
-    const s3 = fig.plot({ x: xs[2]!, y: plotY, width: s3W, height: plotH }, { x: [0, 4], y: [0, 1.12] })
+    const s3 = fig.plot(
+        { x: xs[2]!, y: plotY, width: s3W, height: plotH },
+        { x: [0, 4], y: [0, 1.12] },
+    )
     fig.text(xs[2]! + s3W / 2, 20, '3. Softmax & top-p = 0.90', {
         size: 14.5,
         color: c.textPrimary,

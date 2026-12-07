@@ -15,8 +15,18 @@ export function create(theme: ThemeMode = 'dark') {
     const blue = fig.tone('blue')
     const warm = fig.tone('warm')
 
-    fig.text(114, 20, '1. Role Pre-Filter', { size: 15.5, weight: 700, color: red, align: 'center' })
-    fig.text(114, 42, 'role: triage', { size: 15, mono: true, color: c.textSecondary, align: 'center' })
+    fig.text(114, 20, '1. Role Pre-Filter', {
+        size: 15.5,
+        weight: 700,
+        color: red,
+        align: 'center',
+    })
+    fig.text(114, 42, 'role: triage', {
+        size: 15,
+        mono: true,
+        color: c.textSecondary,
+        align: 'center',
+    })
 
     const tools = [
         { name: 'get_release_status', role: 'allowed', allowed: true },
@@ -33,7 +43,12 @@ export function create(theme: ThemeMode = 'dark') {
             strokeWidth: 1.4,
             radius: 7,
         })
-        fig.text(24, y + 18, t.name, { size: 15, mono: true, weight: 700, color: t.allowed ? c.textPrimary : red })
+        fig.text(24, y + 18, t.name, {
+            size: 15,
+            mono: true,
+            weight: 700,
+            color: t.allowed ? c.textPrimary : red,
+        })
         fig.text(24, y + 40, t.role, { size: 15, color: tone })
     })
 
@@ -41,18 +56,36 @@ export function create(theme: ThemeMode = 'dark') {
     fig.arrow(216, 166, 256, 214, { color: blue, width: 1.8, head: 6 })
 
     // Stage 2: Cosine Similarity
-    fig.text(398, 20, '2. Similarity (top-2)', { size: 15.5, weight: 700, color: blue, align: 'center' })
+    fig.text(398, 20, '2. Similarity (top-2)', {
+        size: 15.5,
+        weight: 700,
+        color: blue,
+        align: 'center',
+    })
     const barX = 264
     const barMaxW = 248
     const areaTop = 76
     const areaBot = 280
     for (const tk of [0, 0.5, 1.0]) {
         const x = barX + tk * barMaxW
-        fig.line(x, areaTop, x, areaBot, { color: c.borderSubtle, width: 1, dash: tk === 0 ? undefined : '3 4' })
-        fig.text(x, areaBot + 18, tk.toFixed(1), { size: 15, mono: true, color: c.textSecondary, align: 'center' })
+        fig.line(x, areaTop, x, areaBot, {
+            color: c.borderSubtle,
+            width: 1,
+            dash: tk === 0 ? undefined : '3 4',
+        })
+        fig.text(x, areaBot + 18, tk.toFixed(1), {
+            size: 15,
+            mono: true,
+            color: c.textSecondary,
+            align: 'center',
+        })
     }
     fig.line(barX, areaBot, barX + barMaxW, areaBot, { color: c.textMuted, width: 1.2 })
-    fig.text(barX + barMaxW / 2, areaBot + 44, 'Cosine similarity', { size: 15, color: c.textSecondary, align: 'center' })
+    fig.text(barX + barMaxW / 2, areaBot + 44, 'Cosine similarity', {
+        size: 15,
+        color: c.textSecondary,
+        align: 'center',
+    })
 
     const ranked = [
         { name: 'get_release_status', score: 0.999, y: 108, color: green },
@@ -60,7 +93,10 @@ export function create(theme: ThemeMode = 'dark') {
     ]
     for (const r of ranked) {
         fig.text(barX, r.y - 6, r.name, { size: 15, mono: true, weight: 700, color: c.textPrimary })
-        fig.rect(barX, r.y + 10, barMaxW, 30, { fill: tint(r.color, c.bg, theme === 'light' ? 0.07 : 0.1), radius: 5 })
+        fig.rect(barX, r.y + 10, barMaxW, 30, {
+            fill: tint(r.color, c.bg, theme === 'light' ? 0.07 : 0.1),
+            radius: 5,
+        })
         fig.rect(barX, r.y + 10, r.score * barMaxW, 30, { fill: r.color, radius: 5 })
         fig.text(barX + r.score * barMaxW - 8, r.y + 25, r.score.toFixed(3), {
             size: 15,

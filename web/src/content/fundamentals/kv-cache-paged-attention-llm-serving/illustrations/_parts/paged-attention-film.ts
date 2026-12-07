@@ -164,7 +164,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
             s.chapter('Contiguous reservation waste')
 
             let heading = makeHeading('Contiguous reservations strand 69% of VRAM')
-            let sub = makeSub('Each request pre-allocates max_seq_len = 8 contiguous blocks up front')
+            let sub = makeSub(
+                'Each request pre-allocates max_seq_len = 8 contiguous blocks up front',
+            )
             let footer = makeFooter(
                 'Live: 5 / 16 blocks   |   Wasted: 11 / 16 (69%)   |   Free: 0 blocks',
                 'red',
@@ -272,7 +274,8 @@ export function createFilm(theme: ThemeMode = 'dark') {
             const ch1BLive: Node[] = []
             const ch1BWaste: Node[] = []
 
-            for (let i = 0; i < 3; i++) ch1ALive.push(...makeSlotBadge(i, `A·L${i}`, 'live', 'blue'))
+            for (let i = 0; i < 3; i++)
+                ch1ALive.push(...makeSlotBadge(i, `A·L${i}`, 'live', 'blue'))
             for (let i = 3; i < 8; i++)
                 ch1AWaste.push(...makeSlotBadge(i, 'A', 'wasted', 'red', true))
             for (let i = 8; i < 10; i++)
@@ -305,17 +308,12 @@ export function createFilm(theme: ThemeMode = 'dark') {
             s.play(fadeIn([reqCFrame, reqCWaiting]), { duration: 0.8 })
             s.wait(0.6)
             s.play(
-                seq(
-                    fadeOut([reqCFrame, reqCWaiting]),
-                    fadeIn([reqCBlockedFrame, reqCBlockedText]),
-                ),
+                seq(fadeOut([reqCFrame, reqCWaiting]), fadeIn([reqCBlockedFrame, reqCBlockedText])),
                 { duration: 0.6 },
             )
-            s.play(
-                shake(reqCBlockedFrame),
-                ...reqCBlockedText.nodes.map((n) => shake(n)),
-                { duration: 0.6 },
-            )
+            s.play(shake(reqCBlockedFrame), ...reqCBlockedText.nodes.map((n) => shake(n)), {
+                duration: 0.6,
+            })
             s.wait(2.2)
 
             // Clear Chapter 1 overlays
@@ -460,9 +458,7 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 makeMapArrow(cardB.entryAnchors[0]!, PAGED_B[0], 'orange', -14),
                 makeMapArrow(cardB.entryAnchors[1]!, PAGED_B[1], 'orange', 20),
             ]
-            const badgesB = PAGED_B.map((p, idx) =>
-                makeSlotBadge(p, `B·L${idx}`, 'live', 'orange'),
-            )
+            const badgesB = PAGED_B.map((p, idx) => makeSlotBadge(p, `B·L${idx}`, 'live', 'orange'))
 
             const arrowsC = [
                 makeMapArrow(cardC.entryAnchors[0]!, PAGED_C[0], 'green', 20),
@@ -486,11 +482,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 'Request B claims only the 2 physical blocks it needs (P12 and P3) with zero over-reservation.',
                 3.6,
             )
-            s.play(
-                ...arrowsA.map((a) => to(a, (n) => n.opacity(0.24))),
-                fadeIn(cardB.nodes),
-                { duration: 0.6 },
-            )
+            s.play(...arrowsA.map((a) => to(a, (n) => n.opacity(0.24))), fadeIn(cardB.nodes), {
+                duration: 0.6,
+            })
             s.play(
                 lagged(
                     [0, 1].map((i) => par(draw(arrowsB[i]!), fadeIn(badgesB[i]!))),
@@ -504,11 +498,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 'Request C now fits cleanly into P7, P14, and P11, leaving 8 physical blocks still free.',
                 4.2,
             )
-            s.play(
-                ...arrowsB.map((a) => to(a, (n) => n.opacity(0.24))),
-                fadeIn(cardC.nodes),
-                { duration: 0.6 },
-            )
+            s.play(...arrowsB.map((a) => to(a, (n) => n.opacity(0.24))), fadeIn(cardC.nodes), {
+                duration: 0.6,
+            })
             s.play(
                 lagged(
                     [0, 1, 2].map((i) => par(draw(arrowsC[i]!), fadeIn(badgesC[i]!))),
@@ -704,18 +696,8 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 'When generated tokens diverge at L2, Copy-on-Write allocates fresh private slots P2 and P13 without copying the shared prefix.',
                 5.2,
             )
-            s.play(
-                fadeIn(cowA.divNodes),
-                draw(cowArrowADiv),
-                fadeIn(cowBadgeA),
-                { duration: 1.0 },
-            )
-            s.play(
-                fadeIn(cowB.divNodes),
-                draw(cowArrowBDiv),
-                fadeIn(cowBadgeB),
-                { duration: 1.0 },
-            )
+            s.play(fadeIn(cowA.divNodes), draw(cowArrowADiv), fadeIn(cowBadgeA), { duration: 1.0 })
+            s.play(fadeIn(cowB.divNodes), draw(cowArrowBDiv), fadeIn(cowBadgeB), { duration: 1.0 })
             s.play(fadeIn(footer3), { duration: 0.7 })
             s.wait(3.2)
         },

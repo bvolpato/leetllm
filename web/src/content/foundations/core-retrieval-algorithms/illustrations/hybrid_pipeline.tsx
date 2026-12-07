@@ -61,7 +61,13 @@ export function create(theme: ThemeMode = 'dark') {
         subtitle: string,
         maxVal: number,
         decimals: number,
-        rows: readonly { doc: string; val: number; color: string; detail: string; dropped?: boolean }[],
+        rows: readonly {
+            doc: string
+            val: number
+            color: string
+            detail: string
+            dropped?: boolean
+        }[],
     ) => {
         fig.text(originX + 162, 102, title, {
             size: 15,

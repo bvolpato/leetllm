@@ -56,7 +56,12 @@ export function create(theme: ThemeMode = 'dark') {
     }
 
     // Left track: Entry #1 (runs lines 1 -> 2 -> PAUSE)
-    fig.text(136, 54, 'Entry #1 (Initial Run)', { size: 14.5, weight: 700, color: blue, align: 'center' })
+    fig.text(136, 54, 'Entry #1 (Initial Run)', {
+        size: 14.5,
+        weight: 700,
+        color: blue,
+        align: 'center',
+    })
     fig.path('M 190 74 H 292', { color: blue, width: 2 })
     fig.arrow(278, 74, 294, 74, { color: blue, width: 2, head: 6.5 })
     fig.path('M 190 74 V 130 H 292', { color: blue, width: 2 })
@@ -68,10 +73,19 @@ export function create(theme: ThemeMode = 'dark') {
     })
     fig.text(109, 130, 'PAUSES & SAVES', { size: 13.5, weight: 700, color: warm, align: 'center' })
     fig.text(109, 152, 'checkpoint stored', { size: 12.5, color: c.textPrimary, align: 'center' })
-    fig.text(136, 198, 'Lines 3–4 do NOT run yet', { size: 12.5, color: c.textSecondary, align: 'center' })
+    fig.text(136, 198, 'Lines 3–4 do NOT run yet', {
+        size: 12.5,
+        color: c.textSecondary,
+        align: 'center',
+    })
 
     // Right track: Entry #2 (restarts from TOP -> interrupt() returns payload -> lines 3 -> 4)
-    fig.text(764, 54, 'Entry #2 (Command(resume))', { size: 14.5, weight: 700, color: purple, align: 'center' })
+    fig.text(764, 54, 'Entry #2 (Command(resume))', {
+        size: 14.5,
+        weight: 700,
+        color: purple,
+        align: 'center',
+    })
     fig.path('M 608 74 H 710', { color: purple, width: 2 })
     fig.arrow(622, 74, 606, 74, { color: purple, width: 2, head: 6.5 })
     fig.path('M 710 74 V 242 H 608', { color: purple, width: 2 })
@@ -82,9 +96,18 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.7,
         radius: 8,
     })
-    fig.text(799, 126, 'Replays from Line 1', { size: 13, weight: 700, color: purple, align: 'center' })
+    fig.text(799, 126, 'Replays from Line 1', {
+        size: 13,
+        weight: 700,
+        color: purple,
+        align: 'center',
+    })
     fig.text(799, 148, 'interrupt() returns', { size: 12.5, color: c.textPrimary, align: 'center' })
-    fig.text(799, 166, 'payload synchronously', { size: 12.5, color: c.textSecondary, align: 'center' })
+    fig.text(799, 166, 'payload synchronously', {
+        size: 12.5,
+        color: c.textSecondary,
+        align: 'center',
+    })
 
     // Bottom Fork from Line 4
     fig.arrow(390, 274, 290, 314, { color: green, width: 2, head: 6.5 })
@@ -96,8 +119,18 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.7,
         radius: 8,
     })
-    fig.text(254, 336, 'ok = True & Digest Matches', { size: 13.5, weight: 700, color: green, align: 'center' })
-    fig.text(254, 358, '→ Route to open_pr_writer', { size: 13, mono: true, color: c.textPrimary, align: 'center' })
+    fig.text(254, 336, 'ok = True & Digest Matches', {
+        size: 13.5,
+        weight: 700,
+        color: green,
+        align: 'center',
+    })
+    fig.text(254, 358, '→ Route to open_pr_writer', {
+        size: 13,
+        mono: true,
+        color: c.textPrimary,
+        align: 'center',
+    })
 
     fig.rect(478, 316, 336, 58, {
         fill: tint(red, c.bg, theme === 'light' ? 0.12 : 0.19),
@@ -105,8 +138,18 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.7,
         radius: 8,
     })
-    fig.text(646, 336, 'ok = False or Digest Mismatch', { size: 13.5, weight: 700, color: red, align: 'center' })
-    fig.text(646, 358, '→ Cancel without write', { size: 13, mono: true, color: c.textPrimary, align: 'center' })
+    fig.text(646, 336, 'ok = False or Digest Mismatch', {
+        size: 13.5,
+        weight: 700,
+        color: red,
+        align: 'center',
+    })
+    fig.text(646, 358, '→ Cancel without write', {
+        size: 13,
+        mono: true,
+        color: c.textPrimary,
+        align: 'center',
+    })
 
     return fig.render()
 }

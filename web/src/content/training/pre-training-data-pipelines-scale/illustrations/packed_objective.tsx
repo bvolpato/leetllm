@@ -32,7 +32,14 @@ export const targetsAfterInternalShift = unshiftedLabels.slice(1)
 export const lossPositions = alreadyShiftedTargets.flatMap((target, position) =>
     target === ignore ? [] : [position],
 )
-export const maskGrid = layoutCellGrid({ x: 80, y: 92, width: 220, height: 220, rows: 5, columns: 5 })
+export const maskGrid = layoutCellGrid({
+    x: 80,
+    y: 92,
+    width: 220,
+    height: 220,
+    rows: 5,
+    columns: 5,
+})
 export const rows = {
     attentionInput: layoutCellGrid({ x: 80, y: 56, width: 220, height: 28, rows: 1, columns: 5 }),
     externalInput: layoutCellGrid({ x: 396, y: 110, width: 350, height: 38, rows: 1, columns: 5 }),
@@ -143,9 +150,19 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Legend below matrix
-    fig.rect(42, 356, 13, 13, { fill: tint(purple, c.bg, 0.34), stroke: purple, strokeWidth: 1.2, radius: 3 })
+    fig.rect(42, 356, 13, 13, {
+        fill: tint(purple, c.bg, 0.34),
+        stroke: purple,
+        strokeWidth: 1.2,
+        radius: 3,
+    })
     fig.text(62, 363, 'Doc 0', { size: 14, weight: 700, color: purple })
-    fig.rect(128, 356, 13, 13, { fill: tint(cyan, c.bg, 0.34), stroke: cyan, strokeWidth: 1.2, radius: 3 })
+    fig.rect(128, 356, 13, 13, {
+        fill: tint(cyan, c.bg, 0.34),
+        stroke: cyan,
+        strokeWidth: 1.2,
+        radius: 3,
+    })
     fig.text(148, 363, 'Doc 1', { size: 14, weight: 700, color: cyan })
     fig.line(212, 363, 228, 363, { color: warm, width: 2, dash: '4 3' })
     fig.text(236, 363, 'boundary', { size: 14, color: warm })

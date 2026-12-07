@@ -321,7 +321,9 @@ export function buildSmoothPath(
         const c1y = p1[1] + (p2[1] - p0[1]) / 6
         const c2x = p2[0] - (p3[0] - p1[0]) / 6
         const c2y = p2[1] - (p3[1] - p1[1]) / 6
-        segments.push(`C${fmt(c1x)} ${fmt(c1y)},${fmt(c2x)} ${fmt(c2y)},${fmt(p2[0])} ${fmt(p2[1])}`)
+        segments.push(
+            `C${fmt(c1x)} ${fmt(c1y)},${fmt(c2x)} ${fmt(c2y)},${fmt(p2[0])} ${fmt(p2[1])}`,
+        )
     }
     return segments.join('')
 }
@@ -872,12 +874,15 @@ export class Figure {
             startY = base[1]
         }
 
-        this.path(`M${fmt(startX)} ${fmt(startY)}Q${fmt(cx)} ${fmt(cy)},${fmt(endX)} ${fmt(endY)}`, {
-            color,
-            width,
-            dash: options.dash,
-            opacity: options.opacity,
-        })
+        this.path(
+            `M${fmt(startX)} ${fmt(startY)}Q${fmt(cx)} ${fmt(cy)},${fmt(endX)} ${fmt(endY)}`,
+            {
+                color,
+                width,
+                dash: options.dash,
+                opacity: options.opacity,
+            },
+        )
 
         const align = options.align ?? (lx >= tx ? 'left' : 'right')
         const gap = options.labelGap ?? 6

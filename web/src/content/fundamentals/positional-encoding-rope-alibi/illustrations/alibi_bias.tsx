@@ -92,7 +92,8 @@ export function create(theme: ThemeMode = 'dark') {
 
         // Value label below bar tip (stagger tiny right-hand bars cleanly)
         const extraY = idx === 5 ? 13 : idx === 6 ? 27 : idx === 7 ? 13 : 13
-        const lbl = idx < 4 ? h.label : idx === 4 ? '−.5' : idx === 5 ? '−.25' : idx === 6 ? '−.13' : '−.06'
+        const lbl =
+            idx < 4 ? h.label : idx === 4 ? '−.5' : idx === 5 ? '−.25' : idx === 6 ? '−.13' : '−.06'
         fig.text(cx, yTip + extraY, lbl, {
             size: 14,
             color: col,
@@ -109,22 +110,26 @@ export function create(theme: ThemeMode = 'dark') {
         weight: 700,
     })
 
-    fig.heatGrid(biasMatrix, { x: 472, y: 58, width: 244, height: 152 }, {
-        scale: 'sequential',
-        domain: [-1.8, 0],
-        causal: true,
-        rowLabels: ['q0', 'q1', 'q2', 'q3'],
-        colLabels: ['k0', 'k1', 'k2', 'k3'],
-        labelSize: 14,
-        valueSize: 14,
-        format: (v) => (v === 0 ? '0' : v === -0.5 ? '−0.5' : v === -1 ? '−1.0' : '−1.5'),
-        highlightRow: 2,
-        highlightColor: green,
-        gap: 4,
-        radius: 4,
-        colLabelGap: 14,
-        rowLabelGap: 10,
-    })
+    fig.heatGrid(
+        biasMatrix,
+        { x: 472, y: 58, width: 244, height: 152 },
+        {
+            scale: 'sequential',
+            domain: [-1.8, 0],
+            causal: true,
+            rowLabels: ['q0', 'q1', 'q2', 'q3'],
+            colLabels: ['k0', 'k1', 'k2', 'k3'],
+            labelSize: 14,
+            valueSize: 14,
+            format: (v) => (v === 0 ? '0' : v === -0.5 ? '−0.5' : v === -1 ? '−1.0' : '−1.5'),
+            highlightRow: 2,
+            highlightColor: green,
+            gap: 4,
+            radius: 4,
+            colLabelGap: 14,
+            rowLabelGap: 10,
+        },
+    )
 
     // Subtle divider between top overview and bottom i=2 worked trace
     fig.line(24, 232, width - 24, 232, { color: c.borderSubtle, width: 1 })
@@ -188,7 +193,13 @@ export function create(theme: ThemeMode = 'dark') {
             })
             fig.text(cx, ry, v, {
                 size: 14,
-                color: isMasked ? (theme === 'dark' ? '#ff9b9b' : red) : isPeak ? green : c.textPrimary,
+                color: isMasked
+                    ? theme === 'dark'
+                        ? '#ff9b9b'
+                        : red
+                    : isPeak
+                      ? green
+                      : c.textPrimary,
                 align: 'center',
                 mono: true,
                 weight: isPeak || isMasked || rIdx === 2 ? 700 : 500,
@@ -216,7 +227,10 @@ export function create(theme: ThemeMode = 'dark') {
         weight: 700,
     })
 
-    const smPlot = fig.plot({ x: 486, y: 286, width: 228, height: 140 }, { x: [0, 4], y: [0, 0.62] })
+    const smPlot = fig.plot(
+        { x: 486, y: 286, width: 228, height: 140 },
+        { x: [0, 4], y: [0, 0.62] },
+    )
 
     for (const tick of [0, 0.2, 0.4, 0.6]) {
         const py = smPlot.py(tick)

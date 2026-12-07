@@ -16,7 +16,10 @@ export function create(theme: ThemeMode = 'dark') {
     const red = fig.tone('critical')
     const warm = fig.tone('warm')
 
-    const plot = fig.plot({ x: 68, y: 36, width: 454, height: 294 }, { x: [0, 12], y: [-1.35, 1.15] })
+    const plot = fig.plot(
+        { x: 68, y: 36, width: 454, height: 294 },
+        { x: [0, 12], y: [-1.35, 1.15] },
+    )
 
     // Highlight the Δ = 6..8 rebound window before drawing axes/curves
     const x6 = plot.px(6)
@@ -97,19 +100,14 @@ export function create(theme: ThemeMode = 'dark') {
         mono: true,
         weight: 700,
     })
-    fig.callout(
-        [plot.px(8), plot.py(alibiAt(8)) + 7],
-        [plot.px(8.4), plot.py(-1.22)],
-        '−0.800 ↓',
-        {
-            size: 13,
-            color: red,
-            labelColor: red,
-            align: 'left',
-            weight: 700,
-            bend: 0.14,
-        },
-    )
+    fig.callout([plot.px(8), plot.py(alibiAt(8)) + 7], [plot.px(8.4), plot.py(-1.22)], '−0.800 ↓', {
+        size: 13,
+        color: red,
+        labelColor: red,
+        align: 'left',
+        weight: 700,
+        bend: 0.14,
+    })
 
     // Right margin: clean formula & Δ=6->8 comparison summary
     const rx = 540

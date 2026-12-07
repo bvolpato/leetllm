@@ -209,10 +209,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 const statusText = isFixed
                     ? `${liveCount} live · ${trappedCount} trapped · ${freeCount} free`
                     : `${liveCount} live · ${freeCount} free`
-                const statusColor = isFixed && trappedCount > 0 ? 'red' : liveCount > 0 ? 'green' : 'dim'
-                nodes.push(
-                    text(statusText, { size: 30, color: statusColor }).moveTo([cx, 195]),
-                )
+                const statusColor =
+                    isFixed && trappedCount > 0 ? 'red' : liveCount > 0 ? 'green' : 'dim'
+                nodes.push(text(statusText, { size: 30, color: statusColor }).moveTo([cx, 195]))
 
                 // Show waiting badge on left vs admitted badge on right once D & E arrive
                 if (cur >= 3.85) {
@@ -236,9 +235,7 @@ export function createFilm(theme: ThemeMode = 'dark') {
                             .moveTo([cx, 275]),
                     )
                     nodes.push(
-                        text(label, { size: 30, color: col })
-                            .opacity(badgeAlpha)
-                            .moveTo([cx, 275]),
+                        text(label, { size: 30, color: col }).opacity(badgeAlpha).moveTo([cx, 275]),
                     )
                 }
 
@@ -268,10 +265,7 @@ export function createFilm(theme: ThemeMode = 'dark') {
 
             s.chapter('Empty 18-block KV pool')
             s.add(title, leftHead, rightHead, divider, gridsLayer, arrivalBanner)
-            s.caption(
-                'Both allocators start with the exact same 18-block physical KV pool.',
-                3.0,
-            )
+            s.caption('Both allocators start with the exact same 18-block physical KV pool.', 3.0)
             s.wait(2.5)
 
             s.chapter('Requests A, B, and C arrive')

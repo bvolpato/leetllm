@@ -31,9 +31,30 @@ interface Candidate {
 
 const candidates: Candidate[] = [
     { id: 'abs-pos-bias', biScore: 0.84, biRank: 0, crossScore: 0.21, crossRank: 2, tone: 'warm' },
-    { id: 'rope-rotation', biScore: 0.81, biRank: 1, crossScore: 0.96, crossRank: 0, tone: 'green' },
-    { id: 'rope-theta-base', biScore: 0.78, biRank: 2, crossScore: 0.91, crossRank: 1, tone: 'blue' },
-    { id: 'nf4-quant', biScore: 0.1, biRank: 3, crossScore: null, crossRank: null, tone: 'neutral' },
+    {
+        id: 'rope-rotation',
+        biScore: 0.81,
+        biRank: 1,
+        crossScore: 0.96,
+        crossRank: 0,
+        tone: 'green',
+    },
+    {
+        id: 'rope-theta-base',
+        biScore: 0.78,
+        biRank: 2,
+        crossScore: 0.91,
+        crossRank: 1,
+        tone: 'blue',
+    },
+    {
+        id: 'nf4-quant',
+        biScore: 0.1,
+        biRank: 3,
+        crossScore: null,
+        crossRank: null,
+        tone: 'neutral',
+    },
 ]
 
 const illustration = defineIllustration((c: ThemeColors) => {
@@ -380,7 +401,12 @@ const illustration = defineIllustration((c: ThemeColors) => {
                                         mono
                                     />
                                 </CanvasItem>
-                                <CanvasItem x={rightLabelX} y={y + 3} width={rightLabelW} height={24}>
+                                <CanvasItem
+                                    x={rightLabelX}
+                                    y={y + 3}
+                                    width={rightLabelW}
+                                    height={24}
+                                >
                                     <TextLabel
                                         c={c}
                                         text={`#${(item.crossRank as number) + 1} ${item.id}`}
@@ -433,7 +459,13 @@ const illustration = defineIllustration((c: ThemeColors) => {
                         mono
                     />
                 </CanvasItem>,
-                <CanvasItem key="scale-l1" x={leftBarX + barMaxW - 28} y={402} width={36} height={22}>
+                <CanvasItem
+                    key="scale-l1"
+                    x={leftBarX + barMaxW - 28}
+                    y={402}
+                    width={36}
+                    height={22}
+                >
                     <TextLabel
                         c={c}
                         text="1.0"
@@ -455,7 +487,13 @@ const illustration = defineIllustration((c: ThemeColors) => {
                         mono
                     />
                 </CanvasItem>,
-                <CanvasItem key="scale-r1" x={rightBarX + barMaxW - 28} y={402} width={36} height={22}>
+                <CanvasItem
+                    key="scale-r1"
+                    x={rightBarX + barMaxW - 28}
+                    y={402}
+                    width={36}
+                    height={22}
+                >
                     <TextLabel
                         c={c}
                         text="1.0"

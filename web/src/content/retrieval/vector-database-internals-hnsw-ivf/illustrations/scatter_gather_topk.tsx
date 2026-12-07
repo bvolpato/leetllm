@@ -130,12 +130,11 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Bottom crisp equation & fan-out summary
     fig.line(20, 336, width - 20, 336, { color: c.borderSubtle, width: 1 })
-    fig.math(
-        width / 2,
-        366,
-        'T_{\\text{query}} = \\max(44, 58, 86, 51) + 3 = 89\\,\\text{ms}',
-        { size: 16, color: c.textPrimary, align: 'center' },
-    )
+    fig.math(width / 2, 366, 'T_{\\text{query}} = \\max(44, 58, 86, 51) + 3 = 89\\,\\text{ms}', {
+        size: 16,
+        color: c.textPrimary,
+        align: 'center',
+    })
     fig.text(width / 2, 396, '4 shards × 5 local candidates = 20 IDs ranked on comparable scores', {
         size: 13,
         color: c.textSecondary,

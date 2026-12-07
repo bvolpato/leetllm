@@ -42,10 +42,7 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textSecondary,
     })
 
-    const left = fig.plot(
-        { x: 74, y: 84, width: 332, height: 264 },
-        { x: [0, 5], y: [0, 4.2] },
-    )
+    const left = fig.plot({ x: 74, y: 84, width: 332, height: 264 }, { x: [0, 5], y: [0, 4.2] })
 
     // Shaded 2-factor band beta in [0.10, 0.50] (indices 1..3)
     const b1 = left.px(1)

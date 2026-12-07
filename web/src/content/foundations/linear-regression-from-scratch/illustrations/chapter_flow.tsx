@@ -27,10 +27,7 @@ export function create(theme: ThemeMode = 'dark') {
     // Left: Observed latency + fitted line + dashed extrapolation zones
     fig.text(64, 22, 'Fitted line looks nearly exact', { size: 15, weight: 700 })
 
-    const left = fig.plot(
-        { x: 64, y: 56, width: 356, height: 274 },
-        { x: [0, 6], y: [95, 225] },
-    )
+    const left = fig.plot({ x: 64, y: 56, width: 356, height: 274 }, { x: [0, 6], y: [95, 225] })
 
     // Subtle shaded extrapolation bands outside observed support [1, 5]
     fig.rect(left.px(0), left.area.y, left.px(1) - left.px(0), left.area.height, {
@@ -119,13 +116,18 @@ export function create(theme: ThemeMode = 'dark') {
         const pyV = right.py(r.res)
         fig.line(px, py0, px, pyV, { color: tone, width: 3 })
         fig.circle(px, pyV, 6.5, { fill: tone, stroke: c.bg, width: 2 })
-        fig.text(px, pyV + (r.res > 0 ? -18 : 19), r.res > 0 ? `+${r.res}` : `−${Math.abs(r.res)}`, {
-            size: 14,
-            weight: 700,
-            color: tone,
-            align: 'center',
-            mono: true,
-        })
+        fig.text(
+            px,
+            pyV + (r.res > 0 ? -18 : 19),
+            r.res > 0 ? `+${r.res}` : `−${Math.abs(r.res)}`,
+            {
+                size: 14,
+                weight: 700,
+                color: tone,
+                align: 'center',
+                mono: true,
+            },
+        )
     }
 
     fig.text(right.px(3), right.py(-3.2), 'Residuals sum to 0 yet form a quadratic bend', {

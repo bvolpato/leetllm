@@ -156,10 +156,10 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 width: 4,
             })
 
-            const bottleneckNote = text(
-                '1 full weight read from HBM  ->  only 1 token emitted.',
-                { size: 40, color: 'orange' },
-            )
+            const bottleneckNote = text('1 full weight read from HBM  ->  only 1 token emitted.', {
+                size: 40,
+                color: 'orange',
+            })
             beside(bottleneckNote, bottleneckRow, 'under', 74)
 
             const keyInsight = text(
@@ -323,9 +323,7 @@ export function createFilm(theme: ThemeMode = 'dark') {
             )
 
             s.play(
-                ...DRAFTS.map((item, idx) =>
-                    strip.setValue('p(x)', idx + 1, item.p.toFixed(2)),
-                ),
+                ...DRAFTS.map((item, idx) => strip.setValue('p(x)', idx + 1, item.p.toFixed(2))),
                 { duration: 1.0 },
             )
             s.wait(2.4)
@@ -446,7 +444,7 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 size: 30,
                 color: 'dim',
             })
-            const chartTitleAfter = text('Residual p\'(x) = norm(max(0, p(x) - q(x)))', {
+            const chartTitleAfter = text("Residual p'(x) = norm(max(0, p(x) - q(x)))", {
                 size: 30,
                 color: 'yellow',
             })
@@ -482,11 +480,9 @@ export function createFilm(theme: ThemeMode = 'dark') {
             place(rightStack, mathRegion!, 'center')
 
             s.add(chartTitle, distChart, residualFormula, rescueNote)
-            s.play(
-                fadeIn([chartTitle, residualFormula, rescueNote]),
-                distChart.enter(),
-                { duration: 1.2 },
-            )
+            s.play(fadeIn([chartTitle, residualFormula, rescueNote]), distChart.enter(), {
+                duration: 1.2,
+            })
             s.caption(
                 'Instead of wasting the target forward pass, we subtract draft q(x) from target p(x), clip negatives to zero, and renormalize.',
                 5.5,
@@ -499,11 +495,7 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 distChart.update(RESIDUAL4),
                 { duration: 1.6 },
             )
-            s.play(
-                distChart.mark('fox', 'chosen'),
-                fadeIn(sampleNote),
-                { duration: 1.0 },
-            )
+            s.play(distChart.mark('fox', 'chosen'), fadeIn(sampleNote), { duration: 1.0 })
 
             const foxSource = distChart.toWorld(...distChart.p('fox'))
             s.play(

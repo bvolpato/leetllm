@@ -8,8 +8,22 @@ export const alt =
 
 const classes = [
     { label: 'bug', z: 3.0, shifted: 0.0, exp: 1.0, prob: 0.844, tone: 'critical' as const },
-    { label: 'docs', z: 1.0, shifted: -2.0, exp: Math.exp(-2), prob: 0.114, tone: 'green' as const },
-    { label: 'security', z: 0.0, shifted: -3.0, exp: Math.exp(-3), prob: 0.042, tone: 'cyan' as const },
+    {
+        label: 'docs',
+        z: 1.0,
+        shifted: -2.0,
+        exp: Math.exp(-2),
+        prob: 0.114,
+        tone: 'green' as const,
+    },
+    {
+        label: 'security',
+        z: 0.0,
+        shifted: -3.0,
+        exp: Math.exp(-3),
+        prob: 0.042,
+        tone: 'cyan' as const,
+    },
 ] as const
 
 export function create(theme: ThemeMode = 'dark') {

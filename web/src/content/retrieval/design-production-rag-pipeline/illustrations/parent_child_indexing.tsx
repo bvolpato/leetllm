@@ -75,10 +75,22 @@ export function create(theme: ThemeMode = 'dark') {
 
     // ── 4 Child Chunks (128 tok each) ────────────────────────────────────────
     const children = [
-        { tag: 'C1 · 128 tok', sub: 'Overview & auth', color: c.textMuted, active: false, split: false },
+        {
+            tag: 'C1 · 128 tok',
+            sub: 'Overview & auth',
+            color: c.textMuted,
+            active: false,
+            split: false,
+        },
         { tag: 'C2 · MATCH', sub: '20,000 req/file', color: cyan, active: true, split: false },
         { tag: 'C3 · SPLIT', sub: '< 100 MB cap', color: warm, active: false, split: true },
-        { tag: 'C4 · 128 tok', sub: 'Errors & retry', color: c.textMuted, active: false, split: false },
+        {
+            tag: 'C4 · 128 tok',
+            sub: 'Errors & retry',
+            color: c.textMuted,
+            active: false,
+            split: false,
+        },
     ] as const
 
     children.forEach((ch, idx) => {
@@ -153,19 +165,48 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 2,
         radius: 9,
     })
-    fig.text(trackX + 14, parentY + 20, 'Parent [E1] · batch-api-sec4-v2 · 512 tokens packed for LLM', {
-        size: 15,
-        weight: 700,
-        color: green,
-    })
+    fig.text(
+        trackX + 14,
+        parentY + 20,
+        'Parent [E1] · batch-api-sec4-v2 · 512 tokens packed for LLM',
+        {
+            size: 15,
+            weight: 700,
+            color: green,
+        },
+    )
 
     const innerY = parentY + 40
     const innerH = 46
     const parentParts = [
-        { text: 'Intro context', fill: tint(c.border, c.bg, 0.35), stroke: 'none', color: c.textSecondary, bold: false },
-        { text: '20,000 req/file', fill: withColorAlpha(cyan, 0.2), stroke: cyan, color: cyan, bold: true },
-        { text: '+ < 100 MB cap', fill: withColorAlpha(warm, 0.2), stroke: warm, color: warm, bold: true },
-        { text: 'Errors & retry', fill: tint(c.border, c.bg, 0.35), stroke: 'none', color: c.textSecondary, bold: false },
+        {
+            text: 'Intro context',
+            fill: tint(c.border, c.bg, 0.35),
+            stroke: 'none',
+            color: c.textSecondary,
+            bold: false,
+        },
+        {
+            text: '20,000 req/file',
+            fill: withColorAlpha(cyan, 0.2),
+            stroke: cyan,
+            color: cyan,
+            bold: true,
+        },
+        {
+            text: '+ < 100 MB cap',
+            fill: withColorAlpha(warm, 0.2),
+            stroke: warm,
+            color: warm,
+            bold: true,
+        },
+        {
+            text: 'Errors & retry',
+            fill: tint(c.border, c.bg, 0.35),
+            stroke: 'none',
+            color: c.textSecondary,
+            bold: false,
+        },
     ] as const
 
     parentParts.forEach((p, idx) => {
@@ -197,9 +238,7 @@ export function create(theme: ThemeMode = 'dark') {
 
     for (const pill of pills) {
         fig.rect(pill.x, pillY, pill.w, pillH, {
-            fill: pill.fill
-                ? withColorAlpha(pill.color, 0.22)
-                : withColorAlpha(pill.color, 0.08),
+            fill: pill.fill ? withColorAlpha(pill.color, 0.22) : withColorAlpha(pill.color, 0.08),
             stroke: withColorAlpha(pill.color, 0.65),
             strokeWidth: 1.3,
             radius: 16,

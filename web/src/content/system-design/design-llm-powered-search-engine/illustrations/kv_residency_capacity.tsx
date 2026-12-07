@@ -17,10 +17,7 @@ export function create(theme: ThemeMode = 'dark') {
     const fill = (color: string, amt = 0.2) => tint(color, c.bg, amt)
 
     // ==================== TOP: 2.50s LIFECYCLE AXIS ====================
-    const topPlot = fig.plot(
-        { x: 48, y: 66, width: 756, height: 96 },
-        { x: [0, 2.5], y: [0, 2] },
-    )
+    const topPlot = fig.plot({ x: 48, y: 66, width: 756, height: 96 }, { x: [0, 2.5], y: [0, 2] })
 
     // Full-lifecycle brace above bar
     fig.brace(
@@ -112,10 +109,7 @@ export function create(theme: ThemeMode = 'dark') {
         weight: 700,
     })
 
-    const gpuPlot = fig.plot(
-        { x: 184, y: 224, width: 616, height: 142 },
-        { x: [0, 24], y: [0, 3] },
-    )
+    const gpuPlot = fig.plot({ x: 184, y: 224, width: 616, height: 142 }, { x: [0, 24], y: [0, 3] })
     gpuPlot.axes({
         xTicks: [0, 5, 10, 15, 20],
         xLabel: 'Minimum GPUs required on the shared pool',

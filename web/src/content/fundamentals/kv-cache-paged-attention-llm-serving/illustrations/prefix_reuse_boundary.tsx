@@ -87,7 +87,12 @@ export function create(theme: ThemeMode = 'dark') {
     // Mini legend right-aligned
     fig.rect(476, 194, 12, 12, { fill: warm, radius: 2 })
     fig.text(494, 200, 'Recomputed suffix', { size: 12, color: c.textSecondary })
-    fig.rect(632, 194, 12, 12, { fill: tint(blue, c.bg, 0.16), stroke: c.borderLight, strokeWidth: 1, radius: 2 })
+    fig.rect(632, 194, 12, 12, {
+        fill: tint(blue, c.bg, 0.16),
+        stroke: c.borderLight,
+        strokeWidth: 1,
+        radius: 2,
+    })
     fig.text(650, 200, 'Unused slot', { size: 12, color: c.textSecondary })
 
     const hitRows = [

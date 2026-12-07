@@ -131,7 +131,14 @@ export function create(theme: ThemeMode = 'dark') {
         mono: true,
     })
 
-    const drawBlock = (x: number, y: number, w: number, label: string, sub: string, tone: string) => {
+    const drawBlock = (
+        x: number,
+        y: number,
+        w: number,
+        label: string,
+        sub: string,
+        tone: string,
+    ) => {
         fig.rect(x, y, w, barH, {
             fill: tint(tone, c.bg, theme === 'light' ? 0.2 : 0.3),
             stroke: tone,

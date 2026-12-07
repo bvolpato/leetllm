@@ -1,13 +1,4 @@
-import {
-    arrow,
-    assertEqual,
-    dynamic,
-    film,
-    rect,
-    sceneKit,
-    text,
-    type Node,
-} from 'vizmatic/stage'
+import { arrow, assertEqual, dynamic, film, rect, sceneKit, text, type Node } from 'vizmatic/stage'
 import type { ThemeMode } from 'vizmatic'
 
 export function createFilm(theme: ThemeMode = 'dark') {
@@ -173,11 +164,17 @@ export function createFilm(theme: ThemeMode = 'dark') {
             s.play(phaseVal.to(1), { duration: 0.4 })
             s.wait(1.0)
             s.play(phaseVal.to(2), { duration: 0.4 })
-            s.caption('All 4 of 4 numerical cases pass with exact probabilities [0.269, 0.731].', 3.2)
+            s.caption(
+                'All 4 of 4 numerical cases pass with exact probabilities [0.269, 0.731].',
+                3.2,
+            )
             s.wait(2.4)
 
             s.play(phaseVal.to(3), histStage.to(3), { duration: 0.45 })
-            s.caption('The verified observation enters history, letting the agent finish with shift.', 3.2)
+            s.caption(
+                'The verified observation enters history, letting the agent finish with shift.',
+                3.2,
+            )
             s.wait(3.0)
         },
     )

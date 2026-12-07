@@ -15,10 +15,30 @@ export function create(theme: ThemeMode = 'dark') {
     const isLight = theme === 'light'
 
     // Stage column headers
-    fig.text(90, 24, '1. Incoming stream', { size: 13, weight: 700, color: c.textSecondary, align: 'center' })
-    fig.text(294, 24, '2. Sticky bucket', { size: 13, weight: 700, color: c.textSecondary, align: 'center' })
-    fig.text(508, 24, '3. Isolated arm + shared RAG', { size: 13, weight: 700, color: c.textSecondary, align: 'center' })
-    fig.text(748, 24, '4. Unit log (10m)', { size: 13, weight: 700, color: c.textSecondary, align: 'center' })
+    fig.text(90, 24, '1. Incoming stream', {
+        size: 13,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+    })
+    fig.text(294, 24, '2. Sticky bucket', {
+        size: 13,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+    })
+    fig.text(508, 24, '3. Isolated arm + shared RAG', {
+        size: 13,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+    })
+    fig.text(748, 24, '4. Unit log (10m)', {
+        size: 13,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+    })
 
     // Incoming requests (4 rows)
     const reqX = 20
@@ -183,12 +203,17 @@ export function create(theme: ThemeMode = 'dark') {
         color: c.textPrimary,
         align: 'center',
     })
-    fig.text(barX + ctrlW + (barW - ctrlW) / 2, barY + barH / 2, 'Treatment: 2 units (67%) · 3 logged units from 4 requests', {
-        size: 12,
-        weight: 700,
-        color: c.textPrimary,
-        align: 'center',
-    })
+    fig.text(
+        barX + ctrlW + (barW - ctrlW) / 2,
+        barY + barH / 2,
+        'Treatment: 2 units (67%) · 3 logged units from 4 requests',
+        {
+            size: 12,
+            weight: 700,
+            color: c.textPrimary,
+            align: 'center',
+        },
+    )
 
     return fig.render()
 }

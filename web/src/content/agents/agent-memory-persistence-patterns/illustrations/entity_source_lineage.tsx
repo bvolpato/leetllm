@@ -15,9 +15,24 @@ export function create(theme: ThemeMode = 'dark') {
     const red = fig.tone('red')
 
     // Column headers (frameless)
-    fig.text(168, 22, 'Source Turn Utterance', { size: 14, weight: 700, color: c.textSecondary, align: 'center' })
-    fig.text(476, 22, 'Candidate Extracted Field', { size: 14, weight: 700, color: c.textSecondary, align: 'center' })
-    fig.text(772, 22, 'Schema + Grounding Verdict', { size: 14, weight: 700, color: c.textSecondary, align: 'center' })
+    fig.text(168, 22, 'Source Turn Utterance', {
+        size: 14,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+    })
+    fig.text(476, 22, 'Candidate Extracted Field', {
+        size: 14,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+    })
+    fig.text(772, 22, 'Schema + Grounding Verdict', {
+        size: 14,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+    })
 
     const rows = [
         {

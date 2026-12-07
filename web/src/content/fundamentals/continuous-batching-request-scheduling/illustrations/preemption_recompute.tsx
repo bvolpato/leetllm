@@ -211,9 +211,19 @@ export function create(theme: ThemeMode = 'dark') {
     })
 
     // Compact legend for prompt vs generated tokens
-    fig.rect(28, 368, 12, 12, { fill: tint(blue, c.bg, 0.45), stroke: blue, strokeWidth: 1.2, radius: 2 })
+    fig.rect(28, 368, 12, 12, {
+        fill: tint(blue, c.bg, 0.45),
+        stroke: blue,
+        strokeWidth: 1.2,
+        radius: 2,
+    })
     fig.text(46, 374, 'Prompt tokens (101–103)', { size: 12, color: c.textSecondary })
-    fig.rect(226, 368, 12, 12, { fill: tint(purple, c.bg, 0.45), stroke: purple, strokeWidth: 1.2, radius: 2 })
+    fig.rect(226, 368, 12, 12, {
+        fill: tint(purple, c.bg, 0.45),
+        stroke: purple,
+        strokeWidth: 1.2,
+        radius: 2,
+    })
     fig.text(244, 374, 'Generated tokens (201, 202)', { size: 12, color: c.textSecondary })
 
     return fig.render()

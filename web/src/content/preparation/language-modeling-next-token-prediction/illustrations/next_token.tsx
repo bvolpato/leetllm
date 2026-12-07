@@ -141,7 +141,14 @@ export function create(theme: ThemeMode = 'dark') {
         isLight ? 0.18 : 0.24,
     )
     // Ribbon 2: remaining 40% other first tokens continue downward
-    ribbon(barX + wResult, barX + barW, barX + wResult, barX + barW, mutedBar, isLight ? 0.12 : 0.14)
+    ribbon(
+        barX + wResult,
+        barX + barW,
+        barX + wResult,
+        barX + barW,
+        mutedBar,
+        isLight ? 0.12 : 0.14,
+    )
 
     // Mid-ribbon annotation explaining the conditional multiplication
     fig.text(barX + wResult / 2, 198, 'Step 2: append "result" → score next token', {

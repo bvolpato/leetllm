@@ -22,14 +22,35 @@ export function create(theme: ThemeMode = 'dark') {
         strokeWidth: 1.8,
         radius: 9,
     })
-    fig.text(107, 174, '<testsuite>', { size: 15, mono: true, weight: 700, color: blue, align: 'center' })
-    fig.text(107, 200, 'Direct-child scan', { size: 13, weight: 600, color: c.textPrimary, align: 'center' })
+    fig.text(107, 174, '<testsuite>', {
+        size: 15,
+        mono: true,
+        weight: 700,
+        color: blue,
+        align: 'center',
+    })
+    fig.text(107, 200, 'Direct-child scan', {
+        size: 13,
+        weight: 600,
+        color: c.textPrimary,
+        align: 'center',
+    })
     fig.text(107, 222, 'replaces @status', { size: 12, mono: true, color: red, align: 'center' })
     fig.text(107, 242, '7 testcases', { size: 12, color: c.textSecondary, align: 'center' })
 
     // Column Headers
-    fig.text(398, 20, 'XML Testcase Child Tags', { size: 13.5, weight: 700, color: c.textSecondary, align: 'center' })
-    fig.text(742, 20, 'Unique Emitted List vs. Filtered', { size: 13.5, weight: 700, color: c.textSecondary, align: 'center' })
+    fig.text(398, 20, 'XML Testcase Child Tags', {
+        size: 13.5,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+    })
+    fig.text(742, 20, 'Unique Emitted List vs. Filtered', {
+        size: 13.5,
+        weight: 700,
+        color: c.textSecondary,
+        align: 'center',
+    })
 
     const cases = [
         { xml: '<failure/> direct child', out: 'EMIT: router::declined', emit: true },
@@ -67,7 +88,11 @@ export function create(theme: ThemeMode = 'dark') {
 
         // Output slot / omission reason
         fig.rect(598, y, 282, 40, {
-            fill: tint(tone, c.bg, theme === 'light' ? (item.emit ? 0.15 : 0.08) : item.emit ? 0.24 : 0.12),
+            fill: tint(
+                tone,
+                c.bg,
+                theme === 'light' ? (item.emit ? 0.15 : 0.08) : item.emit ? 0.24 : 0.12,
+            ),
             stroke: tone,
             strokeWidth: item.emit ? 1.7 : 1.2,
             radius: 6,

@@ -90,16 +90,44 @@ const illustration = defineIllustration((c) => {
                         {arrowRight(400, yMid + 10, wire)}
 
                         {/* QK^T -> Site 3 (+) -> softmax -> xV -> Y */}
-                        <line x1={492} y1={yMid} x2={514} y2={yMid} stroke={wire} strokeWidth={2.2} />
+                        <line
+                            x1={492}
+                            y1={yMid}
+                            x2={514}
+                            y2={yMid}
+                            stroke={wire}
+                            strokeWidth={2.2}
+                        />
                         {arrowRight(518, yMid, wire)}
 
-                        <line x1={552} y1={yMid} x2={574} y2={yMid} stroke={wire} strokeWidth={2.2} />
+                        <line
+                            x1={552}
+                            y1={yMid}
+                            x2={574}
+                            y2={yMid}
+                            stroke={wire}
+                            strokeWidth={2.2}
+                        />
                         {arrowRight(578, yMid, wire)}
 
-                        <line x1={666} y1={yMid} x2={682} y2={yMid} stroke={wire} strokeWidth={2.2} />
+                        <line
+                            x1={666}
+                            y1={yMid}
+                            x2={682}
+                            y2={yMid}
+                            stroke={wire}
+                            strokeWidth={2.2}
+                        />
                         {arrowRight(686, yMid, wire)}
 
-                        <line x1={720} y1={yMid} x2={728} y2={yMid} stroke={wire} strokeWidth={2.2} />
+                        <line
+                            x1={720}
+                            y1={yMid}
+                            x2={728}
+                            y2={yMid}
+                            stroke={wire}
+                            strokeWidth={2.2}
+                        />
 
                         {/* V wire running along bottom and up into (x) node */}
                         <path
@@ -285,96 +313,306 @@ const illustration = defineIllustration((c) => {
 
                 {/* Site 1 callout text */}
                 <CanvasItem x={30} y={30} width={208} height={24}>
-                    <TextLabel c={c} text="1 · Additive PE" width={208} fontSize={16} fontWeight={800} color={blue} />
+                    <TextLabel
+                        c={c}
+                        text="1 · Additive PE"
+                        width={208}
+                        fontSize={16}
+                        fontWeight={800}
+                        color={blue}
+                    />
                 </CanvasItem>
                 <CanvasItem x={30} y={56} width={208} height={24}>
-                    <TextLabel c={c} text="x + p_i (input)" width={208} fontSize={16} mono math color={c.textPrimary} />
+                    <TextLabel
+                        c={c}
+                        text="x + p_i (input)"
+                        width={208}
+                        fontSize={16}
+                        mono
+                        math
+                        color={c.textPrimary}
+                    />
                 </CanvasItem>
                 <CanvasItem x={30} y={84} width={208} height={22}>
-                    <TextLabel c={c} text="Enters Q, K, and V" width={208} fontSize={16} color={c.textSecondary} />
+                    <TextLabel
+                        c={c}
+                        text="Enters Q, K, and V"
+                        width={208}
+                        fontSize={16}
+                        color={c.textSecondary}
+                    />
                 </CanvasItem>
 
                 {/* Site 2 callout text */}
                 <CanvasItem x={270} y={30} width={208} height={24}>
-                    <TextLabel c={c} text="2 · RoPE (Q, K)" width={208} fontSize={16} fontWeight={800} color={green} />
+                    <TextLabel
+                        c={c}
+                        text="2 · RoPE (Q, K)"
+                        width={208}
+                        fontSize={16}
+                        fontWeight={800}
+                        color={green}
+                    />
                 </CanvasItem>
                 <CanvasItem x={270} y={56} width={208} height={24}>
-                    <TextLabel c={c} text="R(m)Q, R(n)K" width={208} fontSize={16} mono color={c.textPrimary} />
+                    <TextLabel
+                        c={c}
+                        text="R(m)Q, R(n)K"
+                        width={208}
+                        fontSize={16}
+                        mono
+                        color={c.textPrimary}
+                    />
                 </CanvasItem>
                 <CanvasItem x={270} y={84} width={208} height={22}>
-                    <TextLabel c={c} text="Offset n−m; V clean" width={208} fontSize={16} color={c.textSecondary} />
+                    <TextLabel
+                        c={c}
+                        text="Offset n−m; V clean"
+                        width={208}
+                        fontSize={16}
+                        color={c.textSecondary}
+                    />
                 </CanvasItem>
 
                 {/* Site 3 callout text */}
                 <CanvasItem x={510} y={30} width={220} height={24}>
-                    <TextLabel c={c} text="3 · ALiBi (Logits)" width={220} fontSize={16} fontWeight={800} color={warm} />
+                    <TextLabel
+                        c={c}
+                        text="3 · ALiBi (Logits)"
+                        width={220}
+                        fontSize={16}
+                        fontWeight={800}
+                        color={warm}
+                    />
                 </CanvasItem>
                 <CanvasItem x={510} y={56} width={220} height={24}>
-                    <TextLabel c={c} text="+ B_ij = −m_h|i−j|" width={220} fontSize={16} mono math color={c.textPrimary} />
+                    <TextLabel
+                        c={c}
+                        text="+ B_ij = −m_h|i−j|"
+                        width={220}
+                        fontSize={16}
+                        mono
+                        math
+                        color={c.textPrimary}
+                    />
                 </CanvasItem>
                 <CanvasItem x={510} y={84} width={220} height={22}>
-                    <TextLabel c={c} text="Biases logits only" width={220} fontSize={16} color={c.textSecondary} />
+                    <TextLabel
+                        c={c}
+                        text="Biases logits only"
+                        width={220}
+                        fontSize={16}
+                        color={c.textSecondary}
+                    />
                 </CanvasItem>
 
                 {/* Spine block labels */}
                 <CanvasItem x={20} y={yK - 12} width={42} height={24}>
-                    <TextLabel c={c} text="x" width={42} fontSize={18} fontWeight={800} mono color={c.textPrimary} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="x"
+                        width={42}
+                        fontSize={18}
+                        fontWeight={800}
+                        mono
+                        color={c.textPrimary}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={88} y={yK - 12} width={34} height={24}>
-                    <TextLabel c={c} text="+" width={34} fontSize={19} fontWeight={800} mono color={blue} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="+"
+                        width={34}
+                        fontSize={19}
+                        fontWeight={800}
+                        mono
+                        color={blue}
+                        align="center"
+                    />
                 </CanvasItem>
 
                 <CanvasItem x={170} y={yQ - 11} width={64} height={22}>
-                    <TextLabel c={c} text="W_Q" width={64} fontSize={16} fontWeight={800} mono math color={c.textPrimary} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="W_Q"
+                        width={64}
+                        fontSize={16}
+                        fontWeight={800}
+                        mono
+                        math
+                        color={c.textPrimary}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={170} y={yK - 11} width={64} height={22}>
-                    <TextLabel c={c} text="W_K" width={64} fontSize={16} fontWeight={800} mono math color={c.textPrimary} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="W_K"
+                        width={64}
+                        fontSize={16}
+                        fontWeight={800}
+                        mono
+                        math
+                        color={c.textPrimary}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={170} y={yV - 11} width={64} height={22}>
-                    <TextLabel c={c} text="W_V" width={64} fontSize={16} fontWeight={800} mono math color={c.textPrimary} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="W_V"
+                        width={64}
+                        fontSize={16}
+                        fontWeight={800}
+                        mono
+                        math
+                        color={c.textPrimary}
+                        align="center"
+                    />
                 </CanvasItem>
 
                 {/* Q, K, V wire labels */}
                 <CanvasItem x={242} y={yQ - 26} width={28} height={22}>
-                    <TextLabel c={c} text="Q" width={28} fontSize={16} fontWeight={800} mono color={c.textSecondary} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="Q"
+                        width={28}
+                        fontSize={16}
+                        fontWeight={800}
+                        mono
+                        color={c.textSecondary}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={242} y={yK - 26} width={28} height={22}>
-                    <TextLabel c={c} text="K" width={28} fontSize={16} fontWeight={800} mono color={c.textSecondary} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="K"
+                        width={28}
+                        fontSize={16}
+                        fontWeight={800}
+                        mono
+                        color={c.textSecondary}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={360} y={yV - 28} width={230} height={22}>
-                    <TextLabel c={c} text="V (unrotated by RoPE)" width={230} fontSize={16} fontWeight={700} color={green} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="V (unrotated by RoPE)"
+                        width={230}
+                        fontSize={16}
+                        fontWeight={700}
+                        color={green}
+                        align="center"
+                    />
                 </CanvasItem>
 
                 {/* RoPE rotation boxes */}
                 <CanvasItem x={282} y={yQ - 11} width={74} height={22}>
-                    <TextLabel c={c} text="R(m)" width={74} fontSize={16} fontWeight={800} mono color={green} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="R(m)"
+                        width={74}
+                        fontSize={16}
+                        fontWeight={800}
+                        mono
+                        color={green}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={282} y={yK - 11} width={74} height={22}>
-                    <TextLabel c={c} text="R(n)" width={74} fontSize={16} fontWeight={800} mono color={green} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="R(n)"
+                        width={74}
+                        fontSize={16}
+                        fontWeight={800}
+                        mono
+                        color={green}
+                        align="center"
+                    />
                 </CanvasItem>
 
                 {/* QK^T / sqrt(d_k) */}
                 <CanvasItem x={402} y={yMid - 23} width={88} height={22}>
-                    <TextLabel c={c} text="QK^T" width={88} fontSize={16} fontWeight={800} mono math color={c.textPrimary} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="QK^T"
+                        width={88}
+                        fontSize={16}
+                        fontWeight={800}
+                        mono
+                        math
+                        color={c.textPrimary}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={402} y={yMid + 3} width={88} height={22}>
-                    <TextLabel c={c} text="/ √d_k" width={88} fontSize={16} fontWeight={700} mono math color={c.textSecondary} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="/ √d_k"
+                        width={88}
+                        fontSize={16}
+                        fontWeight={700}
+                        mono
+                        math
+                        color={c.textSecondary}
+                        align="center"
+                    />
                 </CanvasItem>
 
                 {/* ALiBi + circle */}
                 <CanvasItem x={518} y={yMid - 12} width={34} height={24}>
-                    <TextLabel c={c} text="+" width={34} fontSize={19} fontWeight={800} mono color={warm} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="+"
+                        width={34}
+                        fontSize={19}
+                        fontWeight={800}
+                        mono
+                        color={warm}
+                        align="center"
+                    />
                 </CanvasItem>
 
                 {/* Softmax, xV, Y */}
                 <CanvasItem x={578} y={yMid - 11} width={88} height={22}>
-                    <TextLabel c={c} text="softmax" width={88} fontSize={16} fontWeight={800} mono color={c.textPrimary} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="softmax"
+                        width={88}
+                        fontSize={16}
+                        fontWeight={800}
+                        mono
+                        color={c.textPrimary}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={686} y={yMid - 12} width={34} height={24}>
-                    <TextLabel c={c} text="×" width={34} fontSize={19} fontWeight={800} mono color={c.textPrimary} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="×"
+                        width={34}
+                        fontSize={19}
+                        fontWeight={800}
+                        mono
+                        color={c.textPrimary}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={726} y={yMid - 12} width={24} height={24}>
-                    <TextLabel c={c} text="Y" width={24} fontSize={18} fontWeight={800} mono color={c.textPrimary} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="Y"
+                        width={24}
+                        fontSize={18}
+                        fontWeight={800}
+                        mono
+                        color={c.textPrimary}
+                        align="center"
+                    />
                 </CanvasItem>
             </Board>
         </Scene>

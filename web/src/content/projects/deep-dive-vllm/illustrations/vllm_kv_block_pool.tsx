@@ -186,13 +186,18 @@ export function create(theme: ThemeMode = 'dark') {
 
     // Bottom frameless invariant
     fig.line(24, 390, 816, 390, { color: c.borderSubtle, width: 1 })
-    fig.text(420, 412, '5 logical blocks map to 4 physical slots  ·  Block #12 shared zero-copy (ref = 2)', {
-        size: 13,
-        weight: 600,
-        color: green,
-        align: 'center',
-        width: 760,
-    })
+    fig.text(
+        420,
+        412,
+        '5 logical blocks map to 4 physical slots  ·  Block #12 shared zero-copy (ref = 2)',
+        {
+            size: 13,
+            weight: 600,
+            color: green,
+            align: 'center',
+            width: 760,
+        },
+    )
 
     return fig.render()
 }

@@ -24,7 +24,12 @@ export function create(theme: ThemeMode = 'dark') {
     f.text(trackLeft, 24, 'Task timeline', { size: 14, weight: 600, color: c.textSecondary })
 
     // Legend swatches (top right)
-    f.rect(504, 18, 22, 12, { fill: tint(blue, c.bg, 0.35), stroke: blue, strokeWidth: 1.5, radius: 3 })
+    f.rect(504, 18, 22, 12, {
+        fill: tint(blue, c.bg, 0.35),
+        stroke: blue,
+        strokeWidth: 1.5,
+        radius: 3,
+    })
     f.text(532, 24, 'Tool / agent work', { size: 13, color: c.textSecondary })
     const lgX = 656
     f.path(`M${lgX} 16 L${lgX + 8} 24 L${lgX} 32 L${lgX - 8} 24 Z`, {
@@ -51,10 +56,11 @@ export function create(theme: ThemeMode = 'dark') {
     f.text(tx(1), 372, 'Merge / next', { size: 13, color: c.textMuted, align: 'right' })
 
     const drawDiamond = (cx: number, cy: number, r = 9) => {
-        f.path(
-            `M${cx} ${cy - r} L${cx + r} ${cy} L${cx} ${cy + r} L${cx - r} ${cy} Z`,
-            { fill: warm, color: c.bg, width: 1.5 },
-        )
+        f.path(`M${cx} ${cy - r} L${cx + r} ${cy} L${cx} ${cy + r} L${cx - r} ${cy} Z`, {
+            fill: warm,
+            color: c.bg,
+            width: 1.5,
+        })
     }
 
     const drawWorkSpan = (

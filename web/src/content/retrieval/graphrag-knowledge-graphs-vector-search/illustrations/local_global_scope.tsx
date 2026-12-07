@@ -34,7 +34,12 @@ export function create(theme: ThemeMode = 'dark') {
     // Column header row
     const hdrY = 74
     fig.text(lx + 8, hdrY, 'Candidate', { size: 12, weight: 600, color: c.textMuted })
-    fig.text(lx + 178, hdrY, 'Score', { size: 12, weight: 600, color: c.textMuted, align: 'center' })
+    fig.text(lx + 178, hdrY, 'Score', {
+        size: 12,
+        weight: 600,
+        color: c.textMuted,
+        align: 'center',
+    })
     fig.text(lx + 234, hdrY, 'Size', { size: 12, weight: 600, color: c.textMuted, align: 'center' })
     fig.text(lx + lw - 8, hdrY, 'Status', {
         size: 12,
@@ -45,9 +50,27 @@ export function create(theme: ThemeMode = 'dark') {
     fig.line(lx, hdrY + 13, lx + lw, hdrY + 13, { color: c.borderSubtle, width: 1 })
 
     const candidates = [
-        { name: 'depends_on · 1842', score: '0.98', tokens: '30 tok', status: 'packed', packed: true },
-        { name: 'maxmemory · 2031', score: '0.91', tokens: '55 tok', status: 'packed', packed: true },
-        { name: 'report · comm-7', score: '0.62', tokens: '80 tok', status: 'overflow', packed: false },
+        {
+            name: 'depends_on · 1842',
+            score: '0.98',
+            tokens: '30 tok',
+            status: 'packed',
+            packed: true,
+        },
+        {
+            name: 'maxmemory · 2031',
+            score: '0.91',
+            tokens: '55 tok',
+            status: 'packed',
+            packed: true,
+        },
+        {
+            name: 'report · comm-7',
+            score: '0.62',
+            tokens: '80 tok',
+            status: 'overflow',
+            packed: false,
+        },
     ] as const
 
     candidates.forEach((item, idx) => {

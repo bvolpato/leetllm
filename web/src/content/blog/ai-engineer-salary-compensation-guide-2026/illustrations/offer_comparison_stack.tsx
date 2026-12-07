@@ -130,10 +130,11 @@ export function create(theme: ThemeMode = 'dark') {
                         })
                     }
                 }
-                f.path(
-                    `M${x0 + 1} ${y0} H${x1} V${y0 + barH} H${x0 + 1} Z`,
-                    { color: warm, width: 1.6, dash: '4 3' },
-                )
+                f.path(`M${x0 + 1} ${y0} H${x1} V${y0 + barH} H${x0 + 1} Z`, {
+                    color: warm,
+                    width: 1.6,
+                    dash: '4 3',
+                })
                 const tagW = 94
                 f.rect((x0 + x1) / 2 - tagW / 2, row.y - 10, tagW, 20, {
                     fill: c.bg,

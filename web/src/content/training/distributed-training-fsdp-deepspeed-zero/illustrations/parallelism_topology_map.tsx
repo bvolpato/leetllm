@@ -111,7 +111,13 @@ export const create = (theme: ThemeMode = 'dark') => {
 
     const shapeSvg = createElement(
         'svg',
-        { width, height, viewBox: `0 0 ${width} ${height}`, role: 'presentation', 'aria-hidden': true },
+        {
+            width,
+            height,
+            viewBox: `0 0 ${width} ${height}`,
+            role: 'presentation',
+            'aria-hidden': true,
+        },
         // Node 0
         SvgFrame({
             c,
@@ -142,8 +148,24 @@ export const create = (theme: ThemeMode = 'dark') => {
         ...gpuGrid(node1X, 8, purple),
 
         // PP boundary arrows (center gap x=316..444)
-        VectorArrow({ x1: 326, y1: 146, x2: 434, y2: 146, color: cyan, strokeWidth: 2.4, arrowSize: 6 }),
-        VectorArrow({ x1: 434, y1: 204, x2: 326, y2: 204, color: warm, strokeWidth: 2.4, arrowSize: 6 }),
+        VectorArrow({
+            x1: 326,
+            y1: 146,
+            x2: 434,
+            y2: 146,
+            color: cyan,
+            strokeWidth: 2.4,
+            arrowSize: 6,
+        }),
+        VectorArrow({
+            x1: 434,
+            y1: 204,
+            x2: 326,
+            y2: 204,
+            color: warm,
+            strokeWidth: 2.4,
+            arrowSize: 6,
+        }),
 
         // Bottom DP panel
         SvgFrame({
@@ -170,11 +192,43 @@ export const create = (theme: ThemeMode = 'dark') => {
             CanvasItem({ x: 0, y: 0, width, height, children: shapeSvg }),
 
             // Top title
-            lbl(c, '1 · Single 16-GPU Replica (PP=2, TP=4, CP=2)', 16, 14, 728, 24, 17, c.textPrimary, 800),
+            lbl(
+                c,
+                '1 · Single 16-GPU Replica (PP=2, TP=4, CP=2)',
+                16,
+                14,
+                728,
+                24,
+                17,
+                c.textPrimary,
+                800,
+            ),
 
             // Node headers
-            lbl(c, 'Node 0 · PP 0 (L0–39)', node0X + 10, nodeY + 12, nodeW - 20, 24, 17, blue, 800, 'center'),
-            lbl(c, 'Node 1 · PP 1 (L40–79)', node1X + 10, nodeY + 12, nodeW - 20, 24, 17, purple, 800, 'center'),
+            lbl(
+                c,
+                'Node 0 · PP 0 (L0–39)',
+                node0X + 10,
+                nodeY + 12,
+                nodeW - 20,
+                24,
+                17,
+                blue,
+                800,
+                'center',
+            ),
+            lbl(
+                c,
+                'Node 1 · PP 1 (L40–79)',
+                node1X + 10,
+                nodeY + 12,
+                nodeW - 20,
+                24,
+                17,
+                purple,
+                800,
+                'center',
+            ),
 
             // TP column header
             lbl(c, 'TP = 4 (NVLink)', node0X + 58, nodeY + 46, 224, 22, 16, muted, 700, 'center'),
@@ -190,8 +244,30 @@ export const create = (theme: ThemeMode = 'dark') => {
             ...gpuLabels(node1X, 8, purple),
 
             // Node footers
-            lbl(c, 'Ring Attn across CP rows', node0X + 10, nodeY + 194, nodeW - 20, 22, 16, muted, 600, 'center'),
-            lbl(c, 'Ring Attn across CP rows', node1X + 10, nodeY + 194, nodeW - 20, 22, 16, muted, 600, 'center'),
+            lbl(
+                c,
+                'Ring Attn across CP rows',
+                node0X + 10,
+                nodeY + 194,
+                nodeW - 20,
+                22,
+                16,
+                muted,
+                600,
+                'center',
+            ),
+            lbl(
+                c,
+                'Ring Attn across CP rows',
+                node1X + 10,
+                nodeY + 194,
+                nodeW - 20,
+                22,
+                16,
+                muted,
+                600,
+                'center',
+            ),
 
             // PP arrow labels
             lbl(c, 'Act →', 322, 114, 116, 22, 16, cyan, 800, 'center'),
@@ -199,7 +275,17 @@ export const create = (theme: ThemeMode = 'dark') => {
             lbl(c, 'PP (IB)', 322, 164, 116, 22, 16, muted, 700, 'center'),
 
             // Bottom DP panel labels
-            lbl(c, '2 · Replicate × 8 Data-Parallel (DP) Groups = 128 GPUs', 34, 312, 690, 24, 17, c.textPrimary, 800),
+            lbl(
+                c,
+                '2 · Replicate × 8 Data-Parallel (DP) Groups = 128 GPUs',
+                34,
+                312,
+                690,
+                24,
+                17,
+                c.textPrimary,
+                800,
+            ),
             ...Array.from({ length: 8 }, (_, i) =>
                 lbl(
                     c,

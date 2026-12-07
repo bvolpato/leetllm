@@ -29,10 +29,7 @@ export function create(theme: ThemeMode = 'dark') {
         align: 'center',
     })
 
-    const leftPlot = fig.plot(
-        { x: 54, y: 58, width: 280, height: 230 },
-        { x: [0, 4], y: [0, 0.5] },
-    )
+    const leftPlot = fig.plot({ x: 54, y: 58, width: 280, height: 230 }, { x: [0, 4], y: [0, 0.5] })
     leftPlot.axes({
         yTicks: [0, 0.1, 0.2, 0.3, 0.4, 0.5],
         yFormat: (v) => v.toFixed(1),

@@ -31,8 +31,17 @@ export function create(theme: ThemeMode = 'dark') {
     }
 
     // Column 1: Deterministic DAG (cx = 154)
-    fig.text(154, 22, '1. Deterministic DAG', { size: 15, weight: 700, color: blue, align: 'center' })
-    fig.text(154, 42, 'Fixed fan-out / fan-in', { size: 12.5, color: c.textSecondary, align: 'center' })
+    fig.text(154, 22, '1. Deterministic DAG', {
+        size: 15,
+        weight: 700,
+        color: blue,
+        align: 'center',
+    })
+    fig.text(154, 42, 'Fixed fan-out / fan-in', {
+        size: 12.5,
+        color: c.textSecondary,
+        align: 'center',
+    })
     node(154, 92, 92, 36, 'Intake', blue)
     node(62, 188, 74, 36, 'Diff', cyan)
     node(154, 188, 74, 36, 'Test', cyan)
@@ -42,11 +51,25 @@ export function create(theme: ThemeMode = 'dark') {
         fig.arrow(154, 112, tx, 168, { color: blue, width: 1.6, head: 5.5 })
         fig.arrow(tx, 208, 154, 262, { color: green, width: 1.6, head: 5.5 })
     }
-    fig.text(154, 332, 'Control: graph edges', { size: 13, weight: 600, color: blue, align: 'center' })
+    fig.text(154, 332, 'Control: graph edges', {
+        size: 13,
+        weight: 600,
+        color: blue,
+        align: 'center',
+    })
 
     // Column 2: Hub-and-Spoke Supervisor (cx = 460)
-    fig.text(460, 22, '2. Hub-and-Spoke Supervisor', { size: 15, weight: 700, color: purple, align: 'center' })
-    fig.text(460, 42, 'Manager invokes specialists', { size: 12.5, color: c.textSecondary, align: 'center' })
+    fig.text(460, 22, '2. Hub-and-Spoke Supervisor', {
+        size: 15,
+        weight: 700,
+        color: purple,
+        align: 'center',
+    })
+    fig.text(460, 42, 'Manager invokes specialists', {
+        size: 12.5,
+        color: c.textSecondary,
+        align: 'center',
+    })
     node(460, 110, 126, 40, 'Supervisor', purple)
     node(364, 258, 78, 36, 'Diff', blue)
     node(460, 276, 78, 36, 'Test', blue)
@@ -59,11 +82,25 @@ export function create(theme: ThemeMode = 'dark') {
         fig.arrow(460, 132, tx, ty, { color: purple, width: 1.6, head: 5.5 })
         fig.arrow(tx, ty, 460, 132, { color: purple, width: 1.6, head: 5.5 })
     }
-    fig.text(460, 332, 'Control: central LLM loop', { size: 13, weight: 600, color: purple, align: 'center' })
+    fig.text(460, 332, 'Control: central LLM loop', {
+        size: 13,
+        weight: 600,
+        color: purple,
+        align: 'center',
+    })
 
     // Column 3: Peer Handoff Swarm (cx = 768)
-    fig.text(768, 22, '3. Peer Handoff Swarm', { size: 15, weight: 700, color: cyan, align: 'center' })
-    fig.text(768, 42, 'Transfers turn + ACL scope', { size: 12.5, color: c.textSecondary, align: 'center' })
+    fig.text(768, 22, '3. Peer Handoff Swarm', {
+        size: 15,
+        weight: 700,
+        color: cyan,
+        align: 'center',
+    })
+    fig.text(768, 42, 'Transfers turn + ACL scope', {
+        size: 12.5,
+        color: c.textSecondary,
+        align: 'center',
+    })
     node(768, 92, 92, 36, 'Triage', cyan)
     node(678, 192, 86, 36, 'Code', blue)
     node(856, 192, 96, 36, 'DB Spec', warm)
@@ -75,11 +112,21 @@ export function create(theme: ThemeMode = 'dark') {
     fig.text(764, 174, 'handoff', { size: 12.5, weight: 700, color: warm, align: 'center' })
     fig.arrow(848, 212, 786, 264, { color: green, width: 1.8, head: 6 })
     fig.arrow(686, 212, 750, 264, { color: c.textMuted, width: 1.3, dash: '4 4', head: 5 })
-    fig.text(768, 332, 'Control: active peer', { size: 13, weight: 600, color: cyan, align: 'center' })
+    fig.text(768, 332, 'Control: active peer', {
+        size: 13,
+        weight: 600,
+        color: cyan,
+        align: 'center',
+    })
 
     // Bottom Protocol Legend (MCP vs A2A)
     fig.line(24, 368, 896, 368, { color: c.borderSubtle, width: 1 })
-    fig.text(290, 392, 'MCP · Host to tool servers', { size: 13.5, weight: 700, color: blue, align: 'center' })
+    fig.text(290, 392, 'MCP · Host to tool servers', {
+        size: 13.5,
+        weight: 700,
+        color: blue,
+        align: 'center',
+    })
     fig.text(640, 392, 'A2A · Cross-runtime remote agent tasks', {
         size: 13.5,
         weight: 700,

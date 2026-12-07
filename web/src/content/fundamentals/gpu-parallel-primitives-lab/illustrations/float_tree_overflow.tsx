@@ -75,9 +75,30 @@ const illustration = defineIllustration((c) => {
                         />
 
                         {/* ULP = 8.0 dimension bracket between 1e8 and 1e8 + 8 */}
-                        <line x1={xCenter} y1={196} x2={xPlus8} y2={196} stroke={blue} strokeWidth={2} />
-                        <line x1={xCenter} y1={190} x2={xCenter} y2={202} stroke={blue} strokeWidth={2} />
-                        <line x1={xPlus8} y1={190} x2={xPlus8} y2={202} stroke={blue} strokeWidth={2} />
+                        <line
+                            x1={xCenter}
+                            y1={196}
+                            x2={xPlus8}
+                            y2={196}
+                            stroke={blue}
+                            strokeWidth={2}
+                        />
+                        <line
+                            x1={xCenter}
+                            y1={190}
+                            x2={xCenter}
+                            y2={202}
+                            stroke={blue}
+                            strokeWidth={2}
+                        />
+                        <line
+                            x1={xPlus8}
+                            y1={190}
+                            x2={xPlus8}
+                            y2={202}
+                            stroke={blue}
+                            strokeWidth={2}
+                        />
 
                         {/* Midpoint dashed line at 1e8 + 4.0 */}
                         <line
@@ -151,7 +172,14 @@ const illustration = defineIllustration((c) => {
                         <line x1={96} y1={356} x2={159} y2={398} stroke={red} strokeWidth={2.5} />
                         <line x1={222} y1={356} x2={159} y2={398} stroke={red} strokeWidth={2.5} />
                         <line x1={159} y1={440} x2={262} y2={476} stroke={red} strokeWidth={2.5} />
-                        <line x1={366} y1={356} x2={262} y2={476} stroke={c.borderLight} strokeWidth={2.5} />
+                        <line
+                            x1={366}
+                            y1={356}
+                            x2={262}
+                            y2={476}
+                            stroke={c.borderLight}
+                            strokeWidth={2.5}
+                        />
 
                         {/* Left tree leaf boxes */}
                         {[
@@ -212,8 +240,22 @@ const illustration = defineIllustration((c) => {
                         {/* Root node: (716, 496) */}
                         <line x1={550} y1={356} x2={613} y2={398} stroke={cyan} strokeWidth={2.5} />
                         <line x1={676} y1={356} x2={613} y2={398} stroke={cyan} strokeWidth={2.5} />
-                        <line x1={613} y1={440} x2={716} y2={476} stroke={green} strokeWidth={2.5} />
-                        <line x1={820} y1={356} x2={716} y2={476} stroke={green} strokeWidth={2.5} />
+                        <line
+                            x1={613}
+                            y1={440}
+                            x2={716}
+                            y2={476}
+                            stroke={green}
+                            strokeWidth={2.5}
+                        />
+                        <line
+                            x1={820}
+                            y1={356}
+                            x2={716}
+                            y2={476}
+                            stroke={green}
+                            strokeWidth={2.5}
+                        />
 
                         {/* Right tree leaf boxes */}
                         {[
@@ -311,19 +353,57 @@ const illustration = defineIllustration((c) => {
 
                 {/* Number-line tick labels */}
                 <CanvasItem x={48} y={165} width={104} height={22}>
-                    <TextLabel c={c} text="1e8 − 8" fontSize={14} mono color={c.textSecondary} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="1e8 − 8"
+                        fontSize={14}
+                        mono
+                        color={c.textSecondary}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={410} y={165} width={100} height={22}>
-                    <TextLabel c={c} text="1e8" fontSize={15} fontWeight={800} mono color={blue} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="1e8"
+                        fontSize={15}
+                        fontWeight={800}
+                        mono
+                        color={blue}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={468} y={165} width={96} height={22}>
-                    <TextLabel c={c} text="1e8 + 1" fontSize={13} fontWeight={700} mono color={red} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="1e8 + 1"
+                        fontSize={13}
+                        fontWeight={700}
+                        mono
+                        color={red}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={768} y={165} width={104} height={22}>
-                    <TextLabel c={c} text="1e8 + 8" fontSize={14} mono color={c.textSecondary} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="1e8 + 8"
+                        fontSize={14}
+                        mono
+                        color={c.textSecondary}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={560} y={200} width={160} height={20}>
-                    <TextLabel c={c} text="ULP(1e8) = 8.0" fontSize={13} fontWeight={700} mono color={blue} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="ULP(1e8) = 8.0"
+                        fontSize={13}
+                        fontWeight={700}
+                        mono
+                        color={blue}
+                        align="center"
+                    />
                 </CanvasItem>
 
                 {/* Left tree header & node labels */}
@@ -346,27 +426,81 @@ const illustration = defineIllustration((c) => {
                 </CanvasItem>
 
                 <CanvasItem x={52} y={325} width={88} height={24}>
-                    <TextLabel c={c} text="1e8" fontSize={16} fontWeight={800} mono color={blue} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="1e8"
+                        fontSize={16}
+                        fontWeight={800}
+                        mono
+                        color={blue}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={178} y={325} width={88} height={24}>
-                    <TextLabel c={c} text="+1.0" fontSize={16} fontWeight={800} mono color={warm} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="+1.0"
+                        fontSize={16}
+                        fontWeight={800}
+                        mono
+                        color={warm}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={322} y={325} width={88} height={24}>
-                    <TextLabel c={c} text="−1e8" fontSize={16} fontWeight={800} mono color={blue} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="−1e8"
+                        fontSize={16}
+                        fontWeight={800}
+                        mono
+                        color={blue}
+                        align="center"
+                    />
                 </CanvasItem>
 
                 <CanvasItem x={101} y={401} width={116} height={20}>
-                    <TextLabel c={c} text="1e8" fontSize={16} fontWeight={800} mono color={red} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="1e8"
+                        fontSize={16}
+                        fontWeight={800}
+                        mono
+                        color={red}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={101} y={420} width={116} height={18}>
-                    <TextLabel c={c} text="+1.0 dropped" fontSize={11} fontWeight={700} color={red} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="+1.0 dropped"
+                        fontSize={11}
+                        fontWeight={700}
+                        color={red}
+                        align="center"
+                    />
                 </CanvasItem>
 
                 <CanvasItem x={196} y={481} width={132} height={20}>
-                    <TextLabel c={c} text="0.0" fontSize={18} fontWeight={800} mono color={red} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="0.0"
+                        fontSize={18}
+                        fontWeight={800}
+                        mono
+                        color={red}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={196} y={501} width={132} height={18}>
-                    <TextLabel c={c} text="100% error" fontSize={11} fontWeight={700} color={red} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="100% error"
+                        fontSize={11}
+                        fontWeight={700}
+                        color={red}
+                        align="center"
+                    />
                 </CanvasItem>
 
                 {/* Right tree header & node labels */}
@@ -389,27 +523,81 @@ const illustration = defineIllustration((c) => {
                 </CanvasItem>
 
                 <CanvasItem x={506} y={325} width={88} height={24}>
-                    <TextLabel c={c} text="1e8" fontSize={16} fontWeight={800} mono color={blue} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="1e8"
+                        fontSize={16}
+                        fontWeight={800}
+                        mono
+                        color={blue}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={632} y={325} width={88} height={24}>
-                    <TextLabel c={c} text="−1e8" fontSize={16} fontWeight={800} mono color={blue} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="−1e8"
+                        fontSize={16}
+                        fontWeight={800}
+                        mono
+                        color={blue}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={776} y={325} width={88} height={24}>
-                    <TextLabel c={c} text="+1.0" fontSize={16} fontWeight={800} mono color={warm} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="+1.0"
+                        fontSize={16}
+                        fontWeight={800}
+                        mono
+                        color={warm}
+                        align="center"
+                    />
                 </CanvasItem>
 
                 <CanvasItem x={555} y={401} width={116} height={20}>
-                    <TextLabel c={c} text="0.0" fontSize={16} fontWeight={800} mono color={cyan} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="0.0"
+                        fontSize={16}
+                        fontWeight={800}
+                        mono
+                        color={cyan}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={555} y={420} width={116} height={18}>
-                    <TextLabel c={c} text="cancels cleanly" fontSize={11} fontWeight={700} color={cyan} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="cancels cleanly"
+                        fontSize={11}
+                        fontWeight={700}
+                        color={cyan}
+                        align="center"
+                    />
                 </CanvasItem>
 
                 <CanvasItem x={650} y={481} width={132} height={20}>
-                    <TextLabel c={c} text="1.0" fontSize={18} fontWeight={800} mono color={green} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="1.0"
+                        fontSize={18}
+                        fontWeight={800}
+                        mono
+                        color={green}
+                        align="center"
+                    />
                 </CanvasItem>
                 <CanvasItem x={650} y={501} width={132} height={18}>
-                    <TextLabel c={c} text="exact sum" fontSize={11} fontWeight={700} color={green} align="center" />
+                    <TextLabel
+                        c={c}
+                        text="exact sum"
+                        fontSize={11}
+                        fontWeight={700}
+                        color={green}
+                        align="center"
+                    />
                 </CanvasItem>
             </Board>
         </Scene>

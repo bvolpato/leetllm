@@ -74,7 +74,13 @@ export const create = (theme: ThemeMode = 'dark') => {
 
     const shapeSvg = createElement(
         'svg',
-        { width, height, viewBox: `0 0 ${width} ${height}`, role: 'presentation', 'aria-hidden': true },
+        {
+            width,
+            height,
+            viewBox: `0 0 ${width} ${height}`,
+            role: 'presentation',
+            'aria-hidden': true,
+        },
         // Rank 0 card
         SvgFrame({
             c,
@@ -105,8 +111,24 @@ export const create = (theme: ThemeMode = 'dark') => {
         ...tokenSlots(412, 3, purple, 'r1tok'),
 
         // Down arrows into reduction panel
-        VectorArrow({ x1: 192, y1: 196, x2: 192, y2: 230, color: blue, strokeWidth: 2, arrowSize: 6 }),
-        VectorArrow({ x1: 568, y1: 196, x2: 568, y2: 230, color: purple, strokeWidth: 2, arrowSize: 6 }),
+        VectorArrow({
+            x1: 192,
+            y1: 196,
+            x2: 192,
+            y2: 230,
+            color: blue,
+            strokeWidth: 2,
+            arrowSize: 6,
+        }),
+        VectorArrow({
+            x1: 568,
+            y1: 196,
+            x2: 568,
+            y2: 230,
+            color: purple,
+            strokeWidth: 2,
+            arrowSize: 6,
+        }),
 
         // Bottom comparison panel
         SvgFrame({
@@ -123,7 +145,16 @@ export const create = (theme: ThemeMode = 'dark') => {
         }),
 
         // Shared gradient axis (0 to -6)
-        VectorSegment({ x1: axisLeft, y1: 404, x2: axisLeft + axisW, y2: 404, color: muted, strokeWidth: 1.6, showStartDot: false, showEndDot: false }),
+        VectorSegment({
+            x1: axisLeft,
+            y1: 404,
+            x2: axisLeft + axisW,
+            y2: 404,
+            color: muted,
+            strokeWidth: 1.6,
+            showStartDot: false,
+            showEndDot: false,
+        }),
         ...[0, -2, -4, -5, -6].map((tick) =>
             VectorSegment({
                 key: `tick-${tick}`,

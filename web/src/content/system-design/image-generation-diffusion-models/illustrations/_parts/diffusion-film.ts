@@ -147,7 +147,10 @@ function exactDenoise(
 }
 
 // Precompute exact DDIM reverse trajectories from x_T back to x_0 across 80 discrete steps.
-function computeReverseTrajectories(data: readonly SamplePoint[], steps = 80): [number, number][][] {
+function computeReverseTrajectories(
+    data: readonly SamplePoint[],
+    steps = 80,
+): [number, number][][] {
     const sigT = signalCoeff(T_MAX)
     const noiT = noiseCoeff(T_MAX)
     const trajectories: [number, number][][] = data.map((p) => [
@@ -192,7 +195,11 @@ export function createFilm(theme: ThemeMode = 'dark') {
     for (const checkT of [0, 500, 1000]) {
         const sVal = signalCoeff(checkT)
         const nVal = noiseCoeff(checkT)
-        assertEqual(Number((sVal * sVal + nVal * nVal).toFixed(6)), 1, `variance invariant at t=${checkT}`)
+        assertEqual(
+            Number((sVal * sVal + nVal * nVal).toFixed(6)),
+            1,
+            `variance invariant at t=${checkT}`,
+        )
     }
     assertEqual(Number(signalCoeff(1000).toFixed(3)), 0.032, 'terminal signal coefficient')
     assertEqual(Number(noiseCoeff(1000).toFixed(3)), 0.999, 'terminal noise coefficient')
@@ -369,10 +376,7 @@ export function createFilm(theme: ThemeMode = 'dark') {
             const makePhase = (label: string, sub: string, color: 'teal' | 'orange' | 'blue') =>
                 place(
                     column(
-                        [
-                            text(label, { size: 36, color }),
-                            text(sub, { size: 26, color: 'dim' }),
-                        ],
+                        [text(label, { size: 36, color }), text(sub, { size: 26, color: 'dim' })],
                         { gap: 10, align: 'center' },
                     ),
                     phaseBox!,
@@ -380,14 +384,25 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 )
 
             const phaseForward = makePhase('1. Forward Noising', 'Clean manifold to prior', 'teal')
-            const phaseScore = makePhase('2. Learned Score Field', 'Points toward high density', 'orange')
-            const phaseReverse = makePhase('3. Reverse Denoising', 'Particles flow back to x0', 'blue')
+            const phaseScore = makePhase(
+                '2. Learned Score Field',
+                'Points toward high density',
+                'orange',
+            )
+            const phaseReverse = makePhase(
+                '3. Reverse Denoising',
+                'Particles flow back to x0',
+                'blue',
+            )
 
             const eqForward = place(
-                tex('x_t = \\sqrt{\\bar{\\alpha}_t}\\,x_0 + \\sqrt{1-\\bar{\\alpha}_t}\\,\\epsilon', {
-                    size: 38,
-                    color: 'ink',
-                }),
+                tex(
+                    'x_t = \\sqrt{\\bar{\\alpha}_t}\\,x_0 + \\sqrt{1-\\bar{\\alpha}_t}\\,\\epsilon',
+                    {
+                        size: 38,
+                        color: 'ink',
+                    },
+                ),
                 eqBox!,
                 'center',
             )
@@ -422,7 +437,11 @@ export function createFilm(theme: ThemeMode = 'dark') {
             )
 
             // Live signal & noise readouts + synchronized horizontal bars.
-            const sigLabel = tex('\\sqrt{\\bar{\\alpha}_t}', { size: 36, color: 'teal', display: false })
+            const sigLabel = tex('\\sqrt{\\bar{\\alpha}_t}', {
+                size: 36,
+                color: 'teal',
+                display: false,
+            })
             const sigText = text('signal', { size: 26, color: 'dim' })
             const sigNum = decimal(() => signalCoeff(tVal.value), {
                 digits: 3,
@@ -569,16 +588,10 @@ export function createFilm(theme: ThemeMode = 'dark') {
                 'Following the learned denoising vectors reverses time, guiding pure noise particles smoothly back onto the two-ring manifold.',
                 5.8,
             )
-            s.play(
-                revProgress.to(1),
-                tVal.to(0),
-                { duration: 5.8 },
-            )
-            s.play(
-                scoreAlpha.to(0),
-                ripple(endHiScreen, { color: 'gold', radius: 52 }),
-                { duration: 0.9 },
-            )
+            s.play(revProgress.to(1), tVal.to(0), { duration: 5.8 })
+            s.play(scoreAlpha.to(0), ripple(endHiScreen, { color: 'gold', radius: 52 }), {
+                duration: 0.9,
+            })
             s.wait(3.2)
         },
     )
